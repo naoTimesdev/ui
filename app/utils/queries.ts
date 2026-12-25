@@ -28,8 +28,6 @@ export type CurrentUser = ResultOf<typeof CurrentUser>;
 const Session = graphql(
   `
     fragment Session on UserSessionGQL {
-      token
-      refreshToken
       user {
         ...CurrentUser
       }

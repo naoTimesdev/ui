@@ -37,12 +37,14 @@ export async function postGraphQL<R, V>(
   document: TadaDocumentNode<R, V>,
   variables: V,
   headers: Record<string, string> = {},
-): Promise<{ data: R; headers: Headers }> {
+): Promise<R> {
   let response: Response;
 
   try {
     response = await fetch(new URL("/graphql", origin), {
       method: "POST",
+      // The login is in cookies of the API that no script can read
+      credentials: "include",
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify({ query: print(document as never), variables }),
     });
@@ -62,5 +64,5 @@ export async function postGraphQL<R, V>(
     throw new ApiError(`Unexpected answer (${response.status})`, { offline: true });
   }
 
-  return { data: json.data, headers: response.headers };
+  return json.data;
 }

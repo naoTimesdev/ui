@@ -55,7 +55,7 @@
             <UIDropdownMenuItem @select="navigateTo('/dashboard/profile')">
               {{ $t("nav.account") }}
             </UIDropdownMenuItem>
-            <UIDropdownMenuItem @select="auth.logout()">
+            <UIDropdownMenuItem @select="auth.logout().catch(fail)">
               {{ $t("nav.logout") }}
             </UIDropdownMenuItem>
           </UIDropdownMenuContent>

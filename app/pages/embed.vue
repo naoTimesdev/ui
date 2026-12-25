@@ -106,7 +106,7 @@ const { data: embed } = await useAsyncData(
 
     const { apiPrivateKey, apiPrivateUrl } = runtimeConfig;
     const headers = { Authorization: `Token ${apiPrivateKey}` };
-    const { data } = await postGraphQL(
+    const data = await postGraphQL(
       apiPrivateUrl,
       EmbedServerQuery,
       kind === "discord"
@@ -126,7 +126,7 @@ const { data: embed } = await useAsyncData(
       { id: server.id },
       headers,
     )
-      .then((result) => result.data.projects.nodes)
+      .then((result) => result.projects.nodes)
       .catch(() => null);
 
     return { server, projects };

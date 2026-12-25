@@ -10,7 +10,7 @@ Needs Node.js 24.15 or newer and [pnpm](https://pnpm.io).
 ```bash
 cp .env.example .env   # then fill it in
 pnpm install
-pnpm dev               # http://localhost:3000
+pnpm dev               # http://localhost:5561
 ```
 
 | Command                                      | What it does                                                            |

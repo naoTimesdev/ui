@@ -1,113 +1,59 @@
 import type { TadaDocumentNode } from "gql.tada";
 
-/** The session of the user, and requests to the API with it */
+/** The user that is logged in, and requests to the API for them */
 export const useAuth = defineStore("auth", () => {
   const { apiUrl } = useRuntimeConfig().public;
-
-  // In the local storage, so that every tab has the same session
-  const token = useLocalStorage<string | null>("naotimesui.token", null);
-  const refreshToken = useLocalStorage<string | null>("naotimesui.refresh", null);
   const user = shallowRef<CurrentUser>();
-  let refreshing: Promise<boolean> | undefined;
 
-  function end() {
-    token.value = null;
-    refreshToken.value = null;
-  }
+  // Tabs share the login, so the others have to know when it changes
+  const tabs = new BroadcastChannel("naotimesui.auth");
 
-  // Also when another tab logs out
-  watch(token, (value) => {
-    if (!value && user.value) {
-      user.value = undefined;
-      navigateTo("/");
-    }
-  });
+  tabs.addEventListener("message", () => reloadNuxtApp());
 
   function start(session: Session) {
-    token.value = session.token;
-    refreshToken.value = session.refreshToken ?? refreshToken.value;
+    const isNew = session.user.id !== user.value?.id;
+
     user.value = session.user;
+
+    if (isNew) {
+      tabs.postMessage("login");
+    }
   }
 
-  /** Get a new token once the old one has expired, `false` means the session is over */
-  async function refresh(expired: string): Promise<boolean> {
-    if (token.value !== expired) {
-      // Another request or tab was first
-      return token.value !== null;
-    }
-
-    if (!refreshToken.value) {
-      return false;
-    }
-
-    const { headers } = await postGraphQL(
-      apiUrl,
-      PingQuery,
-      {},
-      { "X-Refresh-Token": refreshToken.value },
-    );
-    const refreshed = headers.get("X-Refreshed-Token");
-
-    if (refreshed) {
-      token.value = refreshed;
-    }
-
-    return refreshed !== null;
+  function end() {
+    user.value = undefined;
+    navigateTo("/");
   }
 
   async function request<R, V>(
     document: TadaDocumentNode<R, V>,
     ...[variables]: Record<string, never> extends V ? [V?] : [V]
   ): Promise<R> {
-    const send = async () => {
-      const headers: Record<string, string> = token.value
-        ? { Authorization: `Bearer ${token.value}` }
-        : {};
-      const { data } = await postGraphQL(
-        apiUrl,
-        document,
-        variables ?? ({} as V),
-        headers,
-      );
-
-      return data;
-    };
-    const used = token.value;
-
     try {
-      return await send();
+      return await postGraphQL(apiUrl, document, variables ?? ({} as V));
     } catch (error) {
-      const expired = error instanceof ApiError && error.code === ErrorCode.Unauthorized;
-
-      if (!expired || !used) {
-        throw error;
+      // The API renews a session by itself, so this one is over
+      if (
+        user.value &&
+        error instanceof ApiError &&
+        error.code === ErrorCode.Unauthorized
+      ) {
+        end();
       }
 
-      refreshing ??= refresh(used).finally(() => {
-        refreshing = undefined;
-      });
-
-      if (await refreshing) {
-        return await send();
-      }
-
-      end();
       throw error;
     }
   }
 
   /** The user of the saved session, if there is one */
   async function load() {
-    if (token.value && !user.value) {
+    if (!user.value) {
       try {
         user.value = (await request(CurrentQuery)).current.user;
       } catch (error) {
         if (error instanceof ApiError && error.offline) {
           throw error;
         }
-
-        // A session that does not work is no session
-        end();
       }
     }
 
@@ -115,10 +61,11 @@ export const useAuth = defineStore("auth", () => {
   }
 
   async function logout() {
-    // The session is gone in this browser even if the server cannot be told
-    await request(LogoutMutation).catch(() => {});
+    // Only the API can remove the session, so this has to work
+    await request(LogoutMutation);
+    tabs.postMessage("logout");
     end();
   }
 
-  return { user, token, start, request, load, logout };
+  return { user, start, request, load, logout };
 });

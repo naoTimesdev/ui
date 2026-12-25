@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "vue", "import"],
   "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": { "unicorn/require-post-message-target-origin": "off" },
   "env": { "browser": true, "node": true },
   "ignorePatterns": ["app/graphql-env.d.ts"]
 }
