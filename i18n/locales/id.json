@@ -128,7 +128,11 @@
     "remove": "Hapus",
     "language": "Bahasa",
     "theme": "Ganti tema terang/gelap",
-    "loading": "Memuat"
+    "loading": "Memuat",
+    "copy": "Salin",
+    "copied": "Tersalin",
+    "picture": "Gambar",
+    "typeToConfirm": "Ketik \"{text}\" untuk melanjutkan"
   },
   "register": {
     "header": "Buat akun",
@@ -179,17 +183,25 @@
     "allServers": "Semua peladen",
     "projects": "Proyek",
     "account": "Akun",
-    "logout": "Keluar"
+    "logout": "Keluar",
+    "settings": "Pengaturan"
   },
   "server": {
     "add": "Tambah peladen",
     "connect": "Pilih dari Discord",
     "none": "Tidak ada server Discord milikmu",
     "registered": "Sudah ditambahkan",
-    "addName": "Tambah {name}",
     "withoutDiscord": "Tambah tanpa Discord",
     "name": "Nama",
-    "submit": "Tambah"
+    "submit": "Tambah",
+    "missing": "Peladen tidak ditemukan",
+    "channel": "ID kanal pengumuman",
+    "channelHint": "Klik kanan kanalnya di Discord, lalu Salin ID. Kosongkan untuk mematikan pengumuman",
+    "unlinkTitle": "Putuskan server Discord?",
+    "unlinkText": "Perintah bot dan pengumuman di sana akan berhenti berfungsi.",
+    "delete": "Hapus peladen",
+    "deleteTitle": "Hapus {name}?",
+    "deleteText": "Semua proyek, umpan RSS, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan."
   },
   "project": {
     "search": "Cari judul",
@@ -238,6 +250,27 @@
     "2002": "Server Discord ini sudah terdaftar",
     "3004": "Proyek ini sudah diarsipkan",
     "1027": "Hubungkan Discord di halaman akun, atau masuk lagi dengan Discord, lalu coba lagi",
-    "1028": "Hanya pemilik server Discord ini yang bisa menghubungkannya"
+    "1028": "Hanya pemilik server Discord ini yang bisa menghubungkannya",
+    "110": "Gambar ini tidak bisa dipakai. Maksimal 2 MB dan 2048 piksel",
+    "120": "Gambar gagal disimpan, coba lagi",
+    "2001": "Peladen tidak ditemukan"
+  },
+  "embedCode": {
+    "header": "Kode sematan",
+    "color": "Warna",
+    "theme": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "open": "Buka",
+    "colors": {
+      "red": "Merah",
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "blue": "Biru",
+      "indigo": "Nila",
+      "purple": "Ungu",
+      "pink": "Merah muda",
+      "none": "Tanpa warna"
+    }
   }
 }

@@ -1,7 +1,7 @@
 <template>
   <header class="border-b">
     <nav class="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-4 sm:px-8">
-      <NuxtLink to="/dashboard"><AppLogo /></NuxtLink>
+      <NuxtLink to="/dashboard" class="shrink-0"><AppLogo /></NuxtLink>
       <UIDropdownMenu v-if="servers.servers.length > 0">
         <UIDropdownMenuTrigger as-child>
           <UIButton variant="ghost" size="sm" class="min-w-0 shrink">
@@ -62,6 +62,21 @@
         </UIDropdownMenu>
       </div>
     </nav>
+    <nav
+      v-if="servers.active"
+      class="mx-auto flex max-w-screen-2xl gap-6 overflow-x-auto px-4 text-sm sm:px-8"
+      :aria-label="servers.active.name"
+    >
+      <NuxtLink
+        v-for="tab in tabs"
+        :key="tab.to"
+        :to="tab.to"
+        class="shrink-0 border-b-2 border-transparent pb-2.5 text-muted-foreground hover:text-foreground"
+        exact-active-class="border-foreground! font-semibold text-foreground!"
+      >
+        {{ tab.name }}
+      </NuxtLink>
+    </nav>
   </header>
   <div class="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
     <slot />
@@ -72,7 +87,12 @@
 const auth = useAuth();
 const servers = useServers();
 const { fail } = useNotice();
+const { t } = useI18n();
 const route = useRoute();
+const tabs = computed(() => [
+  { to: "/dashboard", name: t("nav.projects") },
+  { to: `/dashboard/servers/${servers.active?.id}`, name: t("nav.settings") },
+]);
 
 function toProjects() {
   if (route.path !== "/dashboard") {

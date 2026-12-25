@@ -7,15 +7,11 @@
       :placeholder="$t('project.search')"
       :aria-label="$t('project.search')"
     />
-    <select
-      v-model="status"
-      :aria-label="$t('project.status')"
-      class="h-10 rounded-md border border-input bg-background px-3 text-sm"
-    >
+    <UISelect v-model="status" :aria-label="$t('project.status')">
       <option v-for="item in STATUSES" :key="item" :value="item">
         {{ $t(`project.statuses.${item}`) }}
       </option>
-    </select>
+    </UISelect>
   </div>
   <div class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
     <ProjectCard

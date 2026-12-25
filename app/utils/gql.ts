@@ -26,6 +26,38 @@ export class ApiError extends Error {
   }
 }
 
+/** Files cannot be in JSON, they are sent next to it and `map` tells where each one belongs */
+function toBody(query: string, variables: unknown): FormData | string {
+  const files: [path: string, file: File][] = [];
+
+  (function find(value: unknown, path: string) {
+    if (value instanceof File) {
+      files.push([path, value]);
+    } else if (value && typeof value === "object") {
+      Object.entries(value).forEach(([key, item]) => find(item, `${path}.${key}`));
+    }
+  })(variables, "variables");
+
+  const operations = JSON.stringify({ query, variables }, (_, value) =>
+    value instanceof File ? null : value,
+  );
+
+  if (files.length === 0) {
+    return operations;
+  }
+
+  const form = new FormData();
+
+  form.set("operations", operations);
+  form.set(
+    "map",
+    JSON.stringify(Object.fromEntries(files.map(([path], i) => [i, [path]]))),
+  );
+  files.forEach(([, file], i) => form.set(String(i), file));
+
+  return form;
+}
+
 interface GraphQLResponse<R> {
   data?: R | null;
   errors?: { message: string; extensions?: { code?: number } }[];
@@ -38,6 +70,7 @@ export async function postGraphQL<R, V>(
   variables: V,
   headers: Record<string, string> = {},
 ): Promise<R> {
+  const body = toBody(print(document as never), variables);
   let response: Response;
 
   try {
@@ -45,8 +78,12 @@ export async function postGraphQL<R, V>(
       method: "POST",
       // The login is in cookies of the API that no script can read
       credentials: "include",
-      headers: { "Content-Type": "application/json", ...headers },
-      body: JSON.stringify({ query: print(document as never), variables }),
+      // The browser sets the one for a form, with where each part ends
+      headers: {
+        ...(typeof body === "string" && { "Content-Type": "application/json" }),
+        ...headers,
+      },
+      body,
     });
   } catch {
     throw new ApiError("The server cannot be reached", { offline: true });

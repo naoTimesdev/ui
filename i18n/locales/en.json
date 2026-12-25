@@ -128,7 +128,11 @@
     "remove": "Remove",
     "language": "Language",
     "theme": "Switch between light and dark",
-    "loading": "Loading"
+    "loading": "Loading",
+    "copy": "Copy",
+    "copied": "Copied",
+    "picture": "Picture",
+    "typeToConfirm": "Type \"{text}\" to continue"
   },
   "register": {
     "header": "Create account",
@@ -179,17 +183,25 @@
     "allServers": "All servers",
     "projects": "Projects",
     "account": "Account",
-    "logout": "Log out"
+    "logout": "Log out",
+    "settings": "Settings"
   },
   "server": {
     "add": "Add server",
     "connect": "Choose from Discord",
     "none": "You do not own any Discord server",
     "registered": "Already added",
-    "addName": "Add {name}",
     "withoutDiscord": "Add without Discord",
     "name": "Name",
-    "submit": "Add"
+    "submit": "Add",
+    "missing": "Server not found",
+    "channel": "Announcement channel ID",
+    "channelHint": "Right-click the channel in Discord, then Copy ID. Leave empty for no announcements",
+    "unlinkTitle": "Disconnect the Discord server?",
+    "unlinkText": "Commands of the bot and announcements will stop working there.",
+    "delete": "Delete server",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "All of its projects, RSS feeds and collaborations are deleted too. This cannot be undone."
   },
   "project": {
     "search": "Search titles",
@@ -238,6 +250,27 @@
     "2002": "This Discord server is registered already",
     "3004": "This project is archived",
     "1027": "Connect Discord on the account page, or log in with Discord again, then retry",
-    "1028": "Only the owner of this Discord server can link it"
+    "1028": "Only the owner of this Discord server can link it",
+    "110": "This picture cannot be used. At most 2 MB and 2048 pixels",
+    "120": "The picture could not be saved, try again",
+    "2001": "Server not found"
+  },
+  "embedCode": {
+    "header": "Embed code",
+    "color": "Color",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "open": "Open",
+    "colors": {
+      "red": "Red",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "purple": "Purple",
+      "pink": "Pink",
+      "none": "None"
+    }
   }
 }

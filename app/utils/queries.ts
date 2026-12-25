@@ -1,4 +1,6 @@
-import type { ResultOf } from "gql.tada";
+import type { ResultOf, VariablesOf } from "gql.tada";
+
+export type { VariablesOf };
 
 const CurrentUser = graphql(`
   fragment CurrentUser on UserGQL {
@@ -257,6 +259,7 @@ export const ServersQuery = graphql(`
   }
 `);
 export type UserServer = ResultOf<typeof ServersQuery>["servers"]["nodes"][number];
+export type Privilege = UserServer["owners"][number]["privilege"];
 export const DiscordGuildsQuery = graphql(`
   query DiscordGuilds {
     discordGuilds {
@@ -272,6 +275,50 @@ export const CreateServerMutation = graphql(`
   mutation CreateServer($input: ServerCreateInputGQL!) {
     createServer(input: $input) {
       id
+    }
+  }
+`);
+
+const ServerDetail = graphql(`
+  fragment ServerDetail on ServerGQL {
+    id
+    name
+    avatar {
+      url
+    }
+    integrations {
+      id
+      kind
+    }
+  }
+`);
+export type ServerDetail = ResultOf<typeof ServerDetail>;
+export const ServerQuery = graphql(
+  `
+    query Server($id: UlidGQL!) {
+      servers(ids: [$id]) {
+        nodes {
+          ...ServerDetail
+        }
+      }
+    }
+  `,
+  [ServerDetail],
+);
+export const UpdateServerMutation = graphql(
+  `
+    mutation UpdateServer($id: UlidGQL!, $input: ServerUpdateInputGQL!) {
+      updateServer(id: $id, input: $input) {
+        ...ServerDetail
+      }
+    }
+  `,
+  [ServerDetail],
+);
+export const DeleteServerMutation = graphql(`
+  mutation DeleteServer($id: UlidGQL!) {
+    deleteServer(id: $id) {
+      success
     }
   }
 `);
