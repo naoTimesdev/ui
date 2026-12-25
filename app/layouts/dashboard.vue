@@ -1,6 +1,6 @@
 <template>
   <header class="border-b">
-    <nav class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
+    <nav class="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-4 sm:px-8">
       <NuxtLink to="/dashboard"><AppLogo /></NuxtLink>
       <UIDropdownMenu v-if="servers.servers.length > 0">
         <UIDropdownMenuTrigger as-child>
@@ -43,7 +43,7 @@
                   :src="imageUrl(auth.user.avatar.url)"
                   alt=""
                 />
-                <UIAvatarFallback>{{ initials }}</UIAvatarFallback>
+                <UIAvatarFallback>{{ initials(auth.user.username) }}</UIAvatarFallback>
               </UIAvatar>
             </button>
           </UIDropdownMenuTrigger>
@@ -63,7 +63,7 @@
       </div>
     </nav>
   </header>
-  <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
+  <div class="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
     <slot />
   </div>
 </template>
@@ -73,10 +73,6 @@ const auth = useAuth();
 const servers = useServers();
 const { fail } = useNotice();
 const route = useRoute();
-
-const initials = computed(() =>
-  (auth.user?.username ?? "?").slice(0, 2).toLocaleUpperCase(),
-);
 
 function toProjects() {
   if (route.path !== "/dashboard") {

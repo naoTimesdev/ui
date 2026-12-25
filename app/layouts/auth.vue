@@ -14,7 +14,7 @@
       </p>
     </div>
     <div class="flex flex-col items-center justify-center p-6">
-      <div class="flex w-full max-w-sm grow flex-col justify-center gap-6">
+      <div class="flex w-full max-w-md grow flex-col justify-center gap-6">
         <AppLogo class="self-center text-2xl lg:hidden" />
         <slot />
       </div>

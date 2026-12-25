@@ -1,7 +1,7 @@
 <template>
-  <label class="flex flex-col gap-1.5 text-sm">
+  <label class="flex flex-col gap-1.5 text-sm" :class="$attrs.class as string">
     <span class="font-medium">{{ label }}</span>
-    <UIInput v-model="model" v-bind="$attrs" />
+    <UIInput v-model="model" v-bind="{ ...$attrs, class: undefined }" />
     <span v-if="hint" class="text-xs text-muted-foreground">{{ hint }}</span>
   </label>
 </template>

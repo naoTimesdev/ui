@@ -1,156 +1,161 @@
 <template>
-  <div v-if="user" class="flex max-w-lg flex-col gap-8">
+  <template v-if="user">
     <h1 class="text-xl font-semibold">{{ $t("nav.account") }}</h1>
 
-    <form class="flex items-end gap-2" @submit.prevent="rename.submit">
-      <UIField
-        v-model="username"
-        class="grow"
-        :label="$t('account.username')"
-        autocomplete="nickname"
-        minlength="3"
-        maxlength="128"
-        required
-      />
-      <UIButton
-        type="submit"
-        variant="outline"
-        :disabled="rename.pending.value || username === user.username"
-      >
-        {{ $t("common.save") }}
-      </UIButton>
-    </form>
-    <FormError :text="rename.error.value" />
-
-    <section class="flex flex-col gap-4">
-      <h2 class="font-semibold">{{ $t("account.login") }}</h2>
-      <p v-if="user.email && !user.emailVerified" class="text-sm">
-        {{ $t("account.unverified") }}
-        <button
-          type="button"
-          class="underline underline-offset-4"
-          :disabled="verify.pending.value"
-          @click="verify.submit"
-        >
-          {{ $t("account.sendVerification") }}
-        </button>
-      </p>
-      <FormError :text="verify.error.value" />
-      <form class="flex flex-col gap-4" @submit.prevent="changeLogin.submit">
-        <UIField
-          v-model="email"
-          :label="$t('account.email')"
-          type="email"
-          autocomplete="username"
-          maxlength="254"
-          required
-        />
-        <UIField
-          v-if="user.hasPassword"
-          v-model="currentPassword"
-          :label="$t('account.currentPassword')"
-          type="password"
-          autocomplete="current-password"
-          required
-        />
-        <UIField
-          v-model="password"
-          :label="$t(user.hasPassword ? 'account.newPassword' : 'account.password')"
-          :hint="$t('account.passwordHint')"
-          type="password"
-          autocomplete="new-password"
-          minlength="10"
-          maxlength="128"
-          required
-        />
-        <FormError :text="changeLogin.error.value" />
-        <UIButton
-          type="submit"
-          variant="outline"
-          class="self-start"
-          :disabled="changeLogin.pending.value"
-        >
-          {{ $t("common.save") }}
-        </UIButton>
-      </form>
-    </section>
-
-    <section class="flex flex-col gap-3">
-      <h2 class="font-semibold">Discord</h2>
-      <div class="flex items-center justify-between gap-2 text-sm">
-        <span>{{ user.discord?.username ?? $t("discord.none") }}</span>
-        <UIButton
-          variant="outline"
-          size="sm"
-          :disabled="discord.pending.value"
-          @click="discord.submit"
-        >
-          {{ $t(user.discord ? "discord.disconnect" : "discord.connect") }}
-        </UIButton>
-      </div>
-      <FormError :text="discord.error.value" />
-    </section>
-
-    <section v-if="hasPasskeys" class="flex flex-col gap-3">
-      <h2 class="font-semibold">Passkey</h2>
-      <ul class="flex flex-col gap-2 text-sm">
-        <li
-          v-for="item in user.passkeys"
-          :key="item.id"
-          class="flex items-center justify-between gap-2"
-        >
-          <span class="wrap-anywhere">
-            {{ item.name }}
-            <span class="block text-xs text-muted-foreground">
-              {{
-                $t("passkey.added", {
-                  date: new Date(item.created).toLocaleDateString(locale),
-                })
-              }}
-            </span>
-          </span>
+    <div class="grid items-start gap-x-16 gap-y-8 lg:grid-cols-2">
+      <div class="flex flex-col gap-8">
+        <form class="flex items-end gap-2" @submit.prevent="rename.submit">
+          <UIField
+            v-model="username"
+            class="grow"
+            :label="$t('account.username')"
+            autocomplete="nickname"
+            minlength="3"
+            maxlength="128"
+            required
+          />
           <UIButton
+            type="submit"
             variant="outline"
-            size="sm"
-            :aria-label="$t('passkey.removeName', { name: item.name })"
-            @click="remove(item.id)"
+            :disabled="rename.pending.value || username === user.username"
           >
-            {{ $t("common.remove") }}
+            {{ $t("common.save") }}
           </UIButton>
-        </li>
-      </ul>
-      <form class="flex flex-col gap-4" @submit.prevent="passkey.submit">
-        <UIField
-          v-model="passkeyName"
-          :label="$t('passkey.name')"
-          maxlength="64"
-          required
-        />
-        <UIField
-          v-if="user.hasPassword"
-          v-model="passkeyPassword"
-          :label="$t('account.currentPassword')"
-          type="password"
-          autocomplete="current-password"
-          required
-        />
-        <FormError :text="passkey.error.value" />
-        <UIButton
-          type="submit"
-          variant="outline"
-          class="self-start"
-          :disabled="passkey.pending.value"
-        >
-          {{ $t("passkey.add") }}
-        </UIButton>
-      </form>
-    </section>
+        </form>
+        <FormError :text="rename.error.value" />
 
-    <label class="flex items-center justify-between text-sm">
-      <span class="font-semibold">{{ $t("common.language") }}</span>
-      <LangSelect />
-    </label>
-  </div>
+        <section class="flex flex-col gap-4">
+          <h2 class="font-semibold">{{ $t("account.login") }}</h2>
+          <p v-if="user.email && !user.emailVerified" class="text-sm">
+            {{ $t("account.unverified") }}
+            <button
+              type="button"
+              class="underline underline-offset-4"
+              :disabled="verify.pending.value"
+              @click="verify.submit"
+            >
+              {{ $t("account.sendVerification") }}
+            </button>
+          </p>
+          <FormError :text="verify.error.value" />
+          <form class="flex flex-col gap-4" @submit.prevent="changeLogin.submit">
+            <UIField
+              v-model="email"
+              :label="$t('account.email')"
+              type="email"
+              autocomplete="username"
+              maxlength="254"
+              required
+            />
+            <UIField
+              v-if="user.hasPassword"
+              v-model="currentPassword"
+              :label="$t('account.currentPassword')"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+            <UIField
+              v-model="password"
+              :label="$t(user.hasPassword ? 'account.newPassword' : 'account.password')"
+              :hint="$t('account.passwordHint')"
+              type="password"
+              autocomplete="new-password"
+              minlength="10"
+              maxlength="128"
+              required
+            />
+            <FormError :text="changeLogin.error.value" />
+            <UIButton
+              type="submit"
+              variant="outline"
+              class="self-start"
+              :disabled="changeLogin.pending.value"
+            >
+              {{ $t("common.save") }}
+            </UIButton>
+          </form>
+        </section>
+      </div>
+      <div class="flex flex-col gap-8">
+        <section class="flex flex-col gap-3">
+          <h2 class="font-semibold">Discord</h2>
+          <div class="flex items-center justify-between gap-2 text-sm">
+            <span>{{ user.discord?.username ?? $t("discord.none") }}</span>
+            <UIButton
+              variant="outline"
+              size="sm"
+              :disabled="discord.pending.value"
+              @click="discord.submit"
+            >
+              {{ $t(user.discord ? "discord.disconnect" : "discord.connect") }}
+            </UIButton>
+          </div>
+          <FormError :text="discord.error.value" />
+        </section>
+
+        <section v-if="hasPasskeys" class="flex flex-col gap-3">
+          <h2 class="font-semibold">Passkey</h2>
+          <ul class="flex flex-col gap-2 text-sm">
+            <li
+              v-for="item in user.passkeys"
+              :key="item.id"
+              class="flex items-center justify-between gap-2"
+            >
+              <span class="wrap-anywhere">
+                {{ item.name }}
+                <span class="block text-xs text-muted-foreground">
+                  {{
+                    $t("passkey.added", {
+                      date: new Date(item.created).toLocaleDateString(locale),
+                    })
+                  }}
+                </span>
+              </span>
+              <UIButton
+                variant="outline"
+                size="sm"
+                :aria-label="$t('passkey.removeName', { name: item.name })"
+                @click="remove(item.id)"
+              >
+                {{ $t("common.remove") }}
+              </UIButton>
+            </li>
+          </ul>
+          <form class="flex flex-col gap-4" @submit.prevent="passkey.submit">
+            <UIField
+              v-model="passkeyName"
+              :label="$t('passkey.name')"
+              maxlength="64"
+              required
+            />
+            <UIField
+              v-if="user.hasPassword"
+              v-model="passkeyPassword"
+              :label="$t('account.currentPassword')"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+            <FormError :text="passkey.error.value" />
+            <UIButton
+              type="submit"
+              variant="outline"
+              class="self-start"
+              :disabled="passkey.pending.value"
+            >
+              {{ $t("passkey.add") }}
+            </UIButton>
+          </form>
+        </section>
+
+        <label class="flex items-center justify-between text-sm">
+          <span class="font-semibold">{{ $t("common.language") }}</span>
+          <LangSelect />
+        </label>
+      </div>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">

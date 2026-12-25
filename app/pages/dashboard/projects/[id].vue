@@ -26,45 +26,47 @@
       </div>
     </header>
 
-    <section class="flex flex-col gap-2">
-      <h2 class="font-semibold">{{ $t("project.episodes") }}</h2>
-      <p v-if="open.length === 0" class="text-sm text-muted-foreground">
-        {{ $t(project.progress.length ? "project.allReleased" : "project.noEpisodes") }}
-      </p>
-      <EpisodeRow
-        v-for="episode in open"
-        :key="episode.number"
-        :project
-        :episode
-        :pending
-        @mark="(role, done) => mark(episode.number, role, done)"
-        @release="release(episode.number, true)"
-      />
-      <details v-if="open.length < project.progress.length">
-        <summary class="cursor-pointer py-2 text-sm">
-          {{ $t("project.released", { n: project.progress.length - open.length }) }}
-        </summary>
+    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_auto]">
+      <section class="flex flex-col gap-2">
+        <h2 class="font-semibold">{{ $t("project.episodes") }}</h2>
+        <p v-if="open.length === 0" class="text-sm text-muted-foreground">
+          {{ $t(project.progress.length ? "project.allReleased" : "project.noEpisodes") }}
+        </p>
         <EpisodeRow
-          v-for="episode in released"
+          v-for="episode in open"
           :key="episode.number"
           :project
           :episode
           :pending
           @mark="(role, done) => mark(episode.number, role, done)"
-          @release="release(episode.number, false)"
+          @release="release(episode.number, true)"
         />
-      </details>
-    </section>
+        <details v-if="open.length < project.progress.length">
+          <summary class="cursor-pointer py-2 text-sm">
+            {{ $t("project.released", { n: project.progress.length - open.length }) }}
+          </summary>
+          <EpisodeRow
+            v-for="episode in released"
+            :key="episode.number"
+            :project
+            :episode
+            :pending
+            @mark="(role, done) => mark(episode.number, role, done)"
+            @release="release(episode.number, false)"
+          />
+        </details>
+      </section>
 
-    <section class="flex flex-col gap-2">
-      <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
-      <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
-        <template v-for="{ role, user } in project.assignees" :key="role.key">
-          <dt class="text-muted-foreground">{{ roleName(role) }}</dt>
-          <dd class="wrap-anywhere">{{ user?.username ?? "-" }}</dd>
-        </template>
-      </dl>
-    </section>
+      <section class="flex flex-col gap-2">
+        <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
+        <dl class="grid max-w-96 grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+          <template v-for="{ role, user } in project.assignees" :key="role.key">
+            <dt class="text-muted-foreground">{{ roleName(role) }}</dt>
+            <dd class="wrap-anywhere">{{ user?.username ?? "-" }}</dd>
+          </template>
+        </dl>
+      </section>
+    </div>
   </template>
   <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("project.missing") }}</p>
 </template>

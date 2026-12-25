@@ -17,7 +17,7 @@
       </option>
     </select>
   </div>
-  <div class="divide-y" :aria-busy="pending">
+  <div class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
     <ProjectCard
       v-for="project in projects"
       :key="project.id"

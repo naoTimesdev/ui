@@ -1,5 +1,5 @@
 <template>
-  <article class="flex gap-4 py-4">
+  <article class="flex gap-4 rounded-md border p-4">
     <NuxtLink :to="link" class="shrink-0" tabindex="-1" aria-hidden="true">
       <img
         :src="imageUrl(project.poster.image.url)"
