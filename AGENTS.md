@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Guidelines for coding agents (and people) working in this repository.
+
+The web panel of naoTimes Showtimes: Nuxt 4, Tailwind 4, reka-ui. Everything comes from the GraphQL API of
+`../showtimes-rs`, whose `docs/` holds the plan for all repositories. What is missing here is in its
+`docs/07-ui-backlog.md`.
+
+## Commands
+
+See [README.md](README.md). Run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm graphql` and `pnpm test` before every
+commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typecheck` also covers the templates.
+
+## Code
+
+- Queries live in `app/utils/queries.ts`, requests go through `useAuth().request`. Do not write types for answers by hand.
+- The server decides what someone may do. `useServers` only hides what would be refused.
+- Texts go in `i18n/locales/id.json` and `en.json`. The other languages only have the embed.
+- Errors of the API are shown by their code, `errors.<code>` in the texts.
+- Only `/embed` is rendered on the server, and only it may use `apiPrivateKey`. Never put a secret in `runtimeConfig.public`.
+- Do the most important thing in the most direct way. No taglines or explanations nobody asked for.
+
+## Git
+
+- Work on `refactor/postgresql`, never directly on `master`.
+- Agents may commit on their own when a piece of work is finished and passing.
+- Use [Conventional Commits](https://www.conventionalcommits.org), one logical change per commit, subject line only. Add
+  a body sparingly.
+- No `Co-Authored-By` or "generated with" lines.
+- Commits are signed. If signing fails, leave the work uncommitted and say so.
+- Stage explicit paths. Do not push, open pull requests or merge unless asked.
+- Never commit `.env`.
