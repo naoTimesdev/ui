@@ -396,6 +396,94 @@ export const DeleteServerMutation = graphql(`
   }
 `);
 
+// RSS feeds
+const Feed = graphql(`
+  fragment Feed on RssfeedGQL @_unmask {
+    id
+    url
+    enabled
+    integrations {
+      id
+      kind
+    }
+    display {
+      message
+      embed {
+        title
+        description
+        url
+        image
+        thumbnail
+        author
+        authorImage
+        footer
+        footerImage
+        color
+        timestamped
+      }
+    }
+  }
+`);
+export type Feed = ResultOf<typeof Feed>;
+export const FeedsQuery = graphql(
+  `
+    query Feeds($id: UlidGQL!) {
+      servers(ids: [$id]) {
+        nodes {
+          integrations {
+            id
+            kind
+          }
+          premiums(activeOnly: true) {
+            endsAt
+          }
+          rssFeeds {
+            ...Feed
+          }
+        }
+      }
+    }
+  `,
+  [Feed],
+);
+export const CreateFeedMutation = graphql(
+  `
+    mutation CreateFeed($input: RSSFeedCreateInputGQL!) {
+      createRssFeed(input: $input) {
+        ...Feed
+      }
+    }
+  `,
+  [Feed],
+);
+export const UpdateFeedMutation = graphql(
+  `
+    mutation UpdateFeed($id: UlidGQL!, $input: RSSFeedUpdateInputGQL!) {
+      updateRssFeed(id: $id, input: $input) {
+        ...Feed
+      }
+    }
+  `,
+  [Feed],
+);
+export const DeleteFeedMutation = graphql(`
+  mutation DeleteFeed($id: UlidGQL!) {
+    deleteRssFeed(id: $id) {
+      success
+    }
+  }
+`);
+export const FeedFieldsMutation = graphql(`
+  mutation FeedFields($id: UlidGQL!) {
+    previewRssFeed(id: $id) {
+      fields {
+        key
+        value
+      }
+    }
+  }
+`);
+
 // Users, only for admins
 export const UsersQuery = graphql(`
   query Users($search: String, $cursor: UlidGQL) {

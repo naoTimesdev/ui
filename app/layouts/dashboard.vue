@@ -97,6 +97,9 @@ const { t } = useI18n();
 const route = useRoute();
 const tabs = computed(() => [
   { to: "/dashboard", name: t("nav.projects") },
+  ...(servers.active && servers.isAtLeast(servers.active.id, "ADMIN")
+    ? [{ to: `/dashboard/servers/${servers.active.id}/rss`, name: "RSS" }]
+    : []),
   { to: `/dashboard/servers/${servers.active?.id}`, name: t("nav.settings") },
 ]);
 

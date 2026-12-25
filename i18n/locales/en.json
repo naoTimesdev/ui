@@ -317,7 +317,13 @@
     "4002": "This server already works on it in a collaboration",
     "5001": "This invite is gone",
     "5002": "This server is invited already",
-    "3001": "Project not found"
+    "3001": "Project not found",
+    "7001": "Feed not found",
+    "7002": "This feed is added already",
+    "7021": "The feed cannot be fetched, check the address",
+    "7022": "This address is not an RSS or Atom feed",
+    "7023": "The address is not valid",
+    "7024": "The limit of active feeds is reached, turn off another one first"
   },
   "embedCode": {
     "header": "Embed code",
@@ -414,5 +420,30 @@
     "inviteServer": "Invite a server",
     "search": "Search by name",
     "inviteName": "Invite {name}"
+  },
+  "rss": {
+    "header": "RSS feeds",
+    "address": "Feed address",
+    "premium": "Premium until {date}",
+    "url": "Title link",
+    "channel": "Discord channel ID",
+    "enabled": "Active",
+    "savedDisabled": "Saved, but not active because the limit of active feeds is reached",
+    "deleteTitle": "Remove this feed?",
+    "message": "Message",
+    "embed": "Embed",
+    "embedEmpty": "Fill in the title, description, image or thumbnail of the embed",
+    "description": "Description",
+    "image": "Image",
+    "thumbnail": "Thumbnail",
+    "author": "Author",
+    "authorImage": "Author image",
+    "footer": "Footer",
+    "footerImage": "Footer image",
+    "color": "Color",
+    "timestamped": "Show the release time",
+    "insert": "Insert",
+    "preview": "Preview",
+    "empty": "This feed has no posts to preview yet"
   }
 }

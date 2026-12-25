@@ -317,7 +317,13 @@
     "4002": "Peladen ini sudah mengerjakannya dalam kolaborasi",
     "5001": "Undangan ini sudah tidak ada",
     "5002": "Peladen ini sudah diundang",
-    "3001": "Proyek tidak ditemukan"
+    "3001": "Proyek tidak ditemukan",
+    "7001": "Umpan tidak ditemukan",
+    "7002": "Umpan ini sudah ditambahkan",
+    "7021": "Umpannya tidak bisa diambil, periksa alamatnya",
+    "7022": "Alamat ini bukan umpan RSS atau Atom",
+    "7023": "Alamatnya tidak benar",
+    "7024": "Batas umpan aktif sudah tercapai, matikan yang lain dulu"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -414,5 +420,30 @@
     "inviteServer": "Undang peladen",
     "search": "Cari nama peladen",
     "inviteName": "Undang {name}"
+  },
+  "rss": {
+    "header": "Umpan RSS",
+    "address": "Alamat umpan",
+    "premium": "Premium sampai {date}",
+    "url": "Tautan judul",
+    "channel": "ID kanal Discord",
+    "enabled": "Aktif",
+    "savedDisabled": "Tersimpan, tapi belum aktif karena batas umpan aktif sudah tercapai",
+    "deleteTitle": "Hapus umpan ini?",
+    "message": "Pesan",
+    "embed": "Embed",
+    "embedEmpty": "Isi judul, deskripsi, gambar, atau gambar kecil dari embednya",
+    "description": "Deskripsi",
+    "image": "Gambar",
+    "thumbnail": "Gambar kecil",
+    "author": "Nama pembuat",
+    "authorImage": "Gambar pembuat",
+    "footer": "Catatan kaki",
+    "footerImage": "Gambar catatan kaki",
+    "color": "Warna",
+    "timestamped": "Tampilkan waktu rilis",
+    "insert": "Sisipkan",
+    "preview": "Pratinjau",
+    "empty": "Umpan ini belum punya kiriman untuk pratinjau"
   }
 }
