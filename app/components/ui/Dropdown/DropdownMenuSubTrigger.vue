@@ -9,7 +9,7 @@
     "
   >
     <slot />
-    <Icon name="i-lucide-chevron-right" class="ml-auto h-4 w-4" />
+    <Icon name="i-lucide-chevron-right" class="ms-auto h-4 w-4" />
   </DropdownMenuSubTrigger>
 </template>
 

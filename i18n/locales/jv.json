@@ -1,4 +1,29 @@
 {
+  "app": {
+    "source": "Kode sumber",
+    "unavailable": {
+      "header": "Aplikasi ora kasedhiya",
+      "message": "Peladen sing ngladeni naoTimes lagi offline, mangga dienteni..."
+    },
+    "notFound": "Kaca ora ditemokake.",
+    "failed": "Ana sing salah, cobanen maneh mengko."
+  },
+  "login": {
+    "header": "Mlebu menyang naoTimes",
+    "discord": "Mlebu nganggo Discord",
+    "connect": "Utawa",
+    "submit": "Mlebu",
+    "passkey": "Nganggo passkey",
+    "forgot": "Lali tembung sandi",
+    "register": "Gawe akun"
+  },
+  "auth": {
+    "fails": {
+      "loading": "Gagal",
+      "started": "Login iki ora diwiwiti saka browser iki, cobanen maneh"
+    },
+    "loading": "Lagi ngautentikasi"
+  },
   "embed": {
     "error": {
       "notFound": "Tim ora ditemokake",
@@ -22,15 +47,37 @@
         "TS": "Tata Rias",
         "QC": "Tinjauan Akhir"
       },
-      "numberNeeds": "Episode {0} betah",
-      "number": "Episode {0}",
+      "number": {
+        "series": "Episode {n} | Episode {n} betah",
+        "movies": {
+          "singular": "Film | Film betah",
+          "plural": "Film {n} | Film {n} betah"
+        },
+        "ova": {
+          "singular": "OVA | OVA betah",
+          "plural": "OVA {n} | OVA {n} betah"
+        },
+        "books": {
+          "singular": "Buku | Buku betah",
+          "plural": "Buku {n} | Buku {n} betah"
+        },
+        "manga": "Bab {n} | Bab {n} betah",
+        "games": {
+          "singular": "Gim | Gim betah",
+          "plural": "Gim {n} | Gim {n} betah"
+        },
+        "vn": {
+          "singular": "VN | VN betah",
+          "plural": "VN {n} | VN {n} betah"
+        }
+      },
       "waitRelease": "Ngenteni dirilis...",
       "noProgress": "Durung ana kemajuan",
       "notAired": "Durung ditayangke",
       "showEpisodes": "Deleng {0} episode sabanjure...",
       "hideEpisodes": "Tutup...",
-      "aired": "Ditayangke {0}",
       "airing": "Siaran {0}",
+      "aired": "Ditayangke {0}",
       "collabWith": "Bebarengan karo {0}",
       "comma": ", "
     }
@@ -70,5 +117,387 @@
     "hour": "{n} tabuh | {n} tabuh",
     "minute": "{n} menit | {n} menit",
     "second": "{n} detik | {n} detik"
+  },
+  "common": {
+    "undo": "Balekake",
+    "close": "Tutup",
+    "save": "Simpen",
+    "saved": "Wis disimpen",
+    "cancel": "Batal",
+    "back": "Bali",
+    "continue": "Terusake",
+    "retry": "Cobanen maneh",
+    "remove": "Busak",
+    "language": "Basa",
+    "theme": "Ganti tema padhang/peteng",
+    "loading": "Lagi dimuat",
+    "copy": "Salin",
+    "copied": "Wis disalin",
+    "picture": "Gambar",
+    "typeToConfirm": "Ketik \"{text}\" kanggo nerusake",
+    "edit": "Owahi",
+    "add": "Tambah"
+  },
+  "register": {
+    "header": "Gawe akun",
+    "submit": "Gawe akun",
+    "login": "Wis duwe akun? Mlebu"
+  },
+  "forgot": {
+    "header": "Lali tembung sandi",
+    "submit": "Kirim pranala",
+    "sent": "Yen {email} wis kadhaftar, pranala kanggo ngganti tembung sandi wis dikirim mrana."
+  },
+  "reset": {
+    "header": "Tembung sandi anyar"
+  },
+  "verify": {
+    "header": "Verifikasi email",
+    "done": "Email wis diverifikasi."
+  },
+  "merge": {
+    "header": "Gabungake akun?",
+    "text": "Discord iki wis dienggo akun {name}. Kabeh duweke bakal pindhah menyang akun iki, banjur akun kuwi dibusak.",
+    "submit": "Gabungake"
+  },
+  "account": {
+    "username": "Jeneng",
+    "email": "Email",
+    "password": "Tembung sandi",
+    "newPassword": "Tembung sandi anyar",
+    "currentPassword": "Tembung sandi saiki",
+    "passwordHint": "Paling ora 10 karakter",
+    "login": "Email lan tembung sandi",
+    "unverified": "Email durung diverifikasi.",
+    "sendVerification": "Kirim pranala verifikasi",
+    "verificationSent": "Pranala verifikasi wis dikirim"
+  },
+  "discord": {
+    "none": "Durung disambungake",
+    "connect": "Sambungake",
+    "disconnect": "Pedhot",
+    "reconnect": "Sambungake maneh",
+    "reconnectText": "Sambungake maneh Discord kanggo nganggo fitur anyar."
+  },
+  "passkey": {
+    "header": "Passkey",
+    "name": "Jeneng passkey",
+    "add": "Tambah passkey",
+    "added": "Ditambahake {date}",
+    "removeName": "Busak passkey {name}"
+  },
+  "nav": {
+    "allServers": "Kabeh peladen",
+    "projects": "Proyek",
+    "account": "Akun",
+    "logout": "Metu",
+    "settings": "Setelan",
+    "users": "Panganggo",
+    "server": "Peladen"
+  },
+  "server": {
+    "add": "Tambah peladen",
+    "connect": "Pilih saka Discord",
+    "none": "Kowe ora duwe server Discord",
+    "registered": "Wis ditambahake",
+    "withoutDiscord": "Tambah tanpa Discord",
+    "name": "Jeneng",
+    "submit": "Tambah",
+    "missing": "Peladen ora ditemokake",
+    "channel": "Kanal woro-woro",
+    "unlinkTitle": "Pedhot server Discord?",
+    "unlinkText": "Prentah bot lan woro-woro ing kana bakal mandheg.",
+    "delete": "Busak peladen",
+    "deleteTitle": "Busak {name}?",
+    "deleteText": "Kabeh proyek, umpan RSS, lan kolaborasine melu kabusak. Iki ora bisa dibatalake.",
+    "id": "ID naoTimes",
+    "search": "Goleki jeneng utawa ID",
+    "projects": "{n} proyek",
+    "stats": "{total} proyek, {finished} rampung"
+  },
+  "project": {
+    "search": "Goleki judhul",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Mlaku",
+      "PAUSED": "Dileren",
+      "ARCHIVED": "Diarsipake"
+    },
+    "none": "Ora ana proyek",
+    "failed": "Gagal ngemot proyek",
+    "missing": "Proyek ora ditemokake",
+    "more": "Muat maneh ({n})",
+    "episode": "{unit} {n} saka {count}",
+    "noEpisodes": "Durung ana isine",
+    "allReleased": "Kabeh wis dirilis",
+    "released": "Wis dirilis ({n})",
+    "releasedCount": "{n}/{count} dirilis",
+    "delay": "Ditundha: {reason}",
+    "staff": "Staf",
+    "add": "Tambah proyek",
+    "addTo": "Bakal ditambahake menyang {server}.",
+    "edit": "Owahi proyek",
+    "title": "Judhul",
+    "poster": "Poster",
+    "aliases": "Alias",
+    "delete": "Busak proyek",
+    "deleteTitle": "Busak {title}?",
+    "deleteText": "Episode, staf, lan kolaborasine melu kabusak. Iki ora bisa dibatalake.",
+    "source": "Sumber",
+    "searchIn": "Goleki ing {source}",
+    "nothingFound": "Ora ditemokake",
+    "startDate": "Wiwit tayang",
+    "types": {
+      "MOVIES": "Film",
+      "SERIES": "Serial",
+      "OVA": "OVA",
+      "BOOKS": "Buku",
+      "MANGA": "Manga",
+      "LIGHT_NOVEL": "Novel entheng",
+      "GAMES": "Gim",
+      "VISUAL_NOVEL": "Novel visual",
+      "UNKNOWN": "Liyane"
+    },
+    "units": {
+      "SERIES": "Episode",
+      "OVA": "Episode",
+      "UNKNOWN": "Episode",
+      "MANGA": "Bab",
+      "LIGHT_NOVEL": "Volume",
+      "BOOKS": "Volume",
+      "MOVIES": "Bagean",
+      "GAMES": "Bagean",
+      "VISUAL_NOVEL": "Bagean"
+    },
+    "progress": "Kemajuan",
+    "isReleased": "Wis dirilis",
+    "notReleased": "Durung dirilis",
+    "aliasNumber": "Alias {n}",
+    "aliasEmpty": "Alias ora kena kosong",
+    "addAlias": "Tambah alias",
+    "removeAlias": "Busak alias {name}",
+    "createRole": "Gawe role Discord kanggo proyek iki",
+    "roleFailed": "Proyek wis ditambahake, nanging role Discord ora bisa digawe"
+  },
+  "progress": {
+    "done": "rampung",
+    "notDone": "durung rampung",
+    "release": "Rilis",
+    "unrelease": "Batal rilis",
+    "released": "{title} wis dirilis",
+    "unreleased": "Rilis {title} dibatalake",
+    "silent": "Tanpa woro-woro"
+  },
+  "errors": {
+    "offline": "Server ora bisa dihubungi, cobanen maneh",
+    "101": "Sesi wis entek, mlebua maneh",
+    "105": "Kakehan nyoba, entenana sawetara menit",
+    "130": "Pranala ora sah utawa wis dienggo",
+    "131": "Pranala wis kadaluwarsa",
+    "1002": "Email iki wis kadhaftar",
+    "1005": "Kowe ora duwe idin kanggo iki",
+    "1020": "Email utawa tembung sandi salah",
+    "1021": "Email Discord iki wis duwe akun. Mlebua nganggo tembung sandi, banjur sambungake Discord ing kaca akun",
+    "1022": "Akun iki wis disambungake menyang Discord liya, pedhoten dhisik",
+    "1023": "Discord iki duweke akun liya sing nganggo tembung sandi. Mlebua menyang akun kuwi lan pedhoten Discord ing kana dhisik",
+    "1024": "Server iki ora bisa ngirim email",
+    "1025": "Server iki ora ndhukung passkey",
+    "1026": "Passkey ora dikenal utawa ditolak",
+    "2002": "Server Discord iki wis kadhaftar",
+    "3004": "Proyek iki wis diarsipake",
+    "1027": "Sambungake Discord ing kaca akun, utawa mlebu maneh nganggo Discord, banjur cobanen maneh",
+    "1028": "Mung sing duwe server Discord iki sing bisa nyambungake",
+    "110": "Gambar iki ora bisa dienggo. Paling gedhe 2 MB lan 2048 piksel",
+    "120": "Gambar gagal disimpen, cobanen maneh",
+    "2001": "Peladen ora ditemokake",
+    "102": "Isian iki ora bisa ditampa, priksanen maneh",
+    "1001": "Panganggo ora ditemokake",
+    "1029": "Akun iki isih duwe peladen. Pilihen pemilik liya utawa busaken peladene dhisik",
+    "3006": "Proyek iki isih kosong",
+    "3007": "Tugas iki wis ana",
+    "6001": "Sumber iki ora didhukung",
+    "6003": "Gagal njupuk postere",
+    "6010": "Anilist ora mangsuli kanthi bener, cobanen maneh mengko",
+    "6011": "TMDB ora mangsuli kanthi bener, cobanen maneh mengko",
+    "6012": "VNDB ora mangsuli kanthi bener, cobanen maneh mengko",
+    "6030": "Cacahe episode durung dingerteni",
+    "6031": "Tanggal tayange durung jangkep",
+    "6032": "Tanggal tayange durung dingerteni",
+    "4001": "Kolaborasi iki wis rampung",
+    "4002": "Peladen iki wis nggarap proyek iki ing kolaborasi",
+    "5001": "Uleman iki wis ora ana",
+    "5002": "Peladen iki wis diulemi",
+    "3001": "Proyek ora ditemokake",
+    "7001": "Umpan ora ditemokake",
+    "7002": "Umpan iki wis ditambahake",
+    "7021": "Umpan ora bisa dijupuk, priksanen alamate",
+    "7022": "Alamat iki dudu umpan RSS utawa Atom",
+    "7023": "Alamate ora bener",
+    "7024": "Wates umpan aktif wis tekan, patenana liyane dhisik",
+    "132": "Kunci API ora ditemokake"
+  },
+  "embedCode": {
+    "header": "Kode sematan",
+    "color": "Werna",
+    "theme": "Tema",
+    "light": "Padhang",
+    "dark": "Peteng",
+    "open": "Bukak",
+    "colors": {
+      "red": "Abang",
+      "yellow": "Kuning",
+      "green": "Ijo",
+      "blue": "Biru",
+      "indigo": "Nila",
+      "purple": "Ungu",
+      "pink": "Jambon",
+      "none": "Tanpa werna"
+    }
+  },
+  "person": {
+    "label": "Wong",
+    "new": "Wong liya…",
+    "discordId": "ID Discord",
+    "discordIdHint": "Klik tengen wonge ing Discord, banjur Salin ID Pengguna",
+    "name": "Jeneng"
+  },
+  "member": {
+    "header": "Anggota",
+    "add": "Tambah anggota",
+    "privilege": "Hak akses",
+    "privileges": {
+      "OWNER": "Pemilik",
+      "ADMIN": "Admin",
+      "MANAGER": "Pangurus",
+      "PROJECT_MANAGER": "Pangurus proyek"
+    },
+    "ownerText": "Peladen mung duwe pemilik siji. Kowe bakal dadi admin.",
+    "projectCount": "{n} proyek",
+    "editName": "Owahi {name}",
+    "remove": "Tokake",
+    "removeName": "Tokake {name}",
+    "removeTitle": "Tokake {name}?",
+    "removeText": "Tugase ing proyek tetep ana, nanging ora bisa ngurus peladen iki maneh.",
+    "leave": "Metu",
+    "leaveTitle": "Metu saka {name}?",
+    "leaveText": "Mung admin peladen sing bisa nambahake kowe maneh."
+  },
+  "user": {
+    "search": "Goleki jeneng utawa ID Discord",
+    "admin": "Admin",
+    "joined": "Kadhaftar {date}",
+    "ghost": "Durung tau mlebu",
+    "none": "Ora ana panganggo",
+    "edit": "Owahi panganggo",
+    "delete": "Busak akun",
+    "deleteName": "Busak {name}",
+    "deleteTitle": "Busak akun {name}?",
+    "deleteText": "Hak akses lan tugase ing kabeh peladen melu ilang. Iki ora bisa dibatalake.",
+    "deleteOwnTitle": "Busak akunmu?",
+    "deleteOwnText": "Hak akses lan tugasmu ing kabeh peladen melu ilang. Iki ora bisa dibatalake."
+  },
+  "episode": {
+    "add": "Tambah {unit}",
+    "count": "Cacahe {unit}",
+    "edit": "Owahi {name}",
+    "airs": "Tayang",
+    "delay": "Alesan ditundha",
+    "delayHint": "Kosongna yen ora ditundha",
+    "removeSure": "Yakin dibusak?",
+    "sync": "Anyari saka {source}",
+    "editSingle": "Owahi rincian"
+  },
+  "staff": {
+    "edit": "Owahi staf",
+    "removeRole": "Busak tugas {name}",
+    "addPerson": "Tambah wong",
+    "addRole": "Tambah tugas",
+    "key": "Cekakan",
+    "keyHint": "Contone: TL",
+    "roleName": "Jeneng tugas {key}",
+    "person": "Sing nggarap {name}"
+  },
+  "collab": {
+    "header": "Kolaborasi",
+    "waiting": "{server} (ngenteni wangsulan)",
+    "retract": "Batalake",
+    "invite": "Ulemi",
+    "leave": "Metu saka kolaborasi",
+    "leaveTitle": "Metu saka kolaborasi?",
+    "leaveText": "Proyek iki tetep ana, nanging kemajuane ora padha maneh karo peladen liya.",
+    "incoming": "{source} ngajak {target} nggarap {title}",
+    "links": "Digabung karo proyekmu {title}, kemajuane dadi padha",
+    "copies": "Proyeke bakal ditambahake menyang peladenmu",
+    "accept": "Tampa",
+    "deny": "Tolak",
+    "inviteServer": "Ulemi peladen",
+    "search": "Goleki jeneng peladen",
+    "inviteName": "Ulemi {name}"
+  },
+  "rss": {
+    "header": "Umpan RSS",
+    "address": "Alamat umpan",
+    "premium": "Premium nganti {date}",
+    "url": "Pranala judhul",
+    "channel": "Kanal Discord",
+    "enabled": "Aktif",
+    "savedDisabled": "Wis disimpen, nanging durung aktif amarga wates umpan aktif wis tekan",
+    "deleteTitle": "Busak umpan iki?",
+    "message": "Pesen",
+    "embed": "Embed",
+    "embedEmpty": "Isinen judhul, deskripsi, gambar, utawa gambar cilik embede",
+    "description": "Deskripsi",
+    "image": "Gambar",
+    "thumbnail": "Gambar cilik",
+    "author": "Jeneng sing gawe",
+    "authorImage": "Gambar sing gawe",
+    "footer": "Cathetan sikil",
+    "footerImage": "Gambar cathetan sikil",
+    "color": "Werna",
+    "timestamped": "Tuduhake wektu rilis",
+    "insert": "Sisipake",
+    "preview": "Pratinjau",
+    "empty": "Umpan iki durung duwe kiriman kanggo pratinjau"
+  },
+  "premium": {
+    "header": "Premium",
+    "of": "Premium {name}",
+    "days": "Tambah pirang dina",
+    "end": "Cabut premium",
+    "sure": "Yakin dicabut?"
+  },
+  "about": {
+    "header": "Babagan",
+    "text": "naoTimes iku bot Discord lan web kanggo nyathet garapan fansub, digawe dening N4O wiwit taun 2019.",
+    "docs": "Dokumentasi",
+    "support": "Dhukung liwat Trakteer",
+    "thanks": "Matur nuwun",
+    "people": "Kresendo, para penerjemah embed, lan kabeh sing nganggo naoTimes."
+  },
+  "apiKey": {
+    "header": "Kunci API",
+    "add": "Gawe kunci API",
+    "capabilities": "Oleh dienggo kanggo",
+    "once": "Salinen saiki, kunci iki ora bisa dideleng maneh.",
+    "deleteTitle": "Busak kunci {name}?",
+    "deleteText": "Kabeh sing nganggo kunci iki langsung mandheg.",
+    "removeName": "Busak kunci {name}",
+    "can": {
+      "QUERY_SERVERS": "Deleng peladen",
+      "QUERY_PROJECTS": "Deleng proyek",
+      "QUERY_STATS": "Deleng statistik",
+      "QUERY_SEARCH": "Nggoleki",
+      "MANAGE_PROJECTS": "Owahi proyek",
+      "DELETE_PROJECTS": "Busak proyek",
+      "MANAGE_COLLABORATION": "Atur kolaborasi",
+      "MANAGE_RSS": "Atur umpan RSS",
+      "MANAGE_SERVERS": "Owahi peladen",
+      "DELETE_SERVERS": "Busak peladen",
+      "MANAGE_USERS": "Owahi akun"
+    }
+  },
+  "channel": {
+    "hint": "Klik tengen kanale ing Discord, banjur Salin ID",
+    "none": "Ora ana"
   }
 }

@@ -34,7 +34,7 @@
     <li v-for="item in results" :key="item.id">
       <button
         type="button"
-        class="flex size-full gap-3 rounded-md border p-3 text-left text-sm hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        class="flex size-full gap-3 rounded-md border p-3 text-start text-sm hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         @click="choose(item)"
       >
         <img

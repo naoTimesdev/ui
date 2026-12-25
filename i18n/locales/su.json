@@ -1,4 +1,29 @@
 {
+  "app": {
+    "source": "Kode sumber",
+    "unavailable": {
+      "header": "Aplikasi teu sadia",
+      "message": "Peladén nu ngaladénan naoTimes keur offline, mangga antosan..."
+    },
+    "notFound": "Kaca teu kapanggih.",
+    "failed": "Aya nu salah, cobian deui engké."
+  },
+  "login": {
+    "header": "Asup ka naoTimes",
+    "discord": "Asup maké Discord",
+    "connect": "Atawa",
+    "submit": "Asup",
+    "passkey": "Paké passkey",
+    "forgot": "Poho kecap sandi",
+    "register": "Jieun akun"
+  },
+  "auth": {
+    "fails": {
+      "loading": "Gagal",
+      "started": "Login ieu teu dimimitian tina browser ieu, cobian deui"
+    },
+    "loading": "Keur ngaoténtikasi"
+  },
   "embed": {
     "error": {
       "notFound": "Tim teu kapanggih",
@@ -22,15 +47,37 @@
         "TS": "Tata Rias",
         "QC": "Tinjauan Akhir"
       },
-      "numberNeeds": "Episode {0} peryogi",
-      "number": "Episode {0}",
+      "number": {
+        "series": "Episode {n} | Episode {n} peryogi",
+        "movies": {
+          "singular": "Pilem | Pilem peryogi",
+          "plural": "Pilem {n} | Pilem {n} peryogi"
+        },
+        "ova": {
+          "singular": "OVA | OVA peryogi",
+          "plural": "OVA {n} | OVA {n} peryogi"
+        },
+        "books": {
+          "singular": "Buku | Buku peryogi",
+          "plural": "Buku {n} | Buku {n} peryogi"
+        },
+        "manga": "Bab {n} | Bab {n} peryogi",
+        "games": {
+          "singular": "Gim | Gim peryogi",
+          "plural": "Gim {n} | Gim {n} peryogi"
+        },
+        "vn": {
+          "singular": "VN | VN peryogi",
+          "plural": "VN {n} | VN {n} peryogi"
+        }
+      },
       "waitRelease": "Ngantosan dirilis...",
       "noProgress": "Tacan aya kemajuan",
       "notAired": "Teu acan ditayangkeun",
       "showEpisodes": "Tingali {0} episode salajengna...",
       "hideEpisodes": "Tutup...",
-      "aired": "Disiarkeun {0}",
       "airing": "Ditayangkan {0}",
+      "aired": "Disiarkeun {0}",
       "collabWith": "Babarengan jeung {0}",
       "comma": ", "
     }
@@ -70,5 +117,387 @@
     "hour": "{n} jam | {n} jam",
     "minute": "{n} menit | {n} menit",
     "second": "{n} detik | {n} detik"
+  },
+  "common": {
+    "undo": "Bolaykeun",
+    "close": "Tutup",
+    "save": "Simpen",
+    "saved": "Geus disimpen",
+    "cancel": "Batal",
+    "back": "Balik",
+    "continue": "Teruskeun",
+    "retry": "Cobian deui",
+    "remove": "Hapus",
+    "language": "Basa",
+    "theme": "Ganti téma caang/poék",
+    "loading": "Keur dimuat",
+    "copy": "Salin",
+    "copied": "Geus disalin",
+    "picture": "Gambar",
+    "typeToConfirm": "Ketik \"{text}\" pikeun neruskeun",
+    "edit": "Robah",
+    "add": "Tambah"
+  },
+  "register": {
+    "header": "Jieun akun",
+    "submit": "Jieun akun",
+    "login": "Geus boga akun? Asup"
+  },
+  "forgot": {
+    "header": "Poho kecap sandi",
+    "submit": "Kirim tutumbu",
+    "sent": "Lamun {email} kadaptar, tutumbu pikeun ngaganti kecap sandi geus dikirim ka dinya."
+  },
+  "reset": {
+    "header": "Kecap sandi anyar"
+  },
+  "verify": {
+    "header": "Vérifikasi surélék",
+    "done": "Surélék geus diverifikasi."
+  },
+  "merge": {
+    "header": "Gabungkeun akun?",
+    "text": "Discord ieu geus dipaké ku akun {name}. Sadaya milikna bakal pindah ka akun ieu, tuluy akun éta dihapus.",
+    "submit": "Gabungkeun"
+  },
+  "account": {
+    "username": "Ngaran",
+    "email": "Surélék",
+    "password": "Kecap sandi",
+    "newPassword": "Kecap sandi anyar",
+    "currentPassword": "Kecap sandi ayeuna",
+    "passwordHint": "Sahanteuna 10 karakter",
+    "login": "Surélék jeung kecap sandi",
+    "unverified": "Surélék can diverifikasi.",
+    "sendVerification": "Kirim tutumbu vérifikasi",
+    "verificationSent": "Tutumbu vérifikasi geus dikirim"
+  },
+  "discord": {
+    "none": "Can disambungkeun",
+    "connect": "Sambungkeun",
+    "disconnect": "Pegatkeun",
+    "reconnect": "Sambungkeun deui",
+    "reconnectText": "Sambungkeun deui Discord pikeun maké fitur anyar."
+  },
+  "passkey": {
+    "header": "Passkey",
+    "name": "Ngaran passkey",
+    "add": "Tambah passkey",
+    "added": "Ditambahkeun {date}",
+    "removeName": "Hapus passkey {name}"
+  },
+  "nav": {
+    "allServers": "Sadaya peladén",
+    "projects": "Proyék",
+    "account": "Akun",
+    "logout": "Kaluar",
+    "settings": "Setélan",
+    "users": "Pamaké",
+    "server": "Peladén"
+  },
+  "server": {
+    "add": "Tambah peladén",
+    "connect": "Pilih tina Discord",
+    "none": "Anjeun teu boga server Discord",
+    "registered": "Geus ditambahkeun",
+    "withoutDiscord": "Tambah tanpa Discord",
+    "name": "Ngaran",
+    "submit": "Tambah",
+    "missing": "Peladén teu kapanggih",
+    "channel": "Kanal bewara",
+    "unlinkTitle": "Pegatkeun server Discord?",
+    "unlinkText": "Paréntah bot jeung bewara di dinya bakal eureun.",
+    "delete": "Hapus peladén",
+    "deleteTitle": "Hapus {name}?",
+    "deleteText": "Sadaya proyék, eupan RSS, jeung kolaborasina milu dihapus. Ieu teu bisa dibolaykeun.",
+    "id": "ID naoTimes",
+    "search": "Téangan ngaran atawa ID",
+    "projects": "{n} proyék",
+    "stats": "{total} proyék, {finished} réngsé"
+  },
+  "project": {
+    "search": "Téangan judul",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Lumangsung",
+      "PAUSED": "Direureuhkeun",
+      "ARCHIVED": "Diarsipkeun"
+    },
+    "none": "Taya proyék",
+    "failed": "Gagal muat proyék",
+    "missing": "Proyék teu kapanggih",
+    "more": "Muat deui ({n})",
+    "episode": "{unit} {n} ti {count}",
+    "noEpisodes": "Can aya eusina",
+    "allReleased": "Sadayana geus dirilis",
+    "released": "Geus dirilis ({n})",
+    "releasedCount": "{n}/{count} dirilis",
+    "delay": "Ditunda: {reason}",
+    "staff": "Staf",
+    "add": "Tambah proyék",
+    "addTo": "Bakal ditambahkeun ka {server}.",
+    "edit": "Robah proyék",
+    "title": "Judul",
+    "poster": "Poster",
+    "aliases": "Alias",
+    "delete": "Hapus proyék",
+    "deleteTitle": "Hapus {title}?",
+    "deleteText": "Episode, staf, jeung kolaborasina milu dihapus. Ieu teu bisa dibolaykeun.",
+    "source": "Sumber",
+    "searchIn": "Téangan di {source}",
+    "nothingFound": "Teu kapanggih",
+    "startDate": "Mimiti tayang",
+    "types": {
+      "MOVIES": "Pilem",
+      "SERIES": "Serial",
+      "OVA": "OVA",
+      "BOOKS": "Buku",
+      "MANGA": "Manga",
+      "LIGHT_NOVEL": "Novel hampang",
+      "GAMES": "Gim",
+      "VISUAL_NOVEL": "Novel visual",
+      "UNKNOWN": "Lianna"
+    },
+    "units": {
+      "SERIES": "Episode",
+      "OVA": "Episode",
+      "UNKNOWN": "Episode",
+      "MANGA": "Bab",
+      "LIGHT_NOVEL": "Volume",
+      "BOOKS": "Volume",
+      "MOVIES": "Bagian",
+      "GAMES": "Bagian",
+      "VISUAL_NOVEL": "Bagian"
+    },
+    "progress": "Kamajuan",
+    "isReleased": "Geus dirilis",
+    "notReleased": "Can dirilis",
+    "aliasNumber": "Alias {n}",
+    "aliasEmpty": "Alias teu meunang kosong",
+    "addAlias": "Tambah alias",
+    "removeAlias": "Hapus alias {name}",
+    "createRole": "Jieun role Discord pikeun proyék ieu",
+    "roleFailed": "Proyék geus ditambahkeun, tapi role Discord teu bisa dijieun"
+  },
+  "progress": {
+    "done": "réngsé",
+    "notDone": "can réngsé",
+    "release": "Rilis",
+    "unrelease": "Bolay rilis",
+    "released": "{title} geus dirilis",
+    "unreleased": "Rilis {title} dibolaykeun",
+    "silent": "Tanpa bewara"
+  },
+  "errors": {
+    "offline": "Server teu bisa dihubungi, cobian deui",
+    "101": "Sési geus béak, mangga asup deui",
+    "105": "Loba teuing nyobaan, antosan sababaraha menit",
+    "130": "Tutumbu teu sah atawa geus dipaké",
+    "131": "Tutumbu geus kadaluwarsa",
+    "1002": "Surélék ieu geus kadaptar",
+    "1005": "Anjeun teu boga idin pikeun ieu",
+    "1020": "Surélék atawa kecap sandi salah",
+    "1021": "Surélék Discord ieu geus boga akun. Asup maké kecap sandi, tuluy sambungkeun Discord dina kaca akun",
+    "1022": "Akun ieu geus disambungkeun ka Discord séjén, pegatkeun heula",
+    "1023": "Discord ieu milik akun séjén nu boga kecap sandi. Asup ka akun éta tuluy pegatkeun heula Discord di ditu",
+    "1024": "Server ieu teu bisa ngirim surélék",
+    "1025": "Server ieu teu ngarojong passkey",
+    "1026": "Passkey teu dipikawanoh atawa ditolak",
+    "2002": "Server Discord ieu geus kadaptar",
+    "3004": "Proyék ieu geus diarsipkeun",
+    "1027": "Sambungkeun Discord dina kaca akun, atawa asup deui maké Discord, tuluy cobian deui",
+    "1028": "Ngan nu boga server Discord ieu nu bisa nyambungkeunana",
+    "110": "Gambar ieu teu bisa dipaké. Panggedéna 2 MB jeung 2048 piksel",
+    "120": "Gambar gagal disimpen, cobian deui",
+    "2001": "Peladén teu kapanggih",
+    "102": "Eusian ieu teu bisa ditarima, pariksa deui",
+    "1001": "Pamaké teu kapanggih",
+    "1029": "Akun ieu masih boga peladén. Pilih nu boga séjén atawa hapus heula peladénna",
+    "3006": "Proyék ieu masih kosong",
+    "3007": "Tugas ieu geus aya",
+    "6001": "Sumber ieu teu dirojong",
+    "6003": "Gagal nyokot posterna",
+    "6010": "Anilist teu ngajawab kalawan bener, cobian deui engké",
+    "6011": "TMDB teu ngajawab kalawan bener, cobian deui engké",
+    "6012": "VNDB teu ngajawab kalawan bener, cobian deui engké",
+    "6030": "Jumlah episodena can kanyahoan",
+    "6031": "Tanggal tayangna can lengkep",
+    "6032": "Tanggal tayangna can kanyahoan",
+    "4001": "Kolaborasi ieu geus réngsé",
+    "4002": "Peladén ieu geus ngagarap proyék ieu dina kolaborasi",
+    "5001": "Uleman ieu geus euweuh",
+    "5002": "Peladén ieu geus diulem",
+    "3001": "Proyék teu kapanggih",
+    "7001": "Eupan teu kapanggih",
+    "7002": "Eupan ieu geus ditambahkeun",
+    "7021": "Eupan teu bisa dicokot, pariksa alamatna",
+    "7022": "Alamat ieu lain eupan RSS atawa Atom",
+    "7023": "Alamatna teu bener",
+    "7024": "Wates eupan aktif geus kahontal, pareuman heula nu séjén",
+    "132": "Konci API teu kapanggih"
+  },
+  "embedCode": {
+    "header": "Kode sematan",
+    "color": "Warna",
+    "theme": "Téma",
+    "light": "Caang",
+    "dark": "Poék",
+    "open": "Buka",
+    "colors": {
+      "red": "Beureum",
+      "yellow": "Konéng",
+      "green": "Héjo",
+      "blue": "Biru",
+      "indigo": "Nila",
+      "purple": "Wungu",
+      "pink": "Kayas",
+      "none": "Tanpa warna"
+    }
+  },
+  "person": {
+    "label": "Jalma",
+    "new": "Jalma séjén…",
+    "discordId": "ID Discord",
+    "discordIdHint": "Klik katuhu jalmana dina Discord, tuluy Salin ID Pengguna",
+    "name": "Ngaran"
+  },
+  "member": {
+    "header": "Anggota",
+    "add": "Tambah anggota",
+    "privilege": "Hak aksés",
+    "privileges": {
+      "OWNER": "Nu boga",
+      "ADMIN": "Admin",
+      "MANAGER": "Pangurus",
+      "PROJECT_MANAGER": "Pangurus proyék"
+    },
+    "ownerText": "Peladén ngan bisa dipiboga ku saurang. Anjeun bakal jadi admin.",
+    "projectCount": "{n} proyék",
+    "editName": "Robah {name}",
+    "remove": "Kaluarkeun",
+    "removeName": "Kaluarkeun {name}",
+    "removeTitle": "Kaluarkeun {name}?",
+    "removeText": "Tugasna dina proyék tetep aya, tapi teu bisa ngurus deui peladén ieu.",
+    "leave": "Kaluar",
+    "leaveTitle": "Kaluar ti {name}?",
+    "leaveText": "Ngan admin peladén nu bisa nambahkeun deui anjeun."
+  },
+  "user": {
+    "search": "Téangan ngaran atawa ID Discord",
+    "admin": "Admin",
+    "joined": "Kadaptar {date}",
+    "ghost": "Can kungsi asup",
+    "none": "Taya pamaké",
+    "edit": "Robah pamaké",
+    "delete": "Hapus akun",
+    "deleteName": "Hapus {name}",
+    "deleteTitle": "Hapus akun {name}?",
+    "deleteText": "Hak aksés jeung tugasna di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun.",
+    "deleteOwnTitle": "Hapus akun anjeun?",
+    "deleteOwnText": "Hak aksés jeung tugas anjeun di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun."
+  },
+  "episode": {
+    "add": "Tambah {unit}",
+    "count": "Jumlah {unit}",
+    "edit": "Robah {name}",
+    "airs": "Tayang",
+    "delay": "Alesan ditunda",
+    "delayHint": "Kosongkeun lamun teu ditunda",
+    "removeSure": "Yakin dihapus?",
+    "sync": "Anyarkeun ti {source}",
+    "editSingle": "Robah wincikan"
+  },
+  "staff": {
+    "edit": "Robah staf",
+    "removeRole": "Hapus tugas {name}",
+    "addPerson": "Tambah jalma",
+    "addRole": "Tambah tugas",
+    "key": "Singgetan",
+    "keyHint": "Contona: TL",
+    "roleName": "Ngaran tugas {key}",
+    "person": "Nu ngagarap {name}"
+  },
+  "collab": {
+    "header": "Kolaborasi",
+    "waiting": "{server} (ngantosan jawaban)",
+    "retract": "Bolaykeun",
+    "invite": "Ulem",
+    "leave": "Kaluar tina kolaborasi",
+    "leaveTitle": "Kaluar tina kolaborasi?",
+    "leaveText": "Proyék ieu tetep aya, tapi kamajuanana moal sarua deui jeung peladén séjén.",
+    "incoming": "{source} ngajak {target} ngagarap {title}",
+    "links": "Digabung jeung proyék anjeun {title}, kamajuanana jadi sarua",
+    "copies": "Proyékna bakal ditambahkeun ka peladén anjeun",
+    "accept": "Tarima",
+    "deny": "Tolak",
+    "inviteServer": "Ulem peladén",
+    "search": "Téangan ngaran peladén",
+    "inviteName": "Ulem {name}"
+  },
+  "rss": {
+    "header": "Eupan RSS",
+    "address": "Alamat eupan",
+    "premium": "Premium nepi ka {date}",
+    "url": "Tutumbu judul",
+    "channel": "Kanal Discord",
+    "enabled": "Aktif",
+    "savedDisabled": "Geus disimpen, tapi can aktif lantaran wates eupan aktif geus kahontal",
+    "deleteTitle": "Hapus eupan ieu?",
+    "message": "Pesen",
+    "embed": "Embed",
+    "embedEmpty": "Eusian judul, déskripsi, gambar, atawa gambar leutik embedna",
+    "description": "Déskripsi",
+    "image": "Gambar",
+    "thumbnail": "Gambar leutik",
+    "author": "Ngaran nu nyieun",
+    "authorImage": "Gambar nu nyieun",
+    "footer": "Catetan suku",
+    "footerImage": "Gambar catetan suku",
+    "color": "Warna",
+    "timestamped": "Témbongkeun waktu rilis",
+    "insert": "Selapkeun",
+    "preview": "Pratinjau",
+    "empty": "Eupan ieu can boga kiriman pikeun pratinjau"
+  },
+  "premium": {
+    "header": "Premium",
+    "of": "Premium {name}",
+    "days": "Tambah sabaraha poé",
+    "end": "Cabut premium",
+    "sure": "Yakin dicabut?"
+  },
+  "about": {
+    "header": "Ngeunaan",
+    "text": "naoTimes nyaéta bot Discord jeung wéb pikeun nyatet garapan fansub, dijieun ku N4O ti taun 2019.",
+    "docs": "Dokuméntasi",
+    "support": "Rojong ngaliwatan Trakteer",
+    "thanks": "Hatur nuhun",
+    "people": "Kresendo, para panarjamah embed, jeung sadayana nu maké naoTimes."
+  },
+  "apiKey": {
+    "header": "Konci API",
+    "add": "Jieun konci API",
+    "capabilities": "Meunang dipaké pikeun",
+    "once": "Salin ayeuna, konci ieu teu bisa ditempo deui.",
+    "deleteTitle": "Hapus konci {name}?",
+    "deleteText": "Sadaya nu maké konci ieu langsung eureun.",
+    "removeName": "Hapus konci {name}",
+    "can": {
+      "QUERY_SERVERS": "Tempo peladén",
+      "QUERY_PROJECTS": "Tempo proyék",
+      "QUERY_STATS": "Tempo statistik",
+      "QUERY_SEARCH": "Néangan",
+      "MANAGE_PROJECTS": "Robah proyék",
+      "DELETE_PROJECTS": "Hapus proyék",
+      "MANAGE_COLLABORATION": "Atur kolaborasi",
+      "MANAGE_RSS": "Atur eupan RSS",
+      "MANAGE_SERVERS": "Robah peladén",
+      "DELETE_SERVERS": "Hapus peladén",
+      "MANAGE_USERS": "Robah akun"
+    }
+  },
+  "channel": {
+    "hint": "Klik katuhu kanalna dina Discord, tuluy Salin ID",
+    "none": "Euweuh"
   }
 }

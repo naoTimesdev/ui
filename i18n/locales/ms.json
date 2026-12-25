@@ -1,4 +1,29 @@
 {
+  "app": {
+    "source": "Kod sumber",
+    "unavailable": {
+      "header": "Aplikasi tidak tersedia",
+      "message": "Pelayan yang menjalankan naoTimes sedang luar talian, sila tunggu..."
+    },
+    "notFound": "Halaman tidak ditemui.",
+    "failed": "Ada masalah, cuba lagi nanti."
+  },
+  "login": {
+    "header": "Log masuk ke naoTimes",
+    "discord": "Log masuk dengan Discord",
+    "connect": "Atau",
+    "submit": "Log masuk",
+    "passkey": "Guna kunci laluan",
+    "forgot": "Lupa kata laluan",
+    "register": "Cipta akaun"
+  },
+  "auth": {
+    "fails": {
+      "loading": "Gagal",
+      "started": "Log masuk ini tidak dimulakan dalam pelayar ini, cuba lagi"
+    },
+    "loading": "Mengesahkan"
+  },
   "embed": {
     "error": {
       "notFound": "Tiada pasukan ditemui",
@@ -22,15 +47,37 @@
         "TS": "Penata Huruf",
         "QC": "Tinjauan Akhir"
       },
-      "numberNeeds": "Episode {0} perlu",
-      "number": "Episode {0}",
-      "waitRelease": "Ngantosan dirilis...",
+      "number": {
+        "series": "Episod {n} | Episod {n} perlu",
+        "movies": {
+          "singular": "Filem | Filem perlu",
+          "plural": "Filem {n} | Filem {n} perlu"
+        },
+        "ova": {
+          "singular": "OVA | OVA perlu",
+          "plural": "OVA {n} | OVA {n} perlu"
+        },
+        "books": {
+          "singular": "Buku | Buku perlu",
+          "plural": "Buku {n} | Buku {n} perlu"
+        },
+        "manga": "Bab {n} | Bab {n} perlu",
+        "games": {
+          "singular": "Permainan | Permainan perlu",
+          "plural": "Permainan {n} | Permainan {n} perlu"
+        },
+        "vn": {
+          "singular": "VN | VN perlu",
+          "plural": "VN {n} | VN {n} perlu"
+        }
+      },
+      "waitRelease": "Menunggu dikeluarkan...",
       "noProgress": "Belum ada kemajuan",
       "notAired": "Belum ditayangkan",
-      "showEpisodes": "Lihat {0} episode selanjutnya...",
+      "showEpisodes": "Lihat {0} episod seterusnya...",
       "hideEpisodes": "Tutup...",
-      "aired": "Tayang {0}",
       "airing": "Tayang {0}",
+      "aired": "Tayang {0}",
       "collabWith": "Dengan kerjasama {0}",
       "comma": ", "
     }
@@ -58,7 +105,7 @@
         "future": "esok",
         "past": "semalam"
       },
-      "plural": "{n} poe | {n} poe"
+      "plural": "{n} hari | {n} hari"
     },
     "week": {
       "singular": {
@@ -70,5 +117,387 @@
     "hour": "{n} jam | {n} jam",
     "minute": "{n} minit | {n} minit",
     "second": "{n} saat | {n} saat"
+  },
+  "common": {
+    "undo": "Buat asal",
+    "close": "Tutup",
+    "save": "Simpan",
+    "saved": "Disimpan",
+    "cancel": "Batal",
+    "back": "Kembali",
+    "continue": "Teruskan",
+    "retry": "Cuba lagi",
+    "remove": "Padam",
+    "language": "Bahasa",
+    "theme": "Tukar tema cerah/gelap",
+    "loading": "Memuatkan",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "picture": "Gambar",
+    "typeToConfirm": "Taip \"{text}\" untuk meneruskan",
+    "edit": "Ubah",
+    "add": "Tambah"
+  },
+  "register": {
+    "header": "Cipta akaun",
+    "submit": "Cipta akaun",
+    "login": "Sudah ada akaun? Log masuk"
+  },
+  "forgot": {
+    "header": "Lupa kata laluan",
+    "submit": "Hantar pautan",
+    "sent": "Jika {email} mempunyai akaun, pautan untuk menukar kata laluan sudah dihantar ke sana."
+  },
+  "reset": {
+    "header": "Kata laluan baharu"
+  },
+  "verify": {
+    "header": "Sahkan e-mel",
+    "done": "E-mel sudah disahkan."
+  },
+  "merge": {
+    "header": "Gabungkan akaun?",
+    "text": "Discord ini digunakan oleh akaun {name}. Semua miliknya akan berpindah ke akaun ini, kemudian akaun itu dipadam.",
+    "submit": "Gabungkan"
+  },
+  "account": {
+    "username": "Nama",
+    "email": "E-mel",
+    "password": "Kata laluan",
+    "newPassword": "Kata laluan baharu",
+    "currentPassword": "Kata laluan semasa",
+    "passwordHint": "Sekurang-kurangnya 10 aksara",
+    "login": "E-mel dan kata laluan",
+    "unverified": "E-mel belum disahkan.",
+    "sendVerification": "Hantar pautan pengesahan",
+    "verificationSent": "Pautan pengesahan sudah dihantar"
+  },
+  "discord": {
+    "none": "Belum disambungkan",
+    "connect": "Sambungkan",
+    "disconnect": "Putuskan",
+    "reconnect": "Sambungkan semula",
+    "reconnectText": "Sambungkan semula Discord untuk menggunakan ciri baharu."
+  },
+  "passkey": {
+    "header": "Kunci laluan",
+    "name": "Nama kunci laluan",
+    "add": "Tambah kunci laluan",
+    "added": "Ditambah {date}",
+    "removeName": "Padam kunci laluan {name}"
+  },
+  "nav": {
+    "allServers": "Semua pelayan",
+    "projects": "Projek",
+    "account": "Akaun",
+    "logout": "Log keluar",
+    "settings": "Tetapan",
+    "users": "Pengguna",
+    "server": "Pelayan"
+  },
+  "server": {
+    "add": "Tambah pelayan",
+    "connect": "Pilih dari Discord",
+    "none": "Anda tidak memiliki sebarang pelayan Discord",
+    "registered": "Sudah ditambah",
+    "withoutDiscord": "Tambah tanpa Discord",
+    "name": "Nama",
+    "submit": "Tambah",
+    "missing": "Pelayan tidak ditemui",
+    "channel": "Saluran pengumuman",
+    "unlinkTitle": "Putuskan pelayan Discord?",
+    "unlinkText": "Arahan bot dan pengumuman di sana akan berhenti berfungsi.",
+    "delete": "Padam pelayan",
+    "deleteTitle": "Padam {name}?",
+    "deleteText": "Semua projek, suapan RSS dan kerjasamanya turut dipadam. Ini tidak boleh dibuat asal.",
+    "id": "ID naoTimes",
+    "search": "Cari nama atau ID",
+    "projects": "{n} projek",
+    "stats": "{total} projek, {finished} selesai"
+  },
+  "project": {
+    "search": "Cari tajuk",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Berjalan",
+      "PAUSED": "Dijeda",
+      "ARCHIVED": "Diarkibkan"
+    },
+    "none": "Tiada projek",
+    "failed": "Gagal memuatkan projek",
+    "missing": "Projek tidak ditemui",
+    "more": "Muat lagi ({n})",
+    "episode": "{unit} {n} daripada {count}",
+    "noEpisodes": "Belum ada isinya",
+    "allReleased": "Semuanya sudah dikeluarkan",
+    "released": "Sudah dikeluarkan ({n})",
+    "releasedCount": "{n}/{count} dikeluarkan",
+    "delay": "Ditangguhkan: {reason}",
+    "staff": "Staf",
+    "add": "Tambah projek",
+    "addTo": "Akan ditambah ke {server}.",
+    "edit": "Ubah projek",
+    "title": "Tajuk",
+    "poster": "Poster",
+    "aliases": "Alias",
+    "delete": "Padam projek",
+    "deleteTitle": "Padam {title}?",
+    "deleteText": "Episod, staf dan kerjasamanya turut dipadam. Ini tidak boleh dibuat asal.",
+    "source": "Sumber",
+    "searchIn": "Cari di {source}",
+    "nothingFound": "Tidak ditemui",
+    "startDate": "Mula tayang",
+    "types": {
+      "MOVIES": "Filem",
+      "SERIES": "Siri",
+      "OVA": "OVA",
+      "BOOKS": "Buku",
+      "MANGA": "Manga",
+      "LIGHT_NOVEL": "Novel ringan",
+      "GAMES": "Permainan",
+      "VISUAL_NOVEL": "Novel visual",
+      "UNKNOWN": "Lain-lain"
+    },
+    "units": {
+      "SERIES": "Episod",
+      "OVA": "Episod",
+      "UNKNOWN": "Episod",
+      "MANGA": "Bab",
+      "LIGHT_NOVEL": "Jilid",
+      "BOOKS": "Jilid",
+      "MOVIES": "Bahagian",
+      "GAMES": "Bahagian",
+      "VISUAL_NOVEL": "Bahagian"
+    },
+    "progress": "Kemajuan",
+    "isReleased": "Sudah dikeluarkan",
+    "notReleased": "Belum dikeluarkan",
+    "aliasNumber": "Alias {n}",
+    "aliasEmpty": "Alias tidak boleh kosong",
+    "addAlias": "Tambah alias",
+    "removeAlias": "Padam alias {name}",
+    "createRole": "Cipta peranan Discord untuk projek ini",
+    "roleFailed": "Projek sudah ditambah, tetapi peranan Discord tidak dapat dicipta"
+  },
+  "progress": {
+    "done": "selesai",
+    "notDone": "belum selesai",
+    "release": "Keluarkan",
+    "unrelease": "Batalkan keluaran",
+    "released": "{title} dikeluarkan",
+    "unreleased": "Keluaran {title} dibatalkan",
+    "silent": "Tanpa pengumuman"
+  },
+  "errors": {
+    "offline": "Pelayan tidak dapat dihubungi, cuba lagi",
+    "101": "Sesi sudah tamat, log masuk semula",
+    "105": "Terlalu banyak percubaan, tunggu beberapa minit",
+    "130": "Pautan tidak sah atau sudah digunakan",
+    "131": "Pautan sudah tamat tempoh",
+    "1002": "E-mel ini sudah mempunyai akaun",
+    "1005": "Anda tidak dibenarkan melakukan ini",
+    "1020": "E-mel atau kata laluan salah",
+    "1021": "E-mel Discord ini sudah mempunyai akaun. Log masuk dengan kata laluan, kemudian sambungkan Discord di halaman akaun",
+    "1022": "Akaun ini sudah disambungkan ke Discord lain, putuskan dahulu",
+    "1023": "Discord ini milik akaun lain yang mempunyai kata laluan. Log masuk ke akaun itu dan putuskan Discord di sana dahulu",
+    "1024": "Pelayan ini tidak dapat menghantar e-mel",
+    "1025": "Pelayan ini tidak menyokong kunci laluan",
+    "1026": "Kunci laluan tidak dikenali atau ditolak",
+    "2002": "Pelayan Discord ini sudah didaftarkan",
+    "3004": "Projek ini sudah diarkibkan",
+    "1027": "Sambungkan Discord di halaman akaun, atau log masuk semula dengan Discord, kemudian cuba lagi",
+    "1028": "Hanya pemilik pelayan Discord ini boleh menyambungkannya",
+    "110": "Gambar ini tidak boleh digunakan. Maksimum 2 MB dan 2048 piksel",
+    "120": "Gambar gagal disimpan, cuba lagi",
+    "2001": "Pelayan tidak ditemui",
+    "102": "Ini tidak dapat diterima, semak apa yang diisi",
+    "1001": "Pengguna tidak ditemui",
+    "1029": "Akaun ini masih memiliki pelayan. Pilih pemilik lain atau padam pelayan itu dahulu",
+    "3006": "Projek ini masih kosong",
+    "3007": "Tugas ini sudah ada",
+    "6001": "Sumber ini tidak disokong",
+    "6003": "Poster gagal dimuat turun",
+    "6010": "Anilist tidak menjawab dengan betul, cuba lagi nanti",
+    "6011": "TMDB tidak menjawab dengan betul, cuba lagi nanti",
+    "6012": "VNDB tidak menjawab dengan betul, cuba lagi nanti",
+    "6030": "Bilangan episod belum diketahui",
+    "6031": "Tarikh tayangan belum lengkap",
+    "6032": "Tarikh tayangan belum diketahui",
+    "4001": "Kerjasama ini sudah tamat",
+    "4002": "Pelayan ini sudah mengerjakannya dalam kerjasama",
+    "5001": "Jemputan ini sudah tiada",
+    "5002": "Pelayan ini sudah dijemput",
+    "3001": "Projek tidak ditemui",
+    "7001": "Suapan tidak ditemui",
+    "7002": "Suapan ini sudah ditambah",
+    "7021": "Suapan tidak dapat diambil, semak alamatnya",
+    "7022": "Alamat ini bukan suapan RSS atau Atom",
+    "7023": "Alamat tidak sah",
+    "7024": "Had suapan aktif sudah dicapai, matikan yang lain dahulu",
+    "132": "Kunci API tidak ditemui"
+  },
+  "embedCode": {
+    "header": "Kod benaman",
+    "color": "Warna",
+    "theme": "Tema",
+    "light": "Cerah",
+    "dark": "Gelap",
+    "open": "Buka",
+    "colors": {
+      "red": "Merah",
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "blue": "Biru",
+      "indigo": "Nila",
+      "purple": "Ungu",
+      "pink": "Merah jambu",
+      "none": "Tanpa warna"
+    }
+  },
+  "person": {
+    "label": "Orang",
+    "new": "Orang lain…",
+    "discordId": "ID Discord",
+    "discordIdHint": "Klik kanan orangnya di Discord, kemudian Salin ID Pengguna",
+    "name": "Nama"
+  },
+  "member": {
+    "header": "Ahli",
+    "add": "Tambah ahli",
+    "privilege": "Hak akses",
+    "privileges": {
+      "OWNER": "Pemilik",
+      "ADMIN": "Pentadbir",
+      "MANAGER": "Pengurus",
+      "PROJECT_MANAGER": "Pengurus projek"
+    },
+    "ownerText": "Pelayan hanya mempunyai seorang pemilik. Anda akan menjadi pentadbir.",
+    "projectCount": "{n} projek",
+    "editName": "Ubah {name}",
+    "remove": "Keluarkan",
+    "removeName": "Keluarkan {name}",
+    "removeTitle": "Keluarkan {name}?",
+    "removeText": "Tugasnya dalam projek kekal, tetapi dia tidak lagi boleh mengurus pelayan ini.",
+    "leave": "Keluar",
+    "leaveTitle": "Keluar dari {name}?",
+    "leaveText": "Hanya pentadbir pelayan boleh menambah anda semula."
+  },
+  "user": {
+    "search": "Cari nama atau ID Discord",
+    "admin": "Pentadbir",
+    "joined": "Berdaftar {date}",
+    "ghost": "Belum pernah log masuk",
+    "none": "Tiada pengguna",
+    "edit": "Ubah pengguna",
+    "delete": "Padam akaun",
+    "deleteName": "Padam {name}",
+    "deleteTitle": "Padam akaun {name}?",
+    "deleteText": "Hak akses dan tugasnya di semua pelayan turut hilang. Ini tidak boleh dibuat asal.",
+    "deleteOwnTitle": "Padam akaun anda?",
+    "deleteOwnText": "Hak akses dan tugas anda di semua pelayan turut hilang. Ini tidak boleh dibuat asal."
+  },
+  "episode": {
+    "add": "Tambah {unit}",
+    "count": "Bilangan {unit}",
+    "edit": "Ubah {name}",
+    "airs": "Tayang",
+    "delay": "Sebab ditangguhkan",
+    "delayHint": "Biarkan kosong jika tidak ditangguhkan",
+    "removeSure": "Pasti mahu padam?",
+    "sync": "Kemas kini dari {source}",
+    "editSingle": "Ubah butiran"
+  },
+  "staff": {
+    "edit": "Ubah staf",
+    "removeRole": "Padam tugas {name}",
+    "addPerson": "Tambah orang",
+    "addRole": "Tambah tugas",
+    "key": "Singkatan",
+    "keyHint": "Contoh: TL",
+    "roleName": "Nama tugas {key}",
+    "person": "Petugas {name}"
+  },
+  "collab": {
+    "header": "Kerjasama",
+    "waiting": "{server} (menunggu jawapan)",
+    "retract": "Tarik balik",
+    "invite": "Jemput",
+    "leave": "Keluar dari kerjasama",
+    "leaveTitle": "Keluar dari kerjasama?",
+    "leaveText": "Projek ini kekal, tetapi kemajuannya tidak lagi dikongsi dengan pelayan lain.",
+    "incoming": "{source} menjemput {target} mengerjakan {title}",
+    "links": "Digabungkan dengan projek anda {title}, kemajuannya akan dikongsi",
+    "copies": "Projek itu akan ditambah ke pelayan anda",
+    "accept": "Terima",
+    "deny": "Tolak",
+    "inviteServer": "Jemput pelayan",
+    "search": "Cari nama pelayan",
+    "inviteName": "Jemput {name}"
+  },
+  "rss": {
+    "header": "Suapan RSS",
+    "address": "Alamat suapan",
+    "premium": "Premium sehingga {date}",
+    "url": "Pautan tajuk",
+    "channel": "Saluran Discord",
+    "enabled": "Aktif",
+    "savedDisabled": "Disimpan, tetapi belum aktif kerana had suapan aktif sudah dicapai",
+    "deleteTitle": "Padam suapan ini?",
+    "message": "Mesej",
+    "embed": "Benaman",
+    "embedEmpty": "Isi tajuk, penerangan, gambar atau gambar kecil benaman itu",
+    "description": "Penerangan",
+    "image": "Gambar",
+    "thumbnail": "Gambar kecil",
+    "author": "Nama pengarang",
+    "authorImage": "Gambar pengarang",
+    "footer": "Nota kaki",
+    "footerImage": "Gambar nota kaki",
+    "color": "Warna",
+    "timestamped": "Tunjukkan masa keluaran",
+    "insert": "Sisipkan",
+    "preview": "Pratonton",
+    "empty": "Suapan ini belum mempunyai kiriman untuk dipratonton"
+  },
+  "premium": {
+    "header": "Premium",
+    "of": "Premium {name}",
+    "days": "Tambah berapa hari",
+    "end": "Tamatkan premium",
+    "sure": "Tamatkan sekarang?"
+  },
+  "about": {
+    "header": "Perihal",
+    "text": "naoTimes ialah bot Discord dan laman web untuk mencatat kerja kumpulan fansub, dibuat oleh N4O sejak 2019.",
+    "docs": "Dokumentasi",
+    "support": "Sokong melalui Trakteer",
+    "thanks": "Terima kasih",
+    "people": "Kresendo, semua penterjemah benaman, dan semua yang menggunakan naoTimes."
+  },
+  "apiKey": {
+    "header": "Kunci API",
+    "add": "Cipta kunci API",
+    "capabilities": "Boleh digunakan untuk",
+    "once": "Salin sekarang, kunci ini tidak dapat dilihat lagi.",
+    "deleteTitle": "Padam kunci {name}?",
+    "deleteText": "Semua yang menggunakan kunci ini akan berhenti berfungsi serta-merta.",
+    "removeName": "Padam kunci {name}",
+    "can": {
+      "QUERY_SERVERS": "Lihat pelayan",
+      "QUERY_PROJECTS": "Lihat projek",
+      "QUERY_STATS": "Lihat statistik",
+      "QUERY_SEARCH": "Carian",
+      "MANAGE_PROJECTS": "Ubah projek",
+      "DELETE_PROJECTS": "Padam projek",
+      "MANAGE_COLLABORATION": "Urus kerjasama",
+      "MANAGE_RSS": "Urus suapan RSS",
+      "MANAGE_SERVERS": "Ubah pelayan",
+      "DELETE_SERVERS": "Padam pelayan",
+      "MANAGE_USERS": "Ubah akaun"
+    }
+  },
+  "channel": {
+    "hint": "Klik kanan saluran itu di Discord, kemudian Salin ID",
+    "none": "Tiada"
   }
 }

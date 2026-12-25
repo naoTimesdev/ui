@@ -79,7 +79,7 @@
         <UIButton
           v-if="premium"
           variant="ghost"
-          class="mr-auto"
+          class="me-auto"
           :disabled="add.pending.value || end.pending.value"
           @click="end.submit"
         >

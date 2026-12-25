@@ -3,7 +3,7 @@
     <DiscordText v-if="message.trim()" :text="message.slice(0, 2000)" />
     <div
       v-if="embed"
-      class="flex max-w-lg flex-col gap-2 rounded-sm border border-l-4 bg-muted p-3"
+      class="flex max-w-lg flex-col gap-2 rounded-sm border border-s-4 bg-muted p-3"
       :style="{ borderLeftColor: border }"
     >
       <div class="flex gap-3">

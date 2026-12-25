@@ -1,7 +1,7 @@
 <template>
   <div class="grid min-h-screen lg:grid-cols-2">
     <div
-      class="hidden flex-col justify-between border-r border-zinc-300 bg-zinc-100 p-8 lg:flex dark:border-zinc-800 dark:bg-zinc-900"
+      class="hidden flex-col justify-between border-e border-zinc-300 bg-zinc-100 p-8 lg:flex dark:border-zinc-800 dark:bg-zinc-900"
     >
       <AppLogo class="text-2xl" />
       <p class="text-sm text-muted-foreground">

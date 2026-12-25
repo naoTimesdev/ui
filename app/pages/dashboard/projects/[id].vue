@@ -78,7 +78,7 @@
     >
       <section class="flex flex-col gap-2">
         <div class="flex min-h-9 flex-wrap items-center justify-end gap-2">
-          <h2 class="mr-auto font-semibold">
+          <h2 class="me-auto font-semibold">
             {{ single ? $t("project.progress") : unit }}
           </h2>
           <label v-if="canChange" class="flex items-center gap-2 text-sm">

@@ -89,7 +89,7 @@
         <section class="flex flex-col gap-3">
           <h2 class="font-semibold">Discord</h2>
           <div class="flex flex-wrap items-center gap-2 text-sm">
-            <span class="mr-auto">{{
+            <span class="me-auto">{{
               user.discord?.username ?? $t("discord.none")
             }}</span>
             <UIButton
@@ -115,7 +115,7 @@
         </section>
 
         <section v-if="hasPasskeys" class="flex flex-col gap-3">
-          <h2 class="font-semibold">Passkey</h2>
+          <h2 class="font-semibold">{{ $t("passkey.header") }}</h2>
           <ul class="flex flex-col gap-2 text-sm">
             <li
               v-for="item in user.passkeys"

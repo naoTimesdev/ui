@@ -180,6 +180,7 @@
     "reconnectText": "Hubungkan ulang Discord untuk memakai fitur baru."
   },
   "passkey": {
+    "header": "Passkey",
     "name": "Nama passkey",
     "add": "Tambah passkey",
     "added": "Ditambahkan {date}",

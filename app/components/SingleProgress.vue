@@ -24,7 +24,7 @@
           <span class="grow" :class="{ 'text-muted-foreground line-through': finished }">
             {{ roleName(role) }}
           </span>
-          <span class="text-right wrap-anywhere text-muted-foreground">
+          <span class="text-end wrap-anywhere text-muted-foreground">
             {{ people.get(role.key) ?? "-" }}
           </span>
         </label>

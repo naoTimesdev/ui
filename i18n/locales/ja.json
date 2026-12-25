@@ -1,4 +1,29 @@
 {
+  "app": {
+    "source": "ソースコード",
+    "unavailable": {
+      "header": "アプリを利用できません",
+      "message": "naoTimes の API は現在オフラインです。しばらくお待ちください。"
+    },
+    "notFound": "ページが見つかりません。",
+    "failed": "問題が発生しました。後でもう一度お試しください。"
+  },
+  "login": {
+    "header": "naoTimes にログイン",
+    "discord": "Discord でログイン",
+    "connect": "または",
+    "submit": "ログイン",
+    "passkey": "パスキーを使う",
+    "forgot": "パスワードを忘れた",
+    "register": "アカウントを作成"
+  },
+  "auth": {
+    "fails": {
+      "loading": "失敗しました",
+      "started": "このログインはこのブラウザーで開始されていません。もう一度お試しください"
+    },
+    "loading": "認証中"
+  },
   "embed": {
     "error": {
       "notFound": "サーバーが見つかりません",
@@ -51,8 +76,8 @@
       "notAired": "まだ放送されていない",
       "showEpisodes": "次の{0}つのエピソードを参照。。。",
       "hideEpisodes": "閉める。。。",
-      "aired": "{0}に放映された",
       "airing": "{0}に放映",
+      "aired": "{0}に放映された",
       "collabWith": "{0}と共同",
       "comma": "、"
     }
@@ -92,5 +117,387 @@
     "hour": "{n}時間 | {n}時間",
     "minute": "{n}分 | {n}分",
     "second": "{n}秒 | {n}秒"
+  },
+  "common": {
+    "undo": "元に戻す",
+    "close": "閉じる",
+    "save": "保存",
+    "saved": "保存しました",
+    "cancel": "キャンセル",
+    "back": "戻る",
+    "continue": "続ける",
+    "retry": "再試行",
+    "remove": "削除",
+    "language": "言語",
+    "theme": "ライト／ダークの切り替え",
+    "loading": "読み込み中",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "picture": "画像",
+    "typeToConfirm": "続けるには「{text}」と入力してください",
+    "edit": "編集",
+    "add": "追加"
+  },
+  "register": {
+    "header": "アカウントを作成",
+    "submit": "アカウントを作成",
+    "login": "アカウントをお持ちですか？ログイン"
+  },
+  "forgot": {
+    "header": "パスワードを忘れた",
+    "submit": "リンクを送信",
+    "sent": "{email} が登録されている場合、パスワード変更用のリンクを送信しました。"
+  },
+  "reset": {
+    "header": "新しいパスワード"
+  },
+  "verify": {
+    "header": "メールアドレスの確認",
+    "done": "メールアドレスを確認しました。"
+  },
+  "merge": {
+    "header": "アカウントを統合しますか？",
+    "text": "この Discord はアカウント「{name}」で使われています。すべての内容がこのアカウントに移り、そのアカウントは削除されます。",
+    "submit": "統合"
+  },
+  "account": {
+    "username": "名前",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "newPassword": "新しいパスワード",
+    "currentPassword": "現在のパスワード",
+    "passwordHint": "10文字以上",
+    "login": "メールアドレスとパスワード",
+    "unverified": "メールアドレスが未確認です。",
+    "sendVerification": "確認リンクを送信",
+    "verificationSent": "確認リンクを送信しました"
+  },
+  "discord": {
+    "none": "未接続",
+    "connect": "接続",
+    "disconnect": "接続を解除",
+    "reconnect": "再接続",
+    "reconnectText": "新機能を使うには Discord を再接続してください。"
+  },
+  "passkey": {
+    "header": "パスキー",
+    "name": "パスキーの名前",
+    "add": "パスキーを追加",
+    "added": "{date} に追加",
+    "removeName": "パスキー「{name}」を削除"
+  },
+  "nav": {
+    "allServers": "すべてのサーバー",
+    "projects": "プロジェクト",
+    "account": "アカウント",
+    "logout": "ログアウト",
+    "settings": "設定",
+    "users": "ユーザー",
+    "server": "サーバー"
+  },
+  "server": {
+    "add": "サーバーを追加",
+    "connect": "Discord から選ぶ",
+    "none": "所有している Discord サーバーがありません",
+    "registered": "追加済み",
+    "withoutDiscord": "Discord なしで追加",
+    "name": "名前",
+    "submit": "追加",
+    "missing": "サーバーが見つかりません",
+    "channel": "お知らせチャンネル",
+    "unlinkTitle": "Discord サーバーとの接続を解除しますか？",
+    "unlinkText": "そのサーバーではボットのコマンドとお知らせが使えなくなります。",
+    "delete": "サーバーを削除",
+    "deleteTitle": "「{name}」を削除しますか？",
+    "deleteText": "プロジェクト、RSS フィード、共同制作もすべて削除されます。この操作は元に戻せません。",
+    "id": "naoTimes ID",
+    "search": "名前または ID で検索",
+    "projects": "{n} 件のプロジェクト",
+    "stats": "プロジェクト {total} 件、完了 {finished} 件"
+  },
+  "project": {
+    "search": "タイトルを検索",
+    "status": "状態",
+    "statuses": {
+      "ACTIVE": "進行中",
+      "PAUSED": "一時停止",
+      "ARCHIVED": "アーカイブ済み"
+    },
+    "none": "プロジェクトがありません",
+    "failed": "プロジェクトを読み込めませんでした",
+    "missing": "プロジェクトが見つかりません",
+    "more": "さらに読み込む（{n}）",
+    "episode": "{unit} {n}／{count}",
+    "noEpisodes": "まだ何もありません",
+    "allReleased": "すべてリリース済みです",
+    "released": "リリース済み（{n}）",
+    "releasedCount": "{n}/{count} リリース済み",
+    "delay": "延期：{reason}",
+    "staff": "スタッフ",
+    "add": "プロジェクトを追加",
+    "addTo": "{server} に追加されます。",
+    "edit": "プロジェクトを編集",
+    "title": "タイトル",
+    "poster": "ポスター",
+    "aliases": "別名",
+    "delete": "プロジェクトを削除",
+    "deleteTitle": "「{title}」を削除しますか？",
+    "deleteText": "エピソード、スタッフ、共同制作も削除されます。この操作は元に戻せません。",
+    "source": "情報元",
+    "searchIn": "{source} で検索",
+    "nothingFound": "見つかりません",
+    "startDate": "放送開始日",
+    "types": {
+      "MOVIES": "映画",
+      "SERIES": "シリーズ",
+      "OVA": "OVA",
+      "BOOKS": "本",
+      "MANGA": "漫画",
+      "LIGHT_NOVEL": "ライトノベル",
+      "GAMES": "ゲーム",
+      "VISUAL_NOVEL": "ビジュアルノベル",
+      "UNKNOWN": "その他"
+    },
+    "units": {
+      "SERIES": "エピソード",
+      "OVA": "エピソード",
+      "UNKNOWN": "エピソード",
+      "MANGA": "章",
+      "LIGHT_NOVEL": "巻",
+      "BOOKS": "巻",
+      "MOVIES": "パート",
+      "GAMES": "パート",
+      "VISUAL_NOVEL": "パート"
+    },
+    "progress": "進捗",
+    "isReleased": "リリース済み",
+    "notReleased": "未リリース",
+    "aliasNumber": "別名 {n}",
+    "aliasEmpty": "別名は空にできません",
+    "addAlias": "別名を追加",
+    "removeAlias": "別名「{name}」を削除",
+    "createRole": "このプロジェクトの Discord ロールを作成",
+    "roleFailed": "プロジェクトは追加されましたが、Discord ロールを作成できませんでした"
+  },
+  "progress": {
+    "done": "完了",
+    "notDone": "未完了",
+    "release": "リリース",
+    "unrelease": "リリースを取り消す",
+    "released": "「{title}」をリリースしました",
+    "unreleased": "「{title}」のリリースを取り消しました",
+    "silent": "お知らせなし"
+  },
+  "errors": {
+    "offline": "サーバーに接続できません。もう一度お試しください",
+    "101": "セッションが終了しました。もう一度ログインしてください",
+    "105": "試行回数が多すぎます。数分お待ちください",
+    "130": "リンクが正しくないか、すでに使用されています",
+    "131": "リンクの有効期限が切れています",
+    "1002": "このメールアドレスはすでに登録されています",
+    "1005": "この操作を行う権限がありません",
+    "1020": "メールアドレスまたはパスワードが違います",
+    "1021": "この Discord のメールアドレスにはすでにアカウントがあります。パスワードでログインし、アカウントページで Discord を接続してください",
+    "1022": "このアカウントは別の Discord に接続されています。先に接続を解除してください",
+    "1023": "この Discord はパスワードを設定した別のアカウントのものです。そのアカウントにログインし、先に Discord の接続を解除してください",
+    "1024": "このサーバーはメールを送信できません",
+    "1025": "このサーバーはパスキーに対応していません",
+    "1026": "パスキーが不明か、拒否されました",
+    "2002": "この Discord サーバーはすでに登録されています",
+    "3004": "このプロジェクトはアーカイブ済みです",
+    "1027": "アカウントページで Discord を接続するか、Discord でログインし直してから、もう一度お試しください",
+    "1028": "接続できるのはこの Discord サーバーの所有者だけです",
+    "110": "この画像は使えません。最大 2 MB、2048 ピクセルです",
+    "120": "画像を保存できませんでした。もう一度お試しください",
+    "2001": "サーバーが見つかりません",
+    "102": "受け付けられませんでした。入力内容を確認してください",
+    "1001": "ユーザーが見つかりません",
+    "1029": "このアカウントはまだサーバーを所有しています。先に別の所有者を選ぶか、サーバーを削除してください",
+    "3006": "このプロジェクトはまだ空です",
+    "3007": "この担当はすでにあります",
+    "6001": "この情報元には対応していません",
+    "6003": "ポスターを取得できませんでした",
+    "6010": "Anilist から正しい応答がありません。後でもう一度お試しください",
+    "6011": "TMDB から正しい応答がありません。後でもう一度お試しください",
+    "6012": "VNDB から正しい応答がありません。後でもう一度お試しください",
+    "6030": "エピソード数がまだわかりません",
+    "6031": "日付がまだ確定していません",
+    "6032": "日付がまだわかりません",
+    "4001": "この共同制作は終了しました",
+    "4002": "このサーバーはすでに共同制作に参加しています",
+    "5001": "この招待はもうありません",
+    "5002": "このサーバーはすでに招待されています",
+    "3001": "プロジェクトが見つかりません",
+    "7001": "フィードが見つかりません",
+    "7002": "このフィードはすでに追加されています",
+    "7021": "フィードを取得できません。アドレスを確認してください",
+    "7022": "このアドレスは RSS または Atom フィードではありません",
+    "7023": "アドレスが正しくありません",
+    "7024": "有効なフィードの上限に達しました。先に別のフィードを無効にしてください",
+    "132": "API キーが見つかりません"
+  },
+  "embedCode": {
+    "header": "埋め込みコード",
+    "color": "色",
+    "theme": "テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "open": "開く",
+    "colors": {
+      "red": "赤",
+      "yellow": "黄",
+      "green": "緑",
+      "blue": "青",
+      "indigo": "藍",
+      "purple": "紫",
+      "pink": "ピンク",
+      "none": "なし"
+    }
+  },
+  "person": {
+    "label": "担当者",
+    "new": "ほかの人…",
+    "discordId": "Discord ID",
+    "discordIdHint": "Discord で相手を右クリックし、「ユーザー ID をコピー」を選んでください",
+    "name": "名前"
+  },
+  "member": {
+    "header": "メンバー",
+    "add": "メンバーを追加",
+    "privilege": "権限",
+    "privileges": {
+      "OWNER": "所有者",
+      "ADMIN": "管理者",
+      "MANAGER": "マネージャー",
+      "PROJECT_MANAGER": "プロジェクトマネージャー"
+    },
+    "ownerText": "サーバーの所有者は一人だけです。あなたは管理者になります。",
+    "projectCount": "{n} 件のプロジェクト",
+    "editName": "{name} を編集",
+    "remove": "外す",
+    "removeName": "{name} を外す",
+    "removeTitle": "{name} を外しますか？",
+    "removeText": "プロジェクトでの担当は残りますが、このサーバーを管理できなくなります。",
+    "leave": "退出",
+    "leaveTitle": "{name} から退出しますか？",
+    "leaveText": "再び追加できるのはサーバーの管理者だけです。"
+  },
+  "user": {
+    "search": "名前または Discord ID で検索",
+    "admin": "管理者",
+    "joined": "{date} に登録",
+    "ghost": "ログイン履歴なし",
+    "none": "ユーザーがいません",
+    "edit": "ユーザーを編集",
+    "delete": "アカウントを削除",
+    "deleteName": "{name} を削除",
+    "deleteTitle": "アカウント「{name}」を削除しますか？",
+    "deleteText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。",
+    "deleteOwnTitle": "自分のアカウントを削除しますか？",
+    "deleteOwnText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。"
+  },
+  "episode": {
+    "add": "{unit}を追加",
+    "count": "{unit}の数",
+    "edit": "{name} を編集",
+    "airs": "放送日時",
+    "delay": "延期の理由",
+    "delayHint": "延期がなければ空のままにしてください",
+    "removeSure": "本当に削除しますか？",
+    "sync": "{source} から更新",
+    "editSingle": "詳細を編集"
+  },
+  "staff": {
+    "edit": "スタッフを編集",
+    "removeRole": "担当「{name}」を削除",
+    "addPerson": "人を追加",
+    "addRole": "担当を追加",
+    "key": "略称",
+    "keyHint": "例：TL",
+    "roleName": "担当 {key} の名前",
+    "person": "{name} の担当者"
+  },
+  "collab": {
+    "header": "共同制作",
+    "waiting": "{server}（返答待ち）",
+    "retract": "取り消す",
+    "invite": "招待",
+    "leave": "共同制作から抜ける",
+    "leaveTitle": "共同制作から抜けますか？",
+    "leaveText": "このプロジェクトは残りますが、進捗はほかのサーバーと共有されなくなります。",
+    "incoming": "{source} が {title} の制作に {target} を招待しています",
+    "links": "あなたのプロジェクト「{title}」と結合され、進捗が共有されます",
+    "copies": "プロジェクトがあなたのサーバーに追加されます",
+    "accept": "承諾",
+    "deny": "辞退",
+    "inviteServer": "サーバーを招待",
+    "search": "名前で検索",
+    "inviteName": "{name} を招待"
+  },
+  "rss": {
+    "header": "RSS フィード",
+    "address": "フィードのアドレス",
+    "premium": "プレミアムは {date} まで",
+    "url": "タイトルのリンク",
+    "channel": "Discord チャンネル",
+    "enabled": "有効",
+    "savedDisabled": "保存しましたが、有効なフィードの上限に達しているため有効になっていません",
+    "deleteTitle": "このフィードを削除しますか？",
+    "message": "メッセージ",
+    "embed": "埋め込み",
+    "embedEmpty": "埋め込みのタイトル、説明、画像、サムネイルのいずれかを入力してください",
+    "description": "説明",
+    "image": "画像",
+    "thumbnail": "サムネイル",
+    "author": "作者",
+    "authorImage": "作者の画像",
+    "footer": "フッター",
+    "footerImage": "フッターの画像",
+    "color": "色",
+    "timestamped": "リリース日時を表示",
+    "insert": "挿入",
+    "preview": "プレビュー",
+    "empty": "このフィードにはプレビューできる投稿がまだありません"
+  },
+  "premium": {
+    "header": "プレミアム",
+    "of": "{name} のプレミアム",
+    "days": "追加する日数",
+    "end": "プレミアムを終了",
+    "sure": "今すぐ終了しますか？"
+  },
+  "about": {
+    "header": "naoTimes について",
+    "text": "naoTimes は、ファンサブグループの作業を記録する Discord ボットとウェブサイトです。2019年から N4O が制作しています。",
+    "docs": "ドキュメント",
+    "support": "Trakteer で支援",
+    "thanks": "謝辞",
+    "people": "Kresendo さん、埋め込みを翻訳してくれた皆さん、そして naoTimes を使ってくれるすべての皆さん。"
+  },
+  "apiKey": {
+    "header": "API キー",
+    "add": "API キーを作成",
+    "capabilities": "許可する操作",
+    "once": "今すぐコピーしてください。このキーは二度と表示できません。",
+    "deleteTitle": "キー「{name}」を削除しますか？",
+    "deleteText": "このキーを使っているものはすぐに動かなくなります。",
+    "removeName": "キー「{name}」を削除",
+    "can": {
+      "QUERY_SERVERS": "サーバーの閲覧",
+      "QUERY_PROJECTS": "プロジェクトの閲覧",
+      "QUERY_STATS": "統計の閲覧",
+      "QUERY_SEARCH": "検索",
+      "MANAGE_PROJECTS": "プロジェクトの変更",
+      "DELETE_PROJECTS": "プロジェクトの削除",
+      "MANAGE_COLLABORATION": "共同制作の管理",
+      "MANAGE_RSS": "RSS フィードの管理",
+      "MANAGE_SERVERS": "サーバーの変更",
+      "DELETE_SERVERS": "サーバーの削除",
+      "MANAGE_USERS": "アカウントの変更"
+    }
+  },
+  "channel": {
+    "hint": "Discord でチャンネルを右クリックし、「チャンネル ID をコピー」を選んでください",
+    "none": "なし"
   }
 }

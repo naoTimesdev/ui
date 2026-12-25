@@ -17,7 +17,7 @@
       v-if="canAdd"
       :as="NuxtLink"
       to="/dashboard/projects/new"
-      class="ml-auto"
+      class="ms-auto"
       :aria-label="$t('project.add')"
     >
       <Icon name="i-lucide-plus" class="size-4" />

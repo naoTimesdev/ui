@@ -83,11 +83,11 @@ export default defineComponent({
         case "small":
           return h("p", { class: "text-xs text-muted-foreground" }, children);
         case "quote":
-          return h("blockquote", { class: "border-l-4 pl-2" }, children);
+          return h("blockquote", { class: "border-s-4 ps-2" }, children);
         case "item":
           return h(
             "p",
-            { style: { paddingLeft: `${level + 1}em`, textIndent: "-1em" } },
+            { style: { paddingInlineStart: `${level + 1}em`, textIndent: "-1em" } },
             children,
           );
       }

@@ -31,7 +31,7 @@
         <UIButton
           v-if="servers.canManage(project) && !isSingle(project)"
           variant="ghost"
-          class="mr-auto"
+          class="me-auto"
           :disabled="remove.pending.value"
           @click="remove.submit"
         >

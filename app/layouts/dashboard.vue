@@ -27,12 +27,12 @@
           </UIDropdownMenuRadioGroup>
           <UIDropdownMenuSeparator />
           <UIDropdownMenuItem @select="navigateTo('/dashboard/new')">
-            <Icon name="i-lucide-plus" class="mr-2 size-4" />
+            <Icon name="i-lucide-plus" class="me-2 size-4" />
             {{ $t("server.add") }}
           </UIDropdownMenuItem>
         </UIDropdownMenuContent>
       </UIDropdownMenu>
-      <div class="ml-auto flex items-center gap-3">
+      <div class="ms-auto flex items-center gap-3">
         <DarkToggle />
         <UIDropdownMenu v-if="auth.user">
           <UIDropdownMenuTrigger as-child>
@@ -109,7 +109,7 @@
       </button>
       <button
         type="button"
-        class="ml-auto"
+        class="ms-auto"
         :aria-label="$t('common.close')"
         @click="isLater = true"
       >

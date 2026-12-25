@@ -16,7 +16,8 @@ commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typ
 - Queries live in `app/utils/queries.ts`, requests go through `useAuth().request`. Do not write types for answers by hand.
 - The login is in `HttpOnly` cookies that the API sets. Never ask for a token or store one in the browser.
 - The server decides what someone may do. `useServers` only hides what would be refused.
-- Texts go in `i18n/locales/id.json` and `en.json`. The other languages only have the embed.
+- Texts go in every file of `i18n/locales`, a test checks that none is missing. `ms-Arab` reads from right to left: use
+  `ms-`, `pe-` and `text-start`, not `ml-`, `pr-` and `text-left`.
 - Errors of the API are shown by their code, `errors.<code>` in the texts.
 - Only `/embed` is rendered on the server, and only it may use `apiPrivateKey`. Never put a secret in `runtimeConfig.public`.
 - Do the most important thing in the most direct way. No taglines or explanations nobody asked for.

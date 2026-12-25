@@ -180,6 +180,7 @@
     "reconnectText": "Reconnect Discord to use new features."
   },
   "passkey": {
+    "header": "Passkeys",
     "name": "Passkey name",
     "add": "Add passkey",
     "added": "Added {date}",
