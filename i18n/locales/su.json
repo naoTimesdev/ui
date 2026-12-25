@@ -286,7 +286,10 @@
     "unrelease": "Bolay rilis",
     "released": "{title} geus dirilis",
     "unreleased": "Rilis {title} dibolaykeun",
-    "silent": "Tanpa bewara"
+    "silent": "Tanpa bewara",
+    "releaseSure": "Rilis {title}?",
+    "releaseUrl": "Tutumbu rilis",
+    "releaseUrlHint": "Meunang dikosongkeun"
   },
   "errors": {
     "offline": "Server teu bisa dihubungi, cobian deui",

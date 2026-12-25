@@ -14,6 +14,7 @@ export function useProgress(
   async function send(change: {
     number: number;
     finished?: boolean;
+    releaseUrl?: string;
     statuses?: { role: string; finished: boolean }[];
     silent: boolean;
   }) {
@@ -40,29 +41,34 @@ export function useProgress(
     last = last.then(() => send(change));
   }
 
-  async function release(episode: Episode, finished: boolean) {
+  /** Returns if it was saved */
+  async function release(episode: Episode, finished: boolean, releaseUrl?: string) {
     const { number } = episode;
     const change = { number, silent: silent.value };
 
     if (pending.value) {
-      return;
+      return false;
     }
 
     pending.value = true;
     await last;
 
-    const done = await send({ ...change, finished });
+    const done = await send({ ...change, finished, ...(releaseUrl && { releaseUrl }) });
 
     pending.value = false;
 
     if (done) {
       const text = finished ? "progress.released" : "progress.unreleased";
-      const title = isSingle(project.value)
-        ? project.value.title
-        : `${project.value.title} ${entryName(episode)}`;
+      const title = fullName(project.value, episode);
+      // Releasing it again needs the link that it had
+      const before = !finished && episode.releaseUrl;
 
-      tell(t(text, { title }), () => send({ ...change, finished: !finished }));
+      tell(t(text, { title }), () =>
+        send({ ...change, finished: !finished, ...(before && { releaseUrl: before }) }),
+      );
     }
+
+    return done;
   }
 
   return { pending, silent, mark, release };

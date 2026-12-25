@@ -553,6 +553,10 @@ type EpisodeReleaseChangedGQL {
 	When it aired
 	"""
 	aired: DateTimeGQL
+	"""
+	Where the release can be found
+	"""
+	url: String
 }
 
 """
@@ -2085,6 +2089,10 @@ type ProjectProgressGQL {
 	Another name for the episode or chapter, show the number if there is none.
 	"""
 	title: String
+	"""
+	Where the release can be found.
+	"""
+	releaseUrl: String
 }
 
 """
@@ -2136,6 +2144,12 @@ input ProjectProgressUpdateInputGQL {
 	Another name for the episode/chapter, an empty one goes back to only the number
 	"""
 	title: String
+	"""
+	Where the release can be found, an empty one removes it
+	
+	Only released episodes have one: it is ignored for others, and undoing a release removes it
+	"""
+	releaseUrl: String
 	"""
 	The status of each role in the episode
 	

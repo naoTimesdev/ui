@@ -15,3 +15,14 @@ const SINGLE_KINDS: Project["kind"][] = [
 /** A project without episodes to speak of, so there is no need to number anything */
 export const isSingle = (project: Pick<Project, "kind" | "count">) =>
   project.count === 1 && SINGLE_KINDS.includes(project.kind);
+
+/** With its project, for where that is not clear */
+export function fullName(
+  project: Pick<Project, "kind" | "title" | "count">,
+  episode: Episode,
+): string {
+  return isSingle(project) ? project.title : `${project.title} ${entryName(episode)}`;
+}
+
+/** Same as what the API takes for the link of a release */
+export const LINK_PATTERN = "https?://.+";

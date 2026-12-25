@@ -116,7 +116,7 @@
           :episode="single"
           :pending
           @mark="(role, done) => mark(single!.number, role, done)"
-          @release="release(single, !single.finished)"
+          @release="single.finished ? release(single, false) : ask(single)"
           @edit="edit(single)"
         />
         <template v-else>
@@ -132,7 +132,7 @@
             :episode
             :pending
             @mark="(role, done) => mark(episode.number, role, done)"
-            @release="release(episode, true)"
+            @release="ask(episode)"
             @edit="edit(episode)"
           />
           <details v-if="open.length < project.progress.length">
@@ -180,6 +180,13 @@
       :project
       :episode="editing"
       @change="project = $event"
+    />
+    <ReleaseDialog
+      v-model:open="isReleasing"
+      :project
+      :episode="releasing"
+      :pending
+      :release
     />
   </template>
   <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("project.missing") }}</p>
@@ -258,6 +265,13 @@ const isEditing = ref(false);
 const isStaffing = ref(false);
 const editing = shallowRef<Episode>();
 const isBusy = ref(false);
+const isReleasing = ref(false);
+const releasing = shallowRef<Episode>();
+
+function ask(episode: Episode) {
+  releasing.value = episode;
+  isReleasing.value = true;
+}
 
 function edit(episode: Episode) {
   editing.value = episode;

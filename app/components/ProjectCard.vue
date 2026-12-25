@@ -55,11 +55,18 @@
           class="h-8"
           :variant="ready ? 'default' : 'outline'"
           :disabled="pending"
-          @click="releaseOnce"
+          @click="ask"
         >
           {{ $t("progress.release") }}
         </UIButton>
       </div>
+      <ReleaseDialog
+        v-model:open="isReleasing"
+        :project
+        :episode="releasing"
+        :pending
+        :release
+      />
     </div>
   </article>
 </template>
@@ -74,11 +81,13 @@ const link = computed(() => `/dashboard/projects/${props.project.id}`);
 const episode = computed(() => props.project.progress[0]);
 const ready = computed(() => episode.value?.statuses.every(({ finished }) => finished));
 
-// The next episode takes the place of this one, a double click must not release that too
-function releaseOnce(event: MouseEvent) {
-  if (episode.value && event.detail < 2) {
-    release(episode.value, true);
-  }
+const isReleasing = ref(false);
+// The next episode takes the place of this one, while the dialog still closes
+const releasing = shallowRef<Episode>();
+
+function ask() {
+  releasing.value = episode.value;
+  isReleasing.value = true;
 }
 
 const { pending, mark, release } = useProgress(

@@ -654,6 +654,7 @@ const Episode = graphql(`
     finished
     airDate
     delayReason
+    releaseUrl
     statuses {
       finished
       role {

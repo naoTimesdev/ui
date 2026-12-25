@@ -286,7 +286,10 @@
     "unrelease": "باتلکن کلوارن",
     "released": "{title} دکلوارکن",
     "unreleased": "کلوارن {title} دباتلکن",
-    "silent": "تنڤا ڤڠومومن"
+    "silent": "تنڤا ڤڠومومن",
+    "releaseSure": "کلوارکن {title}؟",
+    "releaseUrl": "ڤاوتن کلوارن",
+    "releaseUrlHint": "بوليه دبيارکن کوسوڠ"
   },
   "errors": {
     "offline": "ڤلاين تيدق داڤت دهوبوڠي، چوبا لاݢي",

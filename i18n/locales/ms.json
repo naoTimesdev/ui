@@ -286,7 +286,10 @@
     "unrelease": "Batalkan keluaran",
     "released": "{title} dikeluarkan",
     "unreleased": "Keluaran {title} dibatalkan",
-    "silent": "Tanpa pengumuman"
+    "silent": "Tanpa pengumuman",
+    "releaseSure": "Keluarkan {title}?",
+    "releaseUrl": "Pautan keluaran",
+    "releaseUrlHint": "Boleh dibiarkan kosong"
   },
   "errors": {
     "offline": "Pelayan tidak dapat dihubungi, cuba lagi",

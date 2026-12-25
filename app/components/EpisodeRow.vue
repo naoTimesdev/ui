@@ -3,6 +3,9 @@
     <div class="w-full sm:w-48">
       <p class="text-sm font-semibold wrap-anywhere">{{ entryName(episode) }}</p>
       <p class="text-xs text-muted-foreground"><EpisodeWhen :episode /></p>
+      <p v-if="episode.releaseUrl" class="text-xs">
+        <ReleaseLink :url="episode.releaseUrl" />
+      </p>
       <p v-if="episode.delayReason" class="text-xs text-yellow-700 dark:text-yellow-400">
         {{ $t("project.delay", { reason: episode.delayReason }) }}
       </p>

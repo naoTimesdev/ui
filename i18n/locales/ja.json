@@ -286,7 +286,10 @@
     "unrelease": "リリースを取り消す",
     "released": "「{title}」をリリースしました",
     "unreleased": "「{title}」のリリースを取り消しました",
-    "silent": "お知らせなし"
+    "silent": "お知らせなし",
+    "releaseSure": "「{title}」をリリースしますか？",
+    "releaseUrl": "リリースのリンク",
+    "releaseUrlHint": "任意"
   },
   "errors": {
     "offline": "サーバーに接続できません。もう一度お試しください",

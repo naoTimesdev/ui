@@ -286,7 +286,10 @@
     "unrelease": "Batal rilis",
     "released": "{title} wis dirilis",
     "unreleased": "Rilis {title} dibatalake",
-    "silent": "Tanpa woro-woro"
+    "silent": "Tanpa woro-woro",
+    "releaseSure": "Rilis {title}?",
+    "releaseUrl": "Pranala rilis",
+    "releaseUrlHint": "Oleh dikosongake"
   },
   "errors": {
     "offline": "Server ora bisa dihubungi, cobanen maneh",

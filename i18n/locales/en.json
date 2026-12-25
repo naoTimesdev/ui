@@ -286,7 +286,10 @@
     "unrelease": "Undo release",
     "released": "{title} released",
     "unreleased": "Release of {title} undone",
-    "silent": "Without announcement"
+    "silent": "Without announcement",
+    "releaseSure": "Release {title}?",
+    "releaseUrl": "Release link",
+    "releaseUrlHint": "Optional"
   },
   "errors": {
     "offline": "The server cannot be reached, try again",

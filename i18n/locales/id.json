@@ -286,7 +286,10 @@
     "unrelease": "Batal rilis",
     "released": "{title} dirilis",
     "unreleased": "Rilis {title} dibatalkan",
-    "silent": "Tanpa pengumuman"
+    "silent": "Tanpa pengumuman",
+    "releaseSure": "Rilis {title}?",
+    "releaseUrl": "Tautan rilis",
+    "releaseUrlHint": "Boleh dikosongkan"
   },
   "errors": {
     "offline": "Server tidak dapat dihubungi, coba lagi",

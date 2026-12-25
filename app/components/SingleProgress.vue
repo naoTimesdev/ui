@@ -1,6 +1,9 @@
 <template>
   <div class="flex flex-col gap-4">
-    <div v-if="episode.title || episode.airDate || episode.delayReason" class="text-sm">
+    <div
+      v-if="episode.title || episode.airDate || episode.delayReason || episode.releaseUrl"
+      class="text-sm"
+    >
       <p class="text-muted-foreground">
         {{ episode.title }}
         <template v-if="episode.title && episode.airDate"> · </template>
@@ -9,6 +12,7 @@
       <p v-if="episode.delayReason" class="text-yellow-700 dark:text-yellow-400">
         {{ $t("project.delay", { reason: episode.delayReason }) }}
       </p>
+      <p v-if="episode.releaseUrl"><ReleaseLink :url="episode.releaseUrl" /></p>
     </div>
     <ul class="flex flex-col border-b text-sm">
       <li v-for="{ role, finished } in episode.statuses" :key="role.key" class="border-t">

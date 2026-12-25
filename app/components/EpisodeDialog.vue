@@ -23,6 +23,16 @@
         :label="$t('episode.delay')"
         :hint="$t('episode.delayHint')"
       />
+      <UIField
+        v-if="episode.finished"
+        v-model="url"
+        :label="$t('progress.releaseUrl')"
+        :hint="$t('progress.releaseUrlHint')"
+        type="url"
+        placeholder="https://"
+        :pattern="LINK_PATTERN"
+        maxlength="512"
+      />
       <FormError :text="save.error.value ?? remove.error.value" />
       <DialogActions
         :pending="save.pending.value || remove.pending.value"
@@ -56,6 +66,7 @@ const { unit } = useUnit(() => project);
 const title = ref("");
 const airs = ref("");
 const delay = ref("");
+const url = ref("");
 const isSure = ref(false);
 
 const save = useSubmit(async () => {
@@ -66,13 +77,16 @@ const save = useSubmit(async () => {
   const reason = delay.value.trim();
   const change = {
     number: episode.number,
-    // Staff may only explain a delay, so nothing else can be in there
+    // Staff may only change the delay and the link, so nothing else can be in there
     ...(title.value.trim() !== (episode.title ?? "") && { title: title.value }),
     ...(airs.value !== toLocalInput(episode.airDate) && {
       aired: new Date(airs.value).toISOString(),
     }),
     ...(reason !== (episode.delayReason ?? "") &&
       (reason ? { delayReason: reason } : { unsetDelay: true })),
+    ...(url.value.trim() !== (episode.releaseUrl ?? "") && {
+      releaseUrl: url.value.trim(),
+    }),
   };
 
   if (Object.keys(change).length > 1) {
@@ -112,5 +126,6 @@ watch(open, () => {
   title.value = episode?.title ?? "";
   airs.value = toLocalInput(episode?.airDate ?? null);
   delay.value = episode?.delayReason ?? "";
+  url.value = episode?.releaseUrl ?? "";
 });
 </script>
