@@ -81,7 +81,11 @@
         type="date"
         required
       />
-      <p class="text-sm">{{ $t("project.addTo", { server: serverName }) }}</p>
+      <label v-if="hasDiscord" class="flex items-center gap-2 text-sm">
+        <input v-model="wantsRole" type="checkbox" class="size-4 accent-primary" />
+        {{ $t("project.createRole") }}
+      </label>
+      <p class="text-sm">{{ $t("project.addTo", { server: server?.name }) }}</p>
       <FormError :text="create.error.value" />
       <DialogActions
         :pending="create.pending.value"
@@ -107,9 +111,11 @@ const managed = computed(() =>
   servers.servers.filter(({ id }) => servers.isAtLeast(id, "MANAGER")),
 );
 const serverId = ref("");
-const serverName = computed(
-  () => managed.value.find(({ id }) => id === serverId.value)?.name,
+const server = computed(() => managed.value.find(({ id }) => id === serverId.value));
+const hasDiscord = computed(() =>
+  server.value?.integrations.some(({ kind }) => kind === "DISCORD_GUILD"),
 );
+const wantsRole = ref(true);
 
 const sources = shallowRef<Source[]>(["ANILIST"]);
 const source = ref<Source>("ANILIST");
@@ -191,10 +197,19 @@ const create = useSubmit(async () => {
         ...(needsDate.value && { startDate: new Date(date.value).toISOString() }),
       },
       assignees: [],
+      createDiscordRole: Boolean(hasDiscord.value && wantsRole.value),
     },
   });
 
-  await navigateTo(`/dashboard/projects/${createProject.id}`);
+  if (
+    hasDiscord.value &&
+    wantsRole.value &&
+    !createProject.integrations.some(({ kind }) => kind === "DISCORD_ROLE")
+  ) {
+    fail(new Error(t("project.roleFailed")));
+  }
+
+  await navigateTo(`/dashboard/projects/${createProject.id}?staff`);
 });
 
 // The list of servers can still be on its way

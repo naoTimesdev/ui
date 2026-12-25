@@ -7,12 +7,15 @@ export function useProgress(
   const { t } = useI18n();
   const { tell, fail } = useNotice();
   const pending = ref(false);
+  /** Do not tell the Discord server about it, for corrections */
+  const silent = ref(false);
   let last: Promise<unknown> = Promise.resolve();
 
   async function send(change: {
     number: number;
     finished?: boolean;
     statuses?: { role: string; finished: boolean }[];
+    silent: boolean;
   }) {
     try {
       const { updateProject } = await auth.request(UpdateProgressMutation, {
@@ -32,11 +35,14 @@ export function useProgress(
 
   /** Changes wait for the one before, so that marking many roles quickly keeps all of them */
   function mark(number: number, role: string, finished: boolean) {
-    last = last.then(() => send({ number, statuses: [{ role, finished }] }));
+    const change = { number, statuses: [{ role, finished }], silent: silent.value };
+
+    last = last.then(() => send(change));
   }
 
   async function release(episode: Episode, finished: boolean) {
     const { number } = episode;
+    const change = { number, silent: silent.value };
 
     if (pending.value) {
       return;
@@ -45,7 +51,7 @@ export function useProgress(
     pending.value = true;
     await last;
 
-    const done = await send({ number, finished });
+    const done = await send({ ...change, finished });
 
     pending.value = false;
 
@@ -55,9 +61,9 @@ export function useProgress(
         ? project.value.title
         : `${project.value.title} ${entryName(episode)}`;
 
-      tell(t(text, { title }), () => send({ number, finished: !finished }));
+      tell(t(text, { title }), () => send({ ...change, finished: !finished }));
     }
   }
 
-  return { pending, mark, release };
+  return { pending, silent, mark, release };
 }

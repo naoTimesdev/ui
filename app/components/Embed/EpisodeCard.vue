@@ -114,17 +114,9 @@ const formattedAirDate = computed(() => {
 });
 
 function localizeRole(role: { key: string; name: string }) {
-  const transRole = t(`embed.card.roles.${role.key}`, [], {
-    locale: props.language,
-    fallbackWarn: false,
-    missingWarn: false,
-  });
-
-  if (transRole === `embed.card.roles.${role.key}`) {
-    return role.name;
-  }
-
-  return transRole;
+  return role.name === defaultRoleName(role.key)
+    ? t(`embed.card.roles.${role.key}`, [], { locale: props.language })
+    : role.name;
 }
 
 function localizeEpisodeNumber(n: number, unfinishedCount: number) {

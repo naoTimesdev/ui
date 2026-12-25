@@ -81,6 +81,10 @@
           <h2 class="mr-auto font-semibold">
             {{ single ? $t("project.progress") : unit }}
           </h2>
+          <label v-if="canChange" class="flex items-center gap-2 text-sm">
+            <input v-model="silent" type="checkbox" class="size-4 accent-primary" />
+            {{ $t("progress.silent") }}
+          </label>
           <template v-if="servers.canManage(project)">
             <UIButton
               v-if="provider"
@@ -96,7 +100,12 @@
                 {{ $t("episode.add", { unit: unitInText }) }}
               </UIButton>
             </AddEpisodesDialog>
-            <StaffDialog v-if="single" :project @change="project = $event">
+            <StaffDialog
+              v-if="single"
+              v-model:open="isStaffing"
+              :project
+              @change="project = $event"
+            >
               <UIButton size="sm" variant="outline">{{ $t("staff.edit") }}</UIButton>
             </StaffDialog>
           </template>
@@ -149,6 +158,7 @@
           <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
           <StaffDialog
             v-if="servers.canManage(project)"
+            v-model:open="isStaffing"
             :project
             @change="project = $event"
           >
@@ -178,7 +188,8 @@
 <script setup lang="ts">
 definePageMeta({ layout: "dashboard" });
 
-const id = useRoute().params.id as string;
+const route = useRoute();
+const id = route.params.id as string;
 const auth = useAuth();
 const servers = useServers();
 const roleName = useRoleName();
@@ -211,7 +222,7 @@ async function load() {
   }
 }
 
-const { pending, mark, release } = useProgress(
+const { pending, silent, mark, release } = useProgress(
   // Only used by buttons, which need a project to show up
   project as Ref<ProjectDetail>,
   (progress, updated) => {
@@ -234,7 +245,17 @@ const provider = computed(
     )?.[1],
 );
 
+const canChange = computed(
+  () =>
+    project.value &&
+    (servers.canRelease(project.value) ||
+      project.value.assignees.some(({ role }) =>
+        servers.canMark(project.value!, role.key),
+      )),
+);
+
 const isEditing = ref(false);
+const isStaffing = ref(false);
 const editing = shallowRef<Episode>();
 const isBusy = ref(false);
 
@@ -270,6 +291,14 @@ async function remove() {
   await navigateTo("/dashboard");
 }
 
-onMounted(load);
+onMounted(async () => {
+  await load();
+
+  // The next step after adding a project
+  if ("staff" in route.query) {
+    isStaffing.value = true;
+    await navigateTo({ query: {} }, { replace: true });
+  }
+});
 useHead({ title: () => project.value?.title });
 </script>

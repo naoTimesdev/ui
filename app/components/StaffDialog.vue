@@ -3,19 +3,29 @@
     <template #trigger><slot /></template>
     <form :id="formId" class="flex flex-col gap-2" @submit.prevent="save.submit">
       <div v-for="row in rows" :key="row.key" class="flex items-center gap-2">
-        <label class="flex min-w-0 grow items-center gap-3 text-sm">
-          <span class="w-28 shrink-0 wrap-anywhere">{{ roleName(row) }}</span>
-          <UISelect v-model="row.person" class="w-full min-w-0">
-            <option value="">-</option>
-            <option v-for="person in people" :key="person.id" :value="person.id">
-              {{ person.username }}
-            </option>
-          </UISelect>
-        </label>
+        <UIInput
+          v-model="row.label"
+          class="w-2/5 shrink-0"
+          maxlength="64"
+          :required="!defaultRoleName(row.key)"
+          :placeholder="row.key"
+          :title="row.key"
+          :aria-label="$t('staff.roleName', { key: row.key })"
+        />
+        <UISelect
+          v-model="row.person"
+          class="w-full min-w-0"
+          :aria-label="$t('staff.person', { name: row.label || row.key })"
+        >
+          <option value="">-</option>
+          <option v-for="person in people" :key="person.id" :value="person.id">
+            {{ person.username }}
+          </option>
+        </UISelect>
         <UIButton
           size="icon"
           variant="ghost"
-          :aria-label="$t('staff.removeRole', { name: roleName(row) })"
+          :aria-label="$t('staff.removeRole', { name: row.label || row.key })"
           @click="rows = rows.filter((other) => other !== row)"
         >
           <Icon name="i-lucide-x" class="size-4" />
@@ -70,7 +80,8 @@
 <script setup lang="ts">
 interface Row {
   key: string;
-  name: string;
+  /** The name as it is shown, without one it goes back to what it was called at first */
+  label: string;
   /** The ID of who does it, empty for nobody */
   person: string;
 }
@@ -84,7 +95,7 @@ const roleName = useRoleName();
 const { fail } = useNotice();
 const formId = useId();
 
-const open = ref(false);
+const open = defineModel<boolean>("open", { default: false });
 const rows = ref<Row[]>([]);
 const people = shallowRef<Person[]>([]);
 const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
@@ -94,7 +105,7 @@ const newKey = ref("");
 const current = () =>
   project.assignees.map(({ role, user }) => ({
     key: role.key,
-    name: role.name,
+    label: roleName(role),
     person: user?.id ?? "",
   }));
 
@@ -128,7 +139,7 @@ const addRole = useSubmit(async () => {
     throw new Error(t("errors.3007"));
   }
 
-  rows.value.push({ key, name: newName.value.trim(), person: "" });
+  rows.value.push({ key, label: newName.value.trim(), person: "" });
   newName.value = "";
   newKey.value = "";
 });
@@ -139,10 +150,16 @@ const save = useSubmit(async () => {
   const roles = [
     ...[...before.values()]
       .filter(({ key }) => !after.has(key))
-      .map(({ key, name }) => ({ action: "REMOVE" as const, role: { key, name } })),
+      .map(({ key, label }) => ({
+        action: "REMOVE" as const,
+        role: { key, name: label },
+      })),
     ...rows.value
-      .filter(({ key }) => !before.has(key))
-      .map(({ key, name }) => ({ action: "ADD" as const, role: { key, name } })),
+      .filter(({ key, label }) => label.trim() !== before.get(key)?.label)
+      .map(({ key, label }) => ({
+        action: before.has(key) ? ("UPDATE" as const) : ("ADD" as const),
+        role: { key, name: label.trim() || (defaultRoleName(key) ?? key) },
+      })),
   ];
   const assignees = rows.value
     .filter(({ key, person }) => person !== (before.get(key)?.person ?? ""))
