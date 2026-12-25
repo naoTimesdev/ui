@@ -4,7 +4,7 @@ interface Notice {
   undo?: () => void;
 }
 
-/** One short message at the bottom of the page, about what just happened */
+/** One short message in the corner of the page, about what just happened */
 export function useNotice() {
   const notice = useState<Notice | undefined>("notice", () => shallowRef());
   const { t, te } = useI18n();

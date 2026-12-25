@@ -1,13 +1,17 @@
 <template>
   <!-- Always there, so that screen readers notice a new text in it -->
   <div
-    class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 sm:bottom-6 sm:justify-end sm:px-6"
     aria-live="polite"
   >
     <div
       v-if="notice"
       class="pointer-events-auto flex max-w-lg items-center gap-3 rounded-md border bg-popover px-4 py-3 text-sm shadow-lg"
       :class="{ 'border-red-500 dark:border-red-400': notice.error }"
+      @mouseenter="stop"
+      @mouseleave="start()"
+      @focusin="stop"
+      @focusout="start()"
     >
       <span>{{ notice.text }}</span>
       <button
@@ -27,7 +31,8 @@
 
 <script setup lang="ts">
 const { notice } = useNotice();
-const { start, stop } = useTimeoutFn(() => (notice.value = undefined), 8000, {
+// Stays while someone is about to use it
+const { start, stop } = useTimeoutFn(() => (notice.value = undefined), 5000, {
   immediate: false,
 });
 
