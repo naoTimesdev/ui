@@ -10,9 +10,9 @@ function show(nodes: MarkdownNode["children"]): string {
         return node;
       }
 
-      const { tag, level, href, children } = node;
+      const { tag, level, href, format, children } = node;
 
-      return `${tag}${level ?? ""}${href ? `<${href}>` : ""}(${show(children)})`;
+      return `${tag}${level ?? ""}${format ?? ""}${href ? `<${href}>` : ""}(${show(children)})`;
     })
     .join("");
 }
@@ -33,8 +33,14 @@ test("texts look like they do on Discord", () => {
     "> a\n> **b**\nc": "quote(a\nbold(b))c",
     ">>> a\n- b": "quote(a\nitem0(• b))",
     "- a\n  - b\n2. c": "item0(• a)item1(• b)item0(2. c)",
-    "<@&12> <#3> @everyone <:hi:45> <t:60:R>":
-      "mention(@12) mention(#3) mention(@everyone) :hi: time(60)",
+    "<@&12> <#3> @everyone <t:60:R> <t:60>":
+      "mention(@12) mention(#3) mention(@everyone) timeR(60) timef(60)",
+    ":newspaper::mega: | **:tada:**":
+      "emoji(:newspaper:)emoji(:mega:) | bold(emoji(:tada:))",
+    "<:hi:45><a:yo:67>":
+      "emoji<https://cdn.discordapp.com/emojis/45.webp>(:hi:)emoji<https://cdn.discordapp.com/emojis/67.gif>(:yo:)",
+    "`:tada:` https://a.b/:tada:/c a: b":
+      "code(:tada:) link<https://a.b/:tada:/c>(https://a.b/:tada:/c) a: b",
     "<b>&amp;</b>": "<b>&amp;</b>",
   };
 
@@ -46,7 +52,7 @@ test("texts look like they do on Discord", () => {
 test("a text that never closes anything is still fast", () => {
   const start = performance.now();
 
-  for (const part of ["*a", "[a](", "`", "_a ", "||", "> ", "**", "https://("]) {
+  for (const part of ["*a", "[a](", "`", "_a ", "||", "> ", "**", "https://(", ":a"]) {
     parseMarkdown(part.repeat(4096 / part.length));
   }
 

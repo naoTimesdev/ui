@@ -1,15 +1,42 @@
 import type { VNode } from "vue";
 
+const FORMATS: Record<string, Intl.DateTimeFormatOptions> = {
+  t: { timeStyle: "short" },
+  T: { timeStyle: "medium" },
+  d: { dateStyle: "short" },
+  D: { dateStyle: "long" },
+  f: { dateStyle: "long", timeStyle: "short" },
+  F: { dateStyle: "full", timeStyle: "short" },
+};
+/** The emoji by the names that Discord has for them, only loaded once a text is shown */
+const emoji = shallowRef<Map<string, string>>();
+
 /** A text of a message, with the Markdown of Discord */
 export default defineComponent({
   props: { text: { type: String, required: true } },
   setup(props) {
     const { locale } = useI18n();
 
-    function date(seconds: number) {
+    const now = useMinute();
+
+    // Without them the names stay, that is good enough
+    onMounted(async () => {
+      emoji.value ??= await import("~/assets/emoji.json").then(
+        (names) => new Map(Object.entries(names.default)),
+        () => undefined,
+      );
+    });
+
+    function date(seconds: number, format: string) {
       const parsed = new Date(seconds * 1000);
 
-      return Number.isNaN(parsed.getTime()) ? "?" : parsed.toLocaleString(locale.value);
+      if (Number.isNaN(parsed.getTime())) {
+        return "?";
+      }
+
+      return format === "R"
+        ? timeAgo(parsed, locale.value, now.value)
+        : parsed.toLocaleString(locale.value, FORMATS[format]);
     }
 
     function render(node: MarkdownNode | string): VNode | string {
@@ -17,7 +44,7 @@ export default defineComponent({
         return node;
       }
 
-      const { tag, level = 0, href } = node;
+      const { tag, level = 0, href, format = "f" } = node;
       const children = node.children.map(render);
 
       switch (tag) {
@@ -69,11 +96,23 @@ export default defineComponent({
             },
             children,
           );
-        // shortcut: always the full date, Discord also has short and relative ones
         case "time":
           return h("span", { class: "rounded-sm bg-foreground/10 px-0.5" }, [
-            date(Number(node.children[0])),
+            date(Number(node.children[0]), format),
           ]);
+        case "emoji": {
+          const name = String(node.children[0]);
+
+          return href
+            ? h("img", {
+                src: href,
+                alt: name,
+                title: name,
+                referrerpolicy: "no-referrer",
+                class: "inline size-[1.375em] object-contain align-bottom",
+              })
+            : (emoji.value?.get(name.slice(1, -1)) ?? name);
+        }
         case "heading":
           return h(
             "p",

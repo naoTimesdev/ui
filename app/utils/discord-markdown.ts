@@ -11,12 +11,16 @@ export interface MarkdownNode {
     | "link"
     | "mention"
     | "time"
+    | "emoji"
     | "heading"
     | "small"
     | "quote"
     | "item";
   children: (MarkdownNode | string)[];
+  /** Of a link, or the picture of an emoji that belongs to a Discord server */
   href?: string;
+  /** Which one of the letters of Discord a time has */
+  format?: string;
   /** Of a heading from 1 to 3, or how deep an item of a list is */
   level?: number;
 }
@@ -48,10 +52,19 @@ const INLINE: Rule[] = [
   // What ends a sentence is not a part of the address
   [/https?:\/\/[^\s<]+[^\s<.,:;"')\]*_~|]/y, (match) => link(match[0], [match[0]])],
   [
-    /<t:(-?\d{1,12})(?::[tTdDfFR])?>/y,
-    (match) => ({ tag: "time", children: [match[1]!] }),
+    /<t:(-?\d{1,12})(?::([tTdDfFR]))?>/y,
+    (match) => ({ tag: "time", format: match[2] ?? "f", children: [match[1]!] }),
   ],
-  [/<a?(:\w+:)\d+>/y, (match) => match[1]!],
+  [
+    /<(a?)(:\w+:)(\d+)>/y,
+    (match) => ({
+      tag: "emoji",
+      href: `https://cdn.discordapp.com/emojis/${match[3]}.${match[1] ? "gif" : "webp"}`,
+      children: [match[2]!],
+    }),
+  ],
+  // Not every name is one, whoever shows it has to look it up
+  [/:[\w+-]+:/y, (match) => ({ tag: "emoji", children: [match[0]] })],
   [
     /<(@|#)[!&]?(\d+)>/y,
     (match) => ({ tag: "mention", children: [match[1]! + match[2]!] }),
