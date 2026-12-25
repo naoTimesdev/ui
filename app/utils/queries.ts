@@ -371,6 +371,23 @@ export const ChannelsQuery = graphql(`
 export type DiscordChannel = NonNullable<
   ResultOf<typeof ChannelsQuery>["servers"]["nodes"][number]["discordChannels"]
 >[number];
+export const DiscordMembersQuery = graphql(`
+  query DiscordMembers($id: UlidGQL!, $search: String!) {
+    servers(ids: [$id]) {
+      nodes {
+        discordMembers(search: $search) {
+          id
+          username
+          nickname
+          avatar
+        }
+      }
+    }
+  }
+`);
+export type DiscordPerson = NonNullable<
+  ResultOf<typeof DiscordMembersQuery>["servers"]["nodes"][number]["discordMembers"]
+>[number];
 const Person = graphql(`
   fragment Person on UserGQL {
     id
@@ -453,6 +470,17 @@ export const StatsQuery = graphql(`
         total
         finished
       }
+    }
+  }
+`);
+export const ProjectStatsQuery = graphql(`
+  query ProjectStats($serverIds: [UlidGQL!]) {
+    projectStats(serverIds: $serverIds) {
+      total
+      finished
+      ongoing
+      releasedEpisodes
+      waitingEpisodes
     }
   }
 `);
@@ -1109,3 +1137,44 @@ export const StatusQuery = graphql(`
   }
 `);
 export type StatusProject = ResultOf<typeof StatusQuery>["projects"]["nodes"][number];
+
+const News = graphql(`
+  fragment News on NewsGQL {
+    id
+    message
+    link
+    created
+  }
+`);
+export type News = ResultOf<typeof News>;
+export const NewsQuery = graphql(
+  `
+    query News {
+      news(limit: 100) {
+        ...News
+      }
+    }
+  `,
+  [News],
+);
+export const CreateNewsMutation = graphql(`
+  mutation CreateNews($message: String!, $link: String) {
+    createNews(message: $message, link: $link) {
+      id
+    }
+  }
+`);
+export const UpdateNewsMutation = graphql(`
+  mutation UpdateNews($id: UlidGQL!, $message: String!, $link: String) {
+    updateNews(id: $id, message: $message, link: $link) {
+      id
+    }
+  }
+`);
+export const DeleteNewsMutation = graphql(`
+  mutation DeleteNews($id: UlidGQL!) {
+    deleteNews(id: $id) {
+      success
+    }
+  }
+`);

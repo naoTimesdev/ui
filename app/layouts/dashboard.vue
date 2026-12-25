@@ -83,7 +83,7 @@
               <NameAvatar :name="auth.user.username" :image="auth.user.avatar" />
             </button>
           </UIDropdownMenuTrigger>
-          <UIDropdownMenuContent align="end" class="w-52">
+          <UIDropdownMenuContent align="end" class="w-64">
             <UIDropdownMenuLabel class="truncate">{{
               auth.user.username
             }}</UIDropdownMenuLabel>
@@ -106,6 +106,21 @@
               <Icon name="i-lucide-users" class="size-4" />
               {{ $t("nav.users") }}
             </UIDropdownMenuItem>
+            <UIDropdownMenuItem
+              v-if="auth.user.kind !== 'USER'"
+              @select="navigateTo('/dashboard/news')"
+            >
+              <Icon name="i-lucide-megaphone" class="size-4" />
+              {{ $t("news.header") }}
+            </UIDropdownMenuItem>
+            <UIDropdownMenuItem @select="navigateTo('/dashboard/changelog')">
+              <Icon name="i-lucide-sparkles" class="size-4" />
+              {{ $t("changelog.header") }}
+              <span
+                class="ms-auto ps-2 text-xs whitespace-nowrap text-muted-foreground"
+                >{{ version }}</span
+              >
+            </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="navigateTo('/about')">
               <Icon name="i-lucide-info" class="size-4" />
               {{ $t("about.header") }}
@@ -119,36 +134,41 @@
       </div>
     </nav>
   </header>
-  <div
+  <PageBar
     v-if="auth.user?.discord?.reconnect && !isLater"
-    class="border-b bg-primary/10 px-4 py-2 text-sm sm:px-8"
+    class="bg-primary/10"
+    @close="isLater = true"
   >
-    <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-4 gap-y-2">
-      <span>{{ connect.error.value ?? $t("discord.reconnectText") }}</span>
-      <button
-        type="button"
-        class="font-semibold underline underline-offset-4"
-        :disabled="connect.pending.value"
-        @click="connect.submit"
-      >
-        {{ $t("discord.reconnect") }}
-      </button>
-      <button
-        type="button"
-        class="ms-auto"
-        :aria-label="$t('common.close')"
-        @click="isLater = true"
-      >
-        <Icon name="i-lucide-x" class="block size-4" />
-      </button>
-    </div>
-  </div>
+    <span>{{ connect.error.value ?? $t("discord.reconnectText") }}</span>
+    <button
+      type="button"
+      class="font-semibold underline underline-offset-4"
+      :disabled="connect.pending.value"
+      @click="connect.submit"
+    >
+      {{ $t("discord.reconnect") }}
+    </button>
+  </PageBar>
+  <PageBar v-if="latestNews" class="bg-muted" @close="seenNews = latestNews.id">
+    <span>{{ latestNews.message }}</span>
+    <a
+      v-if="latestNews.link"
+      :href="latestNews.link"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-semibold underline underline-offset-4"
+    >
+      {{ $t("news.more") }}
+    </a>
+  </PageBar>
   <div class="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
+import { version } from "~~/package.json";
+
 const auth = useAuth();
 const servers = useServers();
 const { fail } = useNotice();
@@ -156,6 +176,12 @@ const { t } = useI18n();
 const route = useRoute();
 const connect = useDiscordConnect();
 const isLater = useSessionStorage("naotimesui.reconnect-later", false);
+const { news, load: loadNews } = useNews();
+const seenNews = useLocalStorage("naotimesui.news-seen", "");
+/** The newest one, until it is closed. Newer IDs sort after older ones. */
+const latestNews = computed(() =>
+  news.value?.[0] && news.value[0].id > seenNews.value ? news.value[0] : undefined,
+);
 const tabs = computed(() => {
   const settings = `/dashboard/servers/${servers.active?.id}`;
 
@@ -201,5 +227,9 @@ function toProjects() {
   }
 }
 
-onMounted(() => servers.load().catch(fail));
+onMounted(() => {
+  servers.load().catch(fail);
+  // Nobody misses them if they cannot be loaded
+  loadNews().catch(() => undefined);
+});
 </script>

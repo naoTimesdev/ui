@@ -484,6 +484,28 @@ type DiscordGuildGQL {
 }
 
 """
+Someone in a Discord server
+"""
+type DiscordMemberGQL {
+	"""
+	Their ID on Discord
+	"""
+	id: String!
+	"""
+	The name of their account
+	"""
+	username: String!
+	"""
+	What they are called in the Discord server, if it is something else
+	"""
+	nickname: String
+	"""
+	The address of their avatar
+	"""
+	avatar: String
+}
+
+"""
 A Discord user that is connected to an account
 """
 type DiscordUserGQL {
@@ -1521,6 +1543,45 @@ type MutationRoot {
 		id: UlidGQL!
 	): OkResponse!
 	"""
+	Tell everyone who uses the dashboard something
+	"""
+	createNews(
+		"""
+		What happened
+		"""
+		message: String!,
+		"""
+		Where to read more
+		"""
+		link: String
+	): NewsGQL!
+	"""
+	Replace the message and the link of news, without a link it has none afterwards
+	"""
+	updateNews(
+		"""
+		The news ID to change
+		"""
+		id: UlidGQL!,
+		"""
+		What happened
+		"""
+		message: String!,
+		"""
+		Where to read more
+		"""
+		link: String
+	): NewsGQL!
+	"""
+	Delete news
+	"""
+	deleteNews(
+		"""
+		The news ID to delete
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
 	Preview RSS feed template or display.
 	
 	This uses the newest post that the server saw, or gets the feed if there is none yet. The
@@ -1551,6 +1612,32 @@ type MutationRoot {
 		"""
 		url: String!
 	): RSSFeedRenderedGQL
+}
+
+"""
+Something that everyone who uses the dashboard should know
+"""
+type NewsGQL {
+	"""
+	The ID, newer ones sort after older ones
+	"""
+	id: UlidGQL!
+	"""
+	What happened
+	"""
+	message: String!
+	"""
+	Where to read more
+	"""
+	link: String
+	"""
+	When it was written
+	"""
+	created: DateTimeGQL!
+	"""
+	When it was changed last
+	"""
+	updated: DateTimeGQL!
 }
 
 """
@@ -2751,6 +2838,24 @@ type QueryRoot {
 		id: UlidGQL!
 	): StatsGQL!
 	"""
+	The numbers of every project that `projects` would find
+	"""
+	projectStats(
+		"""
+		Limit projects to specific server IDs
+		"""
+		serverIds: [UlidGQL!]
+	): StatsProjectsGQL!
+	"""
+	The latest news for people who use the dashboard, the newest first
+	"""
+	news(
+		"""
+		The number of news to return
+		"""
+		limit: Int! = 20
+	): [NewsGQL!]!
+	"""
 	Do a external searvice metadata search
 	"""
 	search: QuerySearchRoot!
@@ -3406,6 +3511,18 @@ type ServerGQL {
 	"""
 	discordChannels: [DiscordChannelGQL!]
 	"""
+	Find people in the linked Discord server by the start of their name, only for members of this
+	server. At most 20, without bots.
+	
+	`null` if they cannot be looked up, mostly because the bot is not in there
+	"""
+	discordMembers(
+		"""
+		The start of the username or the nickname
+		"""
+		search: String!
+	): [DiscordMemberGQL!]
+	"""
 	The collaborations that wait for an answer, from and to this server, only for its managers
 	"""
 	collaborationInvites: [CollaborationInviteGQL!]!
@@ -3704,17 +3821,21 @@ type StatsProjectsGQL {
 	"""
 	total: Int!
 	"""
-	Total of finished projects
-	
-	This depends if all the project has "released" or "finished" status toggled
+	Total of projects with every episode released
 	"""
 	finished: Int!
 	"""
-	Total of projects in progress
-	
-	Inverse of finished projects
+	Total of active projects that are not finished, so without paused and archived ones
 	"""
-	unfinished: Int!
+	ongoing: Int!
+	"""
+	Total of released episodes
+	"""
+	releasedEpisodes: Int!
+	"""
+	Total of episodes that aired but are not released, only of active projects
+	"""
+	waitingEpisodes: Int!
 }
 
 """

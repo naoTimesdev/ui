@@ -27,11 +27,12 @@ commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typ
   `checked` in `@change`, as in `SingleProgress`.
 - Motion only with `transform` and `opacity`, and none with `prefers-reduced-motion`.
 - A link is only as wide as its text: in a flex column it needs `self-start` or `self-center`.
+- What people will notice goes in `CHANGELOG.md`, in Indonesian. The dashboard shows it.
 - Do the most important thing in the most direct way. No taglines or explanations nobody asked for.
 
 ## Git
 
-- Work on `refactor/postgresql`, never directly on `master`.
+- Work on `refactor/full-api`, never directly on `master`.
 - Agents may commit on their own when a piece of work is finished and passing.
 - Use [Conventional Commits](https://www.conventionalcommits.org), one logical change per commit, subject line only. Add
   a body sparingly.

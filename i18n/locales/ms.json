@@ -346,7 +346,9 @@
     "7022": "Alamat ini bukan suapan RSS atau Atom",
     "7023": "Alamat tidak sah",
     "7024": "Had suapan aktif sudah dicapai, matikan yang lain dahulu",
-    "132": "Kunci API tidak ditemui"
+    "132": "Kunci API tidak ditemui",
+    "8001": "Berita ini sudah tiada",
+    "8003": "Berita ini masih kosong"
   },
   "embedCode": {
     "header": "Kod benaman",
@@ -364,14 +366,17 @@
       "purple": "Ungu",
       "pink": "Merah jambu",
       "none": "Tanpa warna"
-    }
+    },
+    "guide": "Laras saiz"
   },
   "person": {
     "label": "Orang",
     "new": "Orang lain…",
-    "discordId": "ID Discord",
     "discordIdHint": "Klik kanan orangnya di Discord, kemudian Salin ID Pengguna",
-    "name": "Nama"
+    "name": "Nama",
+    "search": "Nama atau ID Discord",
+    "choose": "Pilih seseorang daripada hasil carian, atau masukkan ID Discord",
+    "change": "Tukar orang"
   },
   "member": {
     "header": "Ahli",
@@ -514,5 +519,26 @@
   "channel": {
     "hint": "Klik kanan saluran itu di Discord, kemudian Salin ID",
     "none": "Tiada"
+  },
+  "stats": {
+    "ongoing": "Projek berjalan",
+    "waiting": "Episod menunggu keluaran",
+    "released": "Episod dikeluarkan",
+    "finished": "Projek selesai"
+  },
+  "news": {
+    "header": "Berita",
+    "add": "Tambah berita",
+    "edit": "Ubah berita",
+    "text": "Dipaparkan di atas papan pemuka semua orang sehingga mereka menutupnya",
+    "message": "Kandungan",
+    "link": "Pautan (pilihan)",
+    "more": "Selanjutnya",
+    "publish": "Terbitkan",
+    "none": "Belum ada berita",
+    "deleteTitle": "Padam berita ini?"
+  },
+  "changelog": {
+    "header": "Yang baharu"
   }
 }

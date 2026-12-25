@@ -1,6 +1,7 @@
 <template>
   <h1 class="sr-only">{{ $t("nav.projects") }}</h1>
-  <CollabInvites @accepted="load()" />
+  <CollabInvites @accepted="refresh" />
+  <ProjectStats ref="stats" />
   <div class="flex items-center gap-3">
     <SearchInput v-model="search" :label="$t('project.search')" />
     <UISelect v-model="status" :aria-label="$t('project.status')">
@@ -86,6 +87,7 @@ const total = ref(0);
 const cursor = ref<string | null>(null);
 const pending = ref(true);
 const failed = ref(false);
+const stats = useTemplateRef<{ load: () => Promise<void> }>("stats");
 let latest = 0;
 
 /** Load the first page, or the one after `after` */
@@ -123,6 +125,12 @@ async function load(after?: string) {
 
 function replace(project: ProjectWithCurrent) {
   projects.value = projects.value.map((old) => (old.id === project.id ? project : old));
+  stats.value?.load();
+}
+
+function refresh() {
+  load();
+  stats.value?.load();
 }
 
 watchDebounced(search, () => load(), { debounce: 250 });

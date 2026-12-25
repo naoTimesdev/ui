@@ -8,31 +8,102 @@
     </UISelect>
   </UIField>
   <template v-if="chosen === SOMEONE_NEW">
-    <UIField
-      v-model="discordId"
-      :label="$t('person.discordId')"
-      :hint="$t('person.discordIdHint')"
-      inputmode="numeric"
-      pattern="\d{15,20}"
-      required
-    />
-    <UIField v-model="name" :label="$t('person.name')" maxlength="128" required />
+    <div v-if="member" class="flex items-center gap-3 rounded-md border p-2 text-sm">
+      <DiscordMember :member />
+      <UIButton
+        size="icon"
+        variant="ghost"
+        class="ms-auto"
+        :aria-label="$t('person.change')"
+        @click="member = undefined"
+      >
+        <Icon name="i-lucide-x" class="size-4" />
+      </UIButton>
+    </div>
+    <template v-else>
+      <UIField
+        v-model="search"
+        :label="$t('person.search')"
+        :hint="needsId ? $t('person.discordIdHint') : undefined"
+        type="search"
+        autocomplete="off"
+        maxlength="32"
+        required
+      />
+      <UIField
+        v-if="isId"
+        v-model="name"
+        :label="$t('person.name')"
+        maxlength="128"
+        required
+      />
+      <ul
+        v-else-if="found?.length"
+        class="max-h-64 divide-y overflow-y-auto rounded-md border"
+        :aria-busy="isSearching"
+      >
+        <li v-for="item in found" :key="item.id">
+          <button
+            type="button"
+            class="flex w-full items-center gap-3 p-2 text-start text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-hidden"
+            @click="member = item"
+          >
+            <DiscordMember :member="item" />
+          </button>
+        </li>
+      </ul>
+      <p v-else-if="found" class="text-sm">{{ $t("project.nothingFound") }}</p>
+    </template>
   </template>
 </template>
 
 <script setup lang="ts">
 const { serverId, people } = defineProps<{
   serverId: string;
-  /** Who can be chosen without knowing their Discord ID */
+  /** Who can be chosen without looking for them on Discord */
   people: Person[];
 }>();
 
 const SOMEONE_NEW = "";
 
+const { t } = useI18n();
 const auth = useAuth();
 const chosen = ref(people[0]?.id ?? SOMEONE_NEW);
-const discordId = ref("");
+const search = ref("");
 const name = ref("");
+/** `null` if the API cannot look there, then only an ID works */
+const found = shallowRef<DiscordPerson[] | null>();
+const member = shallowRef<DiscordPerson>();
+const isSearching = ref(false);
+let latest = 0;
+
+const isId = computed(() => /^\d{15,20}$/.test(search.value.trim()));
+const needsId = computed(
+  () => !isId.value && (found.value === null || found.value?.length === 0),
+);
+
+async function find() {
+  const query = search.value.trim();
+  const current = ++latest;
+
+  if (!query || isId.value) {
+    found.value = undefined;
+
+    return;
+  }
+
+  isSearching.value = true;
+
+  const answer = await auth
+    .request(DiscordMembersQuery, { id: serverId, search: query })
+    .catch(() => undefined);
+
+  // Typing on makes older answers useless
+  if (current === latest) {
+    found.value = answer?.servers.nodes[0]?.discordMembers ?? null;
+    isSearching.value = false;
+  }
+}
 
 /** The chosen person, someone new gets an account that waits for them to log in */
 async function resolve(): Promise<Person> {
@@ -42,17 +113,23 @@ async function resolve(): Promise<Person> {
     return known;
   }
 
+  if (!member.value && !isId.value) {
+    throw new Error(t("person.choose"));
+  }
+
   const { ensureDiscordUser } = await auth.request(EnsurePersonMutation, {
-    discordId: discordId.value.trim(),
-    name: name.value.trim(),
+    discordId: member.value?.id ?? search.value.trim(),
+    name: member.value?.username ?? name.value.trim(),
     serverId,
   });
 
-  discordId.value = "";
+  member.value = undefined;
+  search.value = "";
   name.value = "";
 
   return ensureDiscordUser;
 }
 
+watchDebounced(search, find, { debounce: 250 });
 defineExpose({ resolve });
 </script>

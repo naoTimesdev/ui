@@ -346,7 +346,9 @@
     "7022": "Alamat ini bukan umpan RSS atau Atom",
     "7023": "Alamatnya tidak benar",
     "7024": "Batas umpan aktif sudah tercapai, matikan yang lain dulu",
-    "132": "Kunci API tidak ditemukan"
+    "132": "Kunci API tidak ditemukan",
+    "8001": "Berita ini sudah tidak ada",
+    "8003": "Beritanya masih kosong"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -364,14 +366,17 @@
       "purple": "Ungu",
       "pink": "Merah muda",
       "none": "Tanpa warna"
-    }
+    },
+    "guide": "Atur ukuran"
   },
   "person": {
     "label": "Orang",
     "new": "Orang lain…",
-    "discordId": "ID Discord",
     "discordIdHint": "Klik kanan orangnya di Discord, lalu Salin ID Pengguna",
-    "name": "Nama"
+    "name": "Nama",
+    "search": "Nama atau ID Discord",
+    "choose": "Pilih salah satu dari hasil pencarian, atau masukkan ID Discord",
+    "change": "Ganti orang"
   },
   "member": {
     "header": "Anggota",
@@ -514,5 +519,26 @@
   "channel": {
     "hint": "Klik kanan kanalnya di Discord, lalu Salin ID",
     "none": "Tidak ada"
+  },
+  "stats": {
+    "ongoing": "Proyek berjalan",
+    "waiting": "Episode menunggu rilis",
+    "released": "Episode dirilis",
+    "finished": "Proyek selesai"
+  },
+  "news": {
+    "header": "Berita",
+    "add": "Tambah berita",
+    "edit": "Ubah berita",
+    "text": "Tampil di atas dasbor semua orang sampai mereka menutupnya",
+    "message": "Isi",
+    "link": "Tautan (opsional)",
+    "more": "Selengkapnya",
+    "publish": "Terbitkan",
+    "none": "Belum ada berita",
+    "deleteTitle": "Hapus berita ini?"
+  },
+  "changelog": {
+    "header": "Yang baru"
   }
 }

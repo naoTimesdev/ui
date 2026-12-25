@@ -346,7 +346,9 @@
     "7022": "This address is not an RSS or Atom feed",
     "7023": "The address is not valid",
     "7024": "The limit of active feeds is reached, turn off another one first",
-    "132": "API key not found"
+    "132": "API key not found",
+    "8001": "This news is gone",
+    "8003": "The message is still empty"
   },
   "embedCode": {
     "header": "Embed code",
@@ -364,14 +366,17 @@
       "purple": "Purple",
       "pink": "Pink",
       "none": "None"
-    }
+    },
+    "guide": "Adjust the size"
   },
   "person": {
     "label": "Person",
     "new": "Someone else…",
-    "discordId": "Discord ID",
     "discordIdHint": "Right-click them in Discord, then Copy User ID",
-    "name": "Name"
+    "name": "Name",
+    "search": "Name or Discord ID",
+    "choose": "Choose someone from the results, or enter a Discord ID",
+    "change": "Choose someone else"
   },
   "member": {
     "header": "Members",
@@ -514,5 +519,26 @@
   "channel": {
     "hint": "Right-click the channel in Discord, then Copy ID",
     "none": "None"
+  },
+  "stats": {
+    "ongoing": "Active projects",
+    "waiting": "Episodes awaiting release",
+    "released": "Released episodes",
+    "finished": "Finished projects"
+  },
+  "news": {
+    "header": "News",
+    "add": "Add news",
+    "edit": "Edit news",
+    "text": "Shown at the top of the dashboard until people close it",
+    "message": "Message",
+    "link": "Link (optional)",
+    "more": "Read more",
+    "publish": "Publish",
+    "none": "No news yet",
+    "deleteTitle": "Delete this news?"
+  },
+  "changelog": {
+    "header": "What's new"
   }
 }

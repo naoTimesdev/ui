@@ -25,7 +25,7 @@
     <pre
       class="overflow-x-auto rounded-md border bg-muted p-3 text-xs"
     ><code>{{ code }}</code></pre>
-    <div class="flex gap-2">
+    <div class="flex flex-wrap gap-2">
       <UIButton variant="outline" size="sm" @click="copy(code)" icon="copy">
         {{ $t("common.copy") }}
       </UIButton>
@@ -38,6 +38,16 @@
         icon="external-link"
       >
         {{ $t("embedCode.open") }}
+      </UIButton>
+      <UIButton
+        variant="ghost"
+        size="sm"
+        as="a"
+        href="https://naoti.me/docs/integrasi/website/#mengatur-ukuran-iframe"
+        target="_blank"
+        icon="book-open"
+      >
+        {{ $t("embedCode.guide") }}
       </UIButton>
     </div>
     <!-- The embed has no background, that comes from the website it is on -->
