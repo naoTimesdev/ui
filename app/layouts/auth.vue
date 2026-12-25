@@ -3,30 +3,7 @@
     <div
       class="relative hidden flex-col justify-between overflow-hidden border-e bg-card p-8 lg:flex"
     >
-      <!-- What this is about: episodes, and who still has to do something -->
-      <div
-        class="absolute inset-0 flex scale-125 -rotate-12 flex-col justify-center gap-4 mask-radial-from-10% mask-radial-to-65% opacity-70 select-none"
-        aria-hidden="true"
-      >
-        <div
-          v-for="row in 16"
-          :key="row"
-          class="flex justify-center gap-3"
-          :class="{ 'translate-x-10': row % 2 }"
-        >
-          <span
-            v-for="(role, column) in [...ROLES, ...ROLES]"
-            :key="column"
-            class="rounded-md border px-3 py-1.5 text-sm font-semibold"
-            :class="
-              (row * 5 + column * 3) % 7 < 4
-                ? 'text-muted-foreground/50'
-                : RoleColorPalette[role]
-            "
-            >{{ role }}</span
-          >
-        </div>
-      </div>
+      <RolePattern v-if="isWide" />
       <AppLogo class="relative text-2xl" />
       <p class="relative text-sm text-muted-foreground">
         © {{ romanizeNumber(new Date().getFullYear()) }} naoTimes ·
@@ -58,5 +35,6 @@
 </template>
 
 <script setup lang="ts">
-const ROLES = ["TL", "TLC", "ENC", "ED", "TM", "TS", "QC"] as const;
+// The same as `lg:`, there is no space for it on a phone
+const isWide = useMediaQuery("(min-width: 64rem)");
 </script>
