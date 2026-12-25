@@ -1,7 +1,8 @@
 <template>
   <template v-if="project">
     <header
-      class="relative grid grid-cols-[auto_minmax(0,1fr)] gap-4 overflow-hidden rounded-lg border bg-card p-4 sm:grid-rows-[1fr_auto] sm:gap-x-6 sm:p-6"
+      class="relative grid grid-cols-[auto_minmax(0,1fr)] gap-4 overflow-hidden rounded-lg border-2 bg-card p-4 sm:grid-rows-[1fr_auto] sm:gap-x-6 sm:p-6"
+      :style="{ borderColor: ring }"
     >
       <img
         :src="imageUrl(project.poster.image.url)"
@@ -11,11 +12,7 @@
       <img
         :src="imageUrl(project.poster.image.url)"
         alt=""
-        class="relative h-36 w-26 shrink-0 rounded-md bg-muted object-cover outline-3 outline-offset-2 sm:row-span-2 sm:h-48 sm:w-34"
-        :style="{
-          outlineColor: hexColor(project.poster.color ?? 0),
-          outlineStyle: project.poster.color === null ? 'none' : 'solid',
-        }"
+        class="relative h-36 w-26 shrink-0 rounded-md bg-muted object-cover sm:row-span-2 sm:h-48 sm:w-34"
       />
       <div class="relative flex min-w-0 flex-col gap-1">
         <h1 class="text-xl font-semibold wrap-break-word sm:text-2xl">
@@ -306,6 +303,14 @@ const share = computed(() => {
   };
 });
 const { unit, unitInText } = useUnit(() => project.value ?? { kind: "SERIES" });
+/** The color of the poster, but never too dark or too bright to see it on the page */
+const ring = computed(() => {
+  const color = project.value?.poster.color;
+
+  return typeof color === "number"
+    ? `oklch(from ${hexColor(color)} clamp(0.5, l, 0.75) c h)`
+    : undefined;
+});
 const partners = computed(
   () =>
     project.value?.collaboration?.servers.filter(
