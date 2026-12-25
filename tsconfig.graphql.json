@@ -1,0 +1,14 @@
+{
+  // The main config has no files of its own, `gql.tada check` would look at nothing with it
+  "extends": "./.nuxt/tsconfig.app.json",
+  "include": ["./.nuxt/nuxt.d.ts", "./app/utils/*.ts"],
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "./schema.graphql",
+        "tadaOutputLocation": "./app/graphql-env.d.ts"
+      }
+    ]
+  }
+}

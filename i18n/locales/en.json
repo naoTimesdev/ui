@@ -1,7 +1,5 @@
 {
   "app": {
-    "tagline": "An app to help track Fansubber's work",
-    "footer": "Copyright © {year} naoTimes",
     "source": "Source code",
     "unavailable": {
       "header": "App not available",
@@ -9,16 +7,18 @@
     }
   },
   "login": {
-    "header": "Login to naoTimes",
-    "discord": "Login with Discord",
+    "header": "Log in to naoTimes",
+    "discord": "Log in with Discord",
     "connect": "Or",
-    "welcome": "Welcome to the naoTimes Panel, connect your Discord account with naoTimes to access your new Dashboard"
+    "submit": "Log in",
+    "passkey": "Use a passkey",
+    "forgot": "Forgot password",
+    "register": "Create account"
   },
   "auth": {
     "fails": {
       "loading": "Failed",
-      "missing": "Unable to get required parameters",
-      "general": "Failed to authenticate"
+      "started": "This login was not started in this browser, try again"
     },
     "loading": "Authenticating"
   },
@@ -115,5 +115,125 @@
     "hour": "{n} hour | {n} hours",
     "minute": "{n} minute | {n} minutes",
     "second": "{n} second | {n} seconds"
+  },
+  "common": {
+    "undo": "Undo",
+    "close": "Close",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "retry": "Try again",
+    "remove": "Remove",
+    "language": "Language",
+    "theme": "Switch between light and dark"
+  },
+  "register": {
+    "header": "Create account",
+    "submit": "Create account",
+    "login": "Have an account? Log in"
+  },
+  "forgot": {
+    "header": "Forgot password",
+    "submit": "Send link",
+    "sent": "If {email} has an account, a link to change the password is on its way."
+  },
+  "reset": {
+    "header": "New password"
+  },
+  "verify": {
+    "header": "Verify email",
+    "done": "The email is verified."
+  },
+  "merge": {
+    "header": "Merge accounts?",
+    "text": "This Discord is used by the account {name}. Everything it has moves to this account, and that one is deleted.",
+    "submit": "Merge"
+  },
+  "account": {
+    "username": "Name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "currentPassword": "Current password",
+    "passwordHint": "At least 10 characters",
+    "login": "Email and password",
+    "unverified": "The email is not verified.",
+    "sendVerification": "Send verification link",
+    "verificationSent": "Verification link sent"
+  },
+  "discord": {
+    "none": "Not connected",
+    "connect": "Connect",
+    "disconnect": "Disconnect"
+  },
+  "passkey": {
+    "name": "Passkey name",
+    "add": "Add passkey",
+    "added": "Added {date}",
+    "removeName": "Remove passkey {name}"
+  },
+  "nav": {
+    "allServers": "All servers",
+    "projects": "Projects",
+    "account": "Account",
+    "logout": "Log out"
+  },
+  "server": {
+    "add": "Add server",
+    "name": "Name",
+    "discord": "Discord server ID (optional)",
+    "discordHint": "Only the owner of the Discord server can link it",
+    "submit": "Add"
+  },
+  "project": {
+    "search": "Search titles",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Active",
+      "PAUSED": "Paused",
+      "ARCHIVED": "Archived"
+    },
+    "none": "No projects",
+    "failed": "Could not load the projects",
+    "missing": "Project not found",
+    "more": "Load more ({n})",
+    "episode": "Episode {n} of {count}",
+    "episodes": "Episodes",
+    "noEpisodes": "No episodes yet",
+    "allReleased": "Every episode is released",
+    "released": "Released ({n})",
+    "releasedCount": "{n}/{count} released",
+    "delay": "Delayed: {reason}",
+    "staff": "Staff"
+  },
+  "progress": {
+    "done": "done",
+    "notDone": "not done",
+    "release": "Release",
+    "unrelease": "Undo release",
+    "released": "{title} #{n} released",
+    "unreleased": "Release of {title} #{n} undone"
+  },
+  "errors": {
+    "offline": "The server cannot be reached, try again",
+    "101": "The session has ended, log in again",
+    "105": "Too many attempts, wait a few minutes",
+    "130": "The link is wrong or was used already",
+    "131": "The link has expired",
+    "1002": "This email has an account already",
+    "1005": "You are not allowed to do this",
+    "1020": "Wrong email or password",
+    "1021": "The email of this Discord has an account already. Log in with the password, then connect Discord on the account page",
+    "1022": "This account is connected to another Discord, disconnect that first",
+    "1023": "This Discord belongs to another account with a password. Log in there and disconnect Discord first",
+    "1024": "This server cannot send emails",
+    "1025": "This server has no passkeys",
+    "1026": "The passkey is unknown or was refused",
+    "2002": "This Discord server is registered already",
+    "3004": "This project is archived",
+    "1027": "Connect Discord on the account page, or log in with Discord again, then retry",
+    "1028": "Only the owner of this Discord server can link it"
   }
 }

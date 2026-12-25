@@ -1,0 +1,119 @@
+<template>
+  <div class="flex items-center gap-3">
+    <UIInput
+      v-model="search"
+      type="search"
+      class="max-w-sm min-w-0"
+      :placeholder="$t('project.search')"
+      :aria-label="$t('project.search')"
+    />
+    <select
+      v-model="status"
+      :aria-label="$t('project.status')"
+      class="h-10 rounded-md border border-input bg-background px-3 text-sm"
+    >
+      <option v-for="item in STATUSES" :key="item" :value="item">
+        {{ $t(`project.statuses.${item}`) }}
+      </option>
+    </select>
+  </div>
+  <div class="divide-y" :aria-busy="pending">
+    <ProjectCard
+      v-for="project in projects"
+      :key="project.id"
+      :project
+      :show-server="!servers.active && servers.servers.length !== 1"
+      @change="replace"
+    />
+  </div>
+  <div
+    v-if="!pending && projects.length === 0"
+    class="flex flex-col items-center gap-4 py-16 text-sm"
+  >
+    <p>{{ $t(failed ? "project.failed" : "project.none") }}</p>
+    <UIButton v-if="failed" variant="outline" @click="load()">
+      {{ $t("common.retry") }}
+    </UIButton>
+    <UIButton
+      v-else-if="servers.servers.length === 0 && !search"
+      :as="NuxtLink"
+      to="/dashboard/new"
+    >
+      {{ $t("server.add") }}
+    </UIButton>
+  </div>
+  <UIButton
+    v-if="cursor"
+    variant="outline"
+    class="self-center"
+    :disabled="pending"
+    @click="load(cursor)"
+  >
+    {{ $t("project.more", { n: total - projects.length }) }}
+  </UIButton>
+</template>
+
+<script setup lang="ts">
+import { NuxtLink } from "#components";
+
+definePageMeta({ layout: "dashboard" });
+
+const STATUSES = ["ACTIVE", "PAUSED", "ARCHIVED"] as const satisfies ProjectStatus[];
+
+const { t } = useI18n();
+const auth = useAuth();
+const servers = useServers();
+const { fail } = useNotice();
+
+const search = ref("");
+const status = ref<ProjectStatus>("ACTIVE");
+const projects = shallowRef<ProjectWithCurrent[]>([]);
+const total = ref(0);
+const cursor = ref<string | null>(null);
+const pending = ref(true);
+const failed = ref(false);
+let latest = 0;
+
+/** Load the first page, or the one after `after` */
+async function load(after?: string) {
+  const current = ++latest;
+
+  pending.value = true;
+
+  try {
+    const { projects: page } = await auth.request(ProjectsQuery, {
+      serverIds: servers.activeId ? [servers.activeId] : null,
+      search: search.value.trim() || null,
+      status: status.value,
+      cursor: after,
+    });
+
+    // Typing on makes older answers useless
+    if (current === latest) {
+      projects.value = after ? [...projects.value, ...page.nodes] : page.nodes;
+      total.value = page.pageInfo.total;
+      cursor.value = page.pageInfo.nextCursor;
+      failed.value = false;
+    }
+  } catch (error) {
+    if (current === latest) {
+      failed.value = true;
+      fail(error);
+    }
+  } finally {
+    if (current === latest) {
+      pending.value = false;
+    }
+  }
+}
+
+function replace(project: ProjectWithCurrent) {
+  projects.value = projects.value.map((old) => (old.id === project.id ? project : old));
+}
+
+watchDebounced(search, () => load(), { debounce: 250 });
+watch([() => servers.activeId, status], () => load());
+onMounted(load.bind(undefined, undefined));
+
+useHead({ title: () => t("nav.projects") });
+</script>

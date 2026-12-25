@@ -1,0 +1,40 @@
+<template>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t py-3">
+    <div class="w-full sm:w-48">
+      <p class="text-sm font-semibold">#{{ episode.number }}</p>
+      <p class="text-xs text-muted-foreground"><EpisodeWhen :episode /></p>
+      <p v-if="episode.delayReason" class="text-xs text-yellow-700 dark:text-yellow-400">
+        {{ $t("project.delay", { reason: episode.delayReason }) }}
+      </p>
+    </div>
+    <EpisodeRoles
+      class="grow"
+      :project
+      :episode
+      @mark="(role, done) => $emit('mark', role, done)"
+    />
+    <UIButton
+      v-if="servers.canRelease(project)"
+      size="sm"
+      class="h-8"
+      :variant="ready && !episode.finished ? 'default' : 'outline'"
+      :disabled="pending"
+      @click="$emit('release')"
+    >
+      {{ $t(episode.finished ? "progress.unrelease" : "progress.release") }}
+    </UIButton>
+  </div>
+</template>
+
+<script setup lang="ts">
+const { episode } = defineProps<{
+  project: Project;
+  episode: Episode;
+  pending: boolean;
+}>();
+
+defineEmits<{ mark: [role: string, finished: boolean]; release: [] }>();
+
+const servers = useServers();
+const ready = computed(() => episode.statuses.every(({ finished }) => finished));
+</script>

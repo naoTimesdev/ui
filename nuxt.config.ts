@@ -1,11 +1,5 @@
-import { rm } from "node:fs/promises";
-import { join } from "node:path";
+import tailwindcss from "@tailwindcss/vite";
 import type { LocaleObject } from "@nuxtjs/i18n";
-
-const ipxModifiers = {
-  format: "webp",
-  quality: "90",
-};
 
 const locales: LocaleObject[] = [
   {
@@ -60,40 +54,27 @@ const locales: LocaleObject[] = [
 ];
 const defaultLocale = "id";
 
-function getWsEndpoint(originalUrl: string) {
-  if (!originalUrl) {
-    return "";
-  }
-
-  const url = new URL(originalUrl);
-
-  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-
-  return url.toString();
-}
+const apiUrl = process.env.API_URL || "https://api.naoti.me";
+const domainUrl = process.env.DOMAIN_URL || "https://panel.naoti.me";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: "2025-01-24",
-  devtools: {
-    enabled: true,
-    timeline: {
-      enabled: true,
-    },
-  },
+  compatibilityDate: "2026-12-01",
   modules: [
-    "@nuxtjs/tailwindcss",
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
-    "radix-vue/nuxt",
-    "@nuxt/fonts",
+    "reka-ui/nuxt",
     "@nuxt/icon",
-    "@nuxt/image",
     "@vueuse/nuxt",
     "@pinia/nuxt",
-    "pinia-plugin-persistedstate/nuxt",
-    "@nuxtjs/apollo",
   ],
+  css: ["~/assets/css/tailwind.css"],
+  vite: { plugins: [tailwindcss()] },
+  // Only the embed is for people (and crawlers) without a session, which only the browser knows
+  routeRules: {
+    "/**": { ssr: false },
+    "/embed": { ssr: true },
+  },
   app: {
     head: {
       title: "naoTimesUI",
@@ -186,31 +167,7 @@ export default defineNuxtConfig({
           color: "#fd8455",
         },
       ],
-      script: [
-        {
-          src: "https://tr.n4o.xyz/js/37a79777T080eR4f52A99e2Ica9619a85a5d.js",
-          defer: true,
-          async: true,
-          "data-domain": new URL(import.meta.env.DOMAIN_URL || "https://panel.naoti.me")
-            .hostname,
-          "data-api": "https://tr.n4o.xyz/magic/18c5dcddMc036A4d1dGb785Iaa2e310238c9",
-        },
-      ],
     },
-  },
-  imports: {
-    autoImport: true,
-    scan: true,
-    imports: [
-      {
-        name: "gql",
-        from: "graphql-tag/lib",
-      },
-      {
-        name: "FetchError",
-        from: "ofetch",
-      },
-    ],
   },
   components: [
     {
@@ -221,72 +178,25 @@ export default defineNuxtConfig({
   ],
   runtimeConfig: {
     public: {
-      apiUrl: import.meta.env.API_URL || "https://api.naoti.me",
-      cdnUrl:
-        import.meta.env.CDN_URL || import.meta.env.API_URL || "https://api.naoti.me",
-      meiliUrl: import.meta.env.MEILI_URL || "https://msapi.naoti.me",
-      meiliKey: import.meta.env.MEILI_KEY,
-      domainUrl: import.meta.env.DOMAIN_URL || "https://panel.naoti.me",
+      apiUrl,
+      cdnUrl: process.env.CDN_URL || apiUrl,
+      domainUrl,
     },
-    meiliPrivateUrl:
-      import.meta.env.MEILI_PRIVATE_URL ||
-      import.meta.env.MEILI_URL ||
-      "https://msapi.naoti.me",
-    meiliPrivateKey: import.meta.env.MEILI_KEY,
-    apiPrivateUrl:
-      import.meta.env.API_PRIVATE_URL ||
-      import.meta.env.API_URL ||
-      "https://api.naoti.me",
-    apiPrivateKey: import.meta.env.API_KEY,
+    // The embed asks from here, so these never reach the browser
+    apiPrivateUrl: process.env.API_PRIVATE_URL || apiUrl,
+    apiPrivateKey: process.env.API_KEY,
   },
   i18n: {
     strategy: "no_prefix",
-    baseUrl: import.meta.env.DOMAIN_URL || "https://panel.naoti.me",
-    detectBrowserLanguage: false,
-    langDir: "locales",
+    baseUrl: domainUrl,
+    // Remembers the chosen language
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "naotimesui.lang",
+      fallbackLocale: defaultLocale,
+    },
     defaultLocale,
     locales,
-  },
-  apollo: {
-    // Disable cookies
-    proxyCookies: false,
-    clients: {
-      default: {
-        httpEndpoint: `${import.meta.env.API_URL || "https://api.naoti.me"}/graphql`,
-        // XXX: Enable later when WS is fully implemented
-        wsEndpoint: getWsEndpoint(
-          `${import.meta.env.API_URL || "https://api.naoti.me"}/graphql`,
-        ),
-        tokenName: "naotimesui.token",
-        tokenStorage: "localStorage",
-        websocketsOnly: false,
-        authHeader: "Authorization",
-        authType: "Bearer",
-      },
-    },
-    clientAwareness: true,
-  },
-  fonts: {
-    families: [
-      {
-        // Main font
-        name: "Monaspace Xenon",
-        provider: "fontsource",
-        weights: ["200", "300", "400", "500", "600", "700", "800"],
-      },
-      {
-        // Codeblock font
-        name: "Monaspace Neon",
-        provider: "fontsource",
-        weights: ["400", "600", "700", "800"],
-      },
-      {
-        // Monospace font for JP glyphs
-        name: "M PLUS 1 Code",
-        provider: "fontsource",
-        weights: ["200", "300", "400", "500", "600", "700", "800"],
-      },
-    ],
   },
   colorMode: {
     preference: "system",
@@ -294,89 +204,9 @@ export default defineNuxtConfig({
     classSuffix: "",
     storageKey: "naotimesui.colorMode",
   },
-  image: {
-    ipx: {
-      modifiers: ipxModifiers,
-    },
-    ipxStatic: {
-      modifiers: ipxModifiers,
-    },
-    static: {
-      modifiers: ipxModifiers,
-    },
-    providers: {
-      none: {
-        name: "none",
-        provider: "~/providers/img-none.ts",
-      },
-    },
-  },
-  piniaPluginPersistedstate: {
-    storage: "localStorage",
-    key: "naotimesui:%id",
-  },
-  experimental: {
-    buildCache: true,
-  },
   icon: {
     serverBundle: "local",
     provider: "server",
     mode: "svg",
-  },
-  hooks: {
-    "nitro:config": () => {
-      // verify defaultLocale is in locales early
-      if (!locales.map((locale) => locale.code).includes(defaultLocale)) {
-        throw new Error(`defaultLocale ${defaultLocale} is not in locales`);
-      }
-    },
-    "nitro:build:public-assets": async (nitro) => {
-      // Do not run on dev mode
-      if (nitro.options.dev) {
-        return;
-      }
-
-      // Do not run if no public dir (similar behaviour from `copyPublicAssets`)
-      if (nitro.options.noPublicDir) {
-        return;
-      }
-
-      // Get all pregenerated images
-      const pregenIpxImages = nitro._prerenderedRoutes?.filter(
-        (route) =>
-          route.route.startsWith("/_ipx/") &&
-          !route.route.startsWith("/_ipx/_/") &&
-          route.route.includes("/assets/images/"),
-      );
-
-      if (pregenIpxImages && pregenIpxImages.length) {
-        nitro.logger.info(
-          `Removing original images of ${pregenIpxImages.length} pre-generated IPX images`,
-        );
-
-        // Get public output dir
-        const nitroPublicDir = nitro.options.output.publicDir;
-
-        // Delete all original images that got pregenerated
-        const actualImagesPath = pregenIpxImages.map((route) => {
-          // ipx fileName format are '/_ipx/f_webp&q_90/assets/images/kidoworkshop1/img-hero.png'
-          // remove '/_ipx/xxxxxx/' part
-          const cleanedPath = (route.fileName ?? route.route).replace(
-            /^\/_ipx\/[^/]+\//,
-            "/",
-          );
-
-          // Transform into {PUBLID_DIR}/{ACTUAL_PATH}
-          return join(nitroPublicDir, cleanedPath);
-        });
-
-        for (const path of actualImagesPath) {
-          // Delete file
-          await rm(path);
-        }
-
-        nitro.logger.info(`Deleted ${actualImagesPath.length} from ${nitroPublicDir}`);
-      }
-    },
   },
 });

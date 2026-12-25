@@ -1,0 +1,238 @@
+<template>
+  <div v-if="user" class="flex max-w-lg flex-col gap-8">
+    <h1 class="text-xl font-semibold">{{ $t("nav.account") }}</h1>
+
+    <form class="flex items-end gap-2" @submit.prevent="rename.submit">
+      <UIField
+        v-model="username"
+        class="grow"
+        :label="$t('account.username')"
+        autocomplete="nickname"
+        minlength="3"
+        maxlength="128"
+        required
+      />
+      <UIButton
+        type="submit"
+        variant="outline"
+        :disabled="rename.pending.value || username === user.username"
+      >
+        {{ $t("common.save") }}
+      </UIButton>
+    </form>
+    <FormError :text="rename.error.value" />
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-semibold">{{ $t("account.login") }}</h2>
+      <p v-if="user.email && !user.emailVerified" class="text-sm">
+        {{ $t("account.unverified") }}
+        <button
+          type="button"
+          class="underline underline-offset-4"
+          :disabled="verify.pending.value"
+          @click="verify.submit"
+        >
+          {{ $t("account.sendVerification") }}
+        </button>
+      </p>
+      <FormError :text="verify.error.value" />
+      <form class="flex flex-col gap-4" @submit.prevent="changeLogin.submit">
+        <UIField
+          v-model="email"
+          :label="$t('account.email')"
+          type="email"
+          autocomplete="username"
+          maxlength="254"
+          required
+        />
+        <UIField
+          v-if="user.hasPassword"
+          v-model="currentPassword"
+          :label="$t('account.currentPassword')"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <UIField
+          v-model="password"
+          :label="$t(user.hasPassword ? 'account.newPassword' : 'account.password')"
+          :hint="$t('account.passwordHint')"
+          type="password"
+          autocomplete="new-password"
+          minlength="10"
+          maxlength="128"
+          required
+        />
+        <FormError :text="changeLogin.error.value" />
+        <UIButton
+          type="submit"
+          variant="outline"
+          class="self-start"
+          :disabled="changeLogin.pending.value"
+        >
+          {{ $t("common.save") }}
+        </UIButton>
+      </form>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="font-semibold">Discord</h2>
+      <div class="flex items-center justify-between gap-2 text-sm">
+        <span>{{ user.discord?.username ?? $t("discord.none") }}</span>
+        <UIButton
+          variant="outline"
+          size="sm"
+          :disabled="discord.pending.value"
+          @click="discord.submit"
+        >
+          {{ $t(user.discord ? "discord.disconnect" : "discord.connect") }}
+        </UIButton>
+      </div>
+      <FormError :text="discord.error.value" />
+    </section>
+
+    <section v-if="hasPasskeys" class="flex flex-col gap-3">
+      <h2 class="font-semibold">Passkey</h2>
+      <ul class="flex flex-col gap-2 text-sm">
+        <li
+          v-for="item in user.passkeys"
+          :key="item.id"
+          class="flex items-center justify-between gap-2"
+        >
+          <span class="wrap-anywhere">
+            {{ item.name }}
+            <span class="block text-xs text-muted-foreground">
+              {{
+                $t("passkey.added", {
+                  date: new Date(item.created).toLocaleDateString(locale),
+                })
+              }}
+            </span>
+          </span>
+          <UIButton
+            variant="outline"
+            size="sm"
+            :aria-label="$t('passkey.removeName', { name: item.name })"
+            @click="remove(item.id)"
+          >
+            {{ $t("common.remove") }}
+          </UIButton>
+        </li>
+      </ul>
+      <form class="flex flex-col gap-4" @submit.prevent="passkey.submit">
+        <UIField
+          v-model="passkeyName"
+          :label="$t('passkey.name')"
+          maxlength="64"
+          required
+        />
+        <UIField
+          v-if="user.hasPassword"
+          v-model="passkeyPassword"
+          :label="$t('account.currentPassword')"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <FormError :text="passkey.error.value" />
+        <UIButton
+          type="submit"
+          variant="outline"
+          class="self-start"
+          :disabled="passkey.pending.value"
+        >
+          {{ $t("passkey.add") }}
+        </UIButton>
+      </form>
+    </section>
+
+    <label class="flex items-center justify-between text-sm">
+      <span class="font-semibold">{{ $t("common.language") }}</span>
+      <LangSelect />
+    </label>
+  </div>
+</template>
+
+<script setup lang="ts">
+definePageMeta({ layout: "dashboard" });
+
+const { t, locale } = useI18n();
+const auth = useAuth();
+const { tell, fail } = useNotice();
+const user = computed(() => auth.user);
+const hasPasskeys = supportsPasskeys();
+
+const username = ref(auth.user?.username ?? "");
+const email = ref(auth.user?.email ?? "");
+const password = ref("");
+const currentPassword = ref("");
+const passkeyName = ref("");
+const passkeyPassword = ref("");
+
+async function reload() {
+  auth.user = (await auth.request(CurrentQuery)).current.user;
+}
+
+const rename = useSubmit(async () => {
+  auth.user = (await auth.request(RenameUserMutation, { username: username.value })).user;
+  tell(t("common.saved"));
+});
+
+const verify = useSubmit(async () => {
+  await auth.request(RequestVerificationMutation);
+  tell(t("account.verificationSent"));
+});
+
+const changeLogin = useSubmit(async () => {
+  const { session } = await auth.request(SetPasswordMutation, {
+    password: password.value,
+    email: email.value,
+    current: currentPassword.value || null,
+  });
+
+  // Every other session has ended, this is the new one
+  auth.start(session);
+  password.value = "";
+  currentPassword.value = "";
+  tell(t("common.saved"));
+});
+
+const discord = useSubmit(async () => {
+  if (user.value?.discord) {
+    auth.user = (await auth.request(DisconnectDiscordMutation)).user;
+  } else {
+    const { discordConnectUrl } = await auth.request(DiscordConnectUrlMutation);
+
+    leaveForDiscord(discordConnectUrl, "connect", "/dashboard/profile");
+  }
+});
+
+const passkey = useSubmit(async () => {
+  const { challenge } = await auth.request(StartPasskeyMutation, {
+    password: passkeyPassword.value || null,
+  });
+  const credential = await createPasskey(challenge.options);
+
+  if (credential) {
+    await auth.request(FinishPasskeyMutation, {
+      token: challenge.token,
+      credential,
+      name: passkeyName.value,
+    });
+    passkeyName.value = "";
+    passkeyPassword.value = "";
+    await reload();
+  }
+});
+
+async function remove(id: string) {
+  try {
+    await auth.request(RemovePasskeyMutation, { id });
+    await reload();
+  } catch (error) {
+    fail(error);
+  }
+}
+
+useHead({ title: () => t("nav.account") });
+</script>

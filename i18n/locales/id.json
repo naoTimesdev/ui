@@ -1,7 +1,5 @@
 {
   "app": {
-    "tagline": "Aplikasi untuk membantu tracking garapan fansubber",
-    "footer": "Kopikanan © {year} naoTimes",
     "source": "Sumber kode",
     "unavailable": {
       "header": "Aplikasi tidak tersedia",
@@ -12,13 +10,15 @@
     "header": "Masuk ke naoTimes",
     "discord": "Masuk dengan Discord",
     "connect": "Atau",
-    "welcome": "Selamat datang di panel naoTimes, hubungkan akun Discord anda dengan naoTimes untuk mengakses Dashboard baru anda"
+    "submit": "Masuk",
+    "passkey": "Pakai passkey",
+    "forgot": "Lupa kata sandi",
+    "register": "Buat akun"
   },
   "auth": {
     "fails": {
       "loading": "Gagal",
-      "missing": "Tidak dapat menemukan parameter yang dibutuhkan",
-      "general": "Tidak dapat mengautentikasi"
+      "started": "Login ini tidak dimulai dari browser ini, coba lagi"
     },
     "loading": "Mengautentikasi"
   },
@@ -115,5 +115,125 @@
     "hour": "{n} jam | {n} jam",
     "minute": "{n} menit | {n} menit",
     "second": "{n} detik | {n} detik"
+  },
+  "common": {
+    "undo": "Urungkan",
+    "close": "Tutup",
+    "save": "Simpan",
+    "saved": "Tersimpan",
+    "cancel": "Batal",
+    "back": "Kembali",
+    "continue": "Lanjut",
+    "retry": "Coba lagi",
+    "remove": "Hapus",
+    "language": "Bahasa",
+    "theme": "Ganti tema terang/gelap"
+  },
+  "register": {
+    "header": "Buat akun",
+    "submit": "Buat akun",
+    "login": "Sudah punya akun? Masuk"
+  },
+  "forgot": {
+    "header": "Lupa kata sandi",
+    "submit": "Kirim tautan",
+    "sent": "Jika {email} terdaftar, tautan untuk mengganti kata sandi sudah dikirim ke sana."
+  },
+  "reset": {
+    "header": "Kata sandi baru"
+  },
+  "verify": {
+    "header": "Verifikasi email",
+    "done": "Email sudah terverifikasi."
+  },
+  "merge": {
+    "header": "Gabungkan akun?",
+    "text": "Discord ini sudah dipakai akun {name}. Semua miliknya akan pindah ke akun ini, lalu akun itu dihapus.",
+    "submit": "Gabungkan"
+  },
+  "account": {
+    "username": "Nama",
+    "email": "Email",
+    "password": "Kata sandi",
+    "newPassword": "Kata sandi baru",
+    "currentPassword": "Kata sandi saat ini",
+    "passwordHint": "Minimal 10 karakter",
+    "login": "Email dan kata sandi",
+    "unverified": "Email belum terverifikasi.",
+    "sendVerification": "Kirim tautan verifikasi",
+    "verificationSent": "Tautan verifikasi sudah dikirim"
+  },
+  "discord": {
+    "none": "Belum terhubung",
+    "connect": "Hubungkan",
+    "disconnect": "Putuskan"
+  },
+  "passkey": {
+    "name": "Nama passkey",
+    "add": "Tambah passkey",
+    "added": "Ditambahkan {date}",
+    "removeName": "Hapus passkey {name}"
+  },
+  "nav": {
+    "allServers": "Semua peladen",
+    "projects": "Proyek",
+    "account": "Akun",
+    "logout": "Keluar"
+  },
+  "server": {
+    "add": "Tambah peladen",
+    "name": "Nama",
+    "discord": "ID server Discord (opsional)",
+    "discordHint": "Hanya pemilik server Discord yang bisa menghubungkannya",
+    "submit": "Tambah"
+  },
+  "project": {
+    "search": "Cari judul",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Berjalan",
+      "PAUSED": "Ditunda",
+      "ARCHIVED": "Diarsipkan"
+    },
+    "none": "Tidak ada proyek",
+    "failed": "Gagal memuat proyek",
+    "missing": "Proyek tidak ditemukan",
+    "more": "Muat lagi ({n})",
+    "episode": "Episode {n} dari {count}",
+    "episodes": "Episode",
+    "noEpisodes": "Belum ada episode",
+    "allReleased": "Semua episode sudah dirilis",
+    "released": "Sudah dirilis ({n})",
+    "releasedCount": "{n}/{count} dirilis",
+    "delay": "Ditunda: {reason}",
+    "staff": "Staf"
+  },
+  "progress": {
+    "done": "selesai",
+    "notDone": "belum selesai",
+    "release": "Rilis",
+    "unrelease": "Batal rilis",
+    "released": "{title} #{n} dirilis",
+    "unreleased": "Rilis {title} #{n} dibatalkan"
+  },
+  "errors": {
+    "offline": "Server tidak dapat dihubungi, coba lagi",
+    "101": "Sesi berakhir, silakan masuk lagi",
+    "105": "Terlalu banyak percobaan, tunggu beberapa menit",
+    "130": "Tautan tidak berlaku atau sudah dipakai",
+    "131": "Tautan sudah kedaluwarsa",
+    "1002": "Email ini sudah terdaftar",
+    "1005": "Kamu tidak punya izin untuk ini",
+    "1020": "Email atau kata sandi salah",
+    "1021": "Email Discord ini sudah punya akun. Masuk dengan kata sandi, lalu hubungkan Discord di halaman akun",
+    "1022": "Akun ini sudah terhubung ke Discord lain, putuskan dulu",
+    "1023": "Discord ini milik akun lain yang punya kata sandi. Masuk ke akun itu dan putuskan Discord di sana dulu",
+    "1024": "Server ini tidak bisa mengirim email",
+    "1025": "Server ini tidak mendukung passkey",
+    "1026": "Passkey tidak dikenal atau ditolak",
+    "2002": "Server Discord ini sudah terdaftar",
+    "3004": "Proyek ini sudah diarsipkan",
+    "1027": "Hubungkan Discord di halaman akun, atau masuk lagi dengan Discord, lalu coba lagi",
+    "1028": "Hanya pemilik server Discord ini yang bisa menghubungkannya"
   }
 }

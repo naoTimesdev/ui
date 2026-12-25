@@ -1,0 +1,455 @@
+import type { ResultOf } from "gql.tada";
+
+const CurrentUser = graphql(`
+  fragment CurrentUser on UserGQL {
+    id
+    username
+    kind
+    email
+    emailVerified
+    hasPassword
+    discord {
+      id
+      username
+    }
+    passkeys {
+      id
+      name
+      created
+      lastUsed
+    }
+    avatar {
+      url
+    }
+  }
+`);
+export type CurrentUser = ResultOf<typeof CurrentUser>;
+
+const Session = graphql(
+  `
+    fragment Session on UserSessionGQL {
+      token
+      refreshToken
+      user {
+        ...CurrentUser
+      }
+    }
+  `,
+  [CurrentUser],
+);
+export type Session = ResultOf<typeof Session>;
+
+// Accounts
+export const PingQuery = graphql(`
+  query Ping {
+    __typename
+  }
+`);
+export const CurrentQuery = graphql(
+  `
+    query Current {
+      current {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const LoginMutation = graphql(
+  `
+    mutation Login($email: String!, $password: String!) {
+      session: loginWithPassword(email: $email, password: $password) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const RegisterMutation = graphql(
+  `
+    mutation Register($input: UserRegisterInputGQL!) {
+      session: registerUser(input: $input) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const DiscordLoginMutation = graphql(
+  `
+    mutation DiscordLogin($code: String!, $state: String!) {
+      session: auth(token: $code, state: $state) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const LogoutMutation = graphql(`
+  mutation Logout {
+    disconnect {
+      success
+    }
+  }
+`);
+export const RequestResetMutation = graphql(`
+  mutation RequestReset($email: String!) {
+    requestPasswordReset(email: $email) {
+      success
+    }
+  }
+`);
+export const ResetPasswordMutation = graphql(
+  `
+    mutation ResetPassword($token: String!, $password: String!) {
+      session: resetPassword(token: $token, password: $password) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const VerifyEmailMutation = graphql(`
+  mutation VerifyEmail($token: String!) {
+    verifyEmail(token: $token) {
+      success
+    }
+  }
+`);
+export const RequestVerificationMutation = graphql(`
+  mutation RequestVerification {
+    requestEmailVerification {
+      success
+    }
+  }
+`);
+export const SetPasswordMutation = graphql(
+  `
+    mutation SetPassword($password: String!, $email: String, $current: String) {
+      session: setPassword(
+        password: $password
+        email: $email
+        currentPassword: $current
+      ) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const RenameUserMutation = graphql(
+  `
+    mutation RenameUser($username: String!) {
+      user: updateUser(input: { username: $username }) {
+        ...CurrentUser
+      }
+    }
+  `,
+  [CurrentUser],
+);
+export const DiscordConnectUrlMutation = graphql(`
+  mutation DiscordConnectUrl {
+    discordConnectUrl
+  }
+`);
+export const ConnectDiscordMutation = graphql(
+  `
+    mutation ConnectDiscord($code: String!, $state: String!) {
+      connectDiscord(token: $code, state: $state) {
+        user {
+          ...CurrentUser
+        }
+        merge {
+          token
+          user {
+            username
+            servers(perPage: 20) {
+              nodes {
+                id
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  `,
+  [CurrentUser],
+);
+export type AccountMerge = NonNullable<
+  ResultOf<typeof ConnectDiscordMutation>["connectDiscord"]["merge"]
+>;
+export const ConfirmMergeMutation = graphql(
+  `
+    mutation ConfirmMerge($token: String!) {
+      user: confirmAccountMerge(token: $token) {
+        ...CurrentUser
+      }
+    }
+  `,
+  [CurrentUser],
+);
+export const DisconnectDiscordMutation = graphql(
+  `
+    mutation DisconnectDiscord {
+      user: disconnectDiscord {
+        ...CurrentUser
+      }
+    }
+  `,
+  [CurrentUser],
+);
+export const StartPasskeyLoginMutation = graphql(`
+  mutation StartPasskeyLogin {
+    challenge: startPasskeyLogin {
+      token
+      options
+    }
+  }
+`);
+export const PasskeyLoginMutation = graphql(
+  `
+    mutation PasskeyLogin($token: String!, $credential: JSON!) {
+      session: loginWithPasskey(token: $token, credential: $credential) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
+export const StartPasskeyMutation = graphql(`
+  mutation StartPasskey($password: String) {
+    challenge: startPasskeyRegistration(currentPassword: $password) {
+      token
+      options
+    }
+  }
+`);
+export const FinishPasskeyMutation = graphql(`
+  mutation FinishPasskey($token: String!, $credential: JSON!, $name: String!) {
+    finishPasskeyRegistration(token: $token, credential: $credential, name: $name) {
+      id
+    }
+  }
+`);
+export const RemovePasskeyMutation = graphql(`
+  mutation RemovePasskey($id: UlidGQL!) {
+    removePasskey(id: $id) {
+      success
+    }
+  }
+`);
+
+// Servers
+export const ServersQuery = graphql(`
+  query Servers {
+    servers(perPage: 100, sort: NAME_ASC) {
+      nodes {
+        id
+        name
+        owners {
+          privilege
+          extras
+          user {
+            id
+          }
+        }
+      }
+    }
+  }
+`);
+export type UserServer = ResultOf<typeof ServersQuery>["servers"]["nodes"][number];
+export const CreateServerMutation = graphql(`
+  mutation CreateServer($input: ServerCreateInputGQL!) {
+    createServer(input: $input) {
+      id
+    }
+  }
+`);
+
+// Projects
+const Episode = graphql(`
+  fragment Episode on ProjectProgressGQL {
+    number
+    finished
+    airDate
+    delayReason
+    statuses {
+      finished
+      role {
+        key
+        name
+      }
+    }
+  }
+`);
+export type Episode = ResultOf<typeof Episode>;
+
+const Project = graphql(`
+  fragment Project on ProjectGQL {
+    id
+    title
+    kind
+    status
+    count
+    updated
+    poster {
+      image {
+        url
+      }
+    }
+    creator {
+      id
+      name
+    }
+    assignees {
+      role {
+        key
+        name
+      }
+      user {
+        id
+        username
+      }
+    }
+  }
+`);
+export type Project = ResultOf<typeof Project>;
+
+const ProjectWithCurrent = graphql(
+  `
+    fragment ProjectWithCurrent on ProjectGQL {
+      ...Project
+      progress(limitLatest: 1) {
+        ...Episode
+      }
+    }
+  `,
+  [Project, Episode],
+);
+export type ProjectWithCurrent = ResultOf<typeof ProjectWithCurrent>;
+export type ProjectStatus = ProjectWithCurrent["status"];
+
+export const ProjectsQuery = graphql(
+  `
+    query Projects(
+      $serverIds: [UlidGQL!]
+      $search: String
+      $status: ProjectStatusGQL
+      $cursor: UlidGQL
+    ) {
+      projects(
+        serverIds: $serverIds
+        search: $search
+        status: $status
+        cursor: $cursor
+        perPage: 20
+        sort: UPDATED_AT_DESC
+      ) {
+        nodes {
+          ...ProjectWithCurrent
+        }
+        pageInfo {
+          total
+          nextCursor
+        }
+      }
+    }
+  `,
+  [ProjectWithCurrent],
+);
+
+const ProjectDetail = graphql(
+  `
+    fragment ProjectDetail on ProjectGQL {
+      ...Project
+      progress {
+        ...Episode
+      }
+      collaboration {
+        servers {
+          id
+          name
+        }
+      }
+    }
+  `,
+  [Project, Episode],
+);
+export type ProjectDetail = ResultOf<typeof ProjectDetail>;
+export const ProjectQuery = graphql(
+  `
+    query Project($id: UlidGQL!) {
+      projects(ids: [$id]) {
+        nodes {
+          ...ProjectDetail
+        }
+      }
+    }
+  `,
+  [ProjectDetail],
+);
+
+// The answer only has what changes, the list and the page of a project each need other episodes
+export const UpdateProgressMutation = graphql(
+  `
+    mutation UpdateProgress($id: UlidGQL!, $progress: [ProjectProgressUpdateInputGQL!]!) {
+      updateProject(id: $id, input: { progress: $progress }) {
+        updated
+        progress {
+          ...Episode
+        }
+      }
+    }
+  `,
+  [Episode],
+);
+
+// Embed
+export const EmbedServerQuery = graphql(`
+  query EmbedServer($ids: [UlidGQL!], $integration: IntegrationFilterGQL) {
+    servers(ids: $ids, integration: $integration) {
+      nodes {
+        id
+        name
+      }
+    }
+  }
+`);
+export const EmbedProjectsQuery = graphql(
+  `
+    query EmbedProjects($id: UlidGQL!) {
+      projects(serverIds: [$id], unpaged: true, sort: UPDATED_AT_DESC) {
+        nodes {
+          id
+          creator {
+            id
+          }
+          title
+          kind
+          count
+          startTime
+          updated
+          poster {
+            image {
+              url
+            }
+          }
+          progress(limitLatest: 4, returnLast: false) {
+            ...Episode
+          }
+          collaboration {
+            servers {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  `,
+  [Episode],
+);
+export type EmbedProject = ResultOf<
+  typeof EmbedProjectsQuery
+>["projects"]["nodes"][number];

@@ -1,0 +1,4134 @@
+"""
+The capability of the API key.
+
+This capabilities is also limited to what a user can do without API key.
+"""
+enum APIKeyCapabilityGQL {
+	"""
+	A combination of create and update for servers
+	"""
+	MANAGE_SERVERS
+	"""
+	A combination of create and update for projects
+	"""
+	MANAGE_PROJECTS
+	"""
+	A combination of create and update for RSS feeds
+	"""
+	MANAGE_RSS
+	"""
+	A combination of update for users
+	"""
+	MANAGE_USERS
+	"""
+	A delete capability for servers
+	"""
+	DELETE_SERVERS
+	"""
+	A delete capability for projects
+	"""
+	DELETE_PROJECTS
+	"""
+	Manage collaboration of a project
+	
+	This can do everything of collaboration thing does
+	"""
+	MANAGE_COLLABORATION
+	"""
+	Query for servers
+	"""
+	QUERY_SERVERS
+	"""
+	Query for projects
+	"""
+	QUERY_PROJECTS
+	"""
+	Query for stats
+	"""
+	QUERY_STATS
+	"""
+	Query for search data
+	"""
+	QUERY_SEARCH
+}
+
+"""
+The API key and the capabilities associated with it
+"""
+type APIKeyDataGQL {
+	"""
+	The API key, when you just reset or create a new API key
+	
+	This will be available.
+	"""
+	apiKey: APIKeyGQL
+	"""
+	The capabilities associated with the API key
+	"""
+	capabilities: [APIKeyCapabilityGQL!]!
+}
+
+"""
+A unique API key used to authenticate users, based on UUIDv4
+"""
+scalar APIKeyGQL
+
+"""
+Another account that will be merged, once it is confirmed
+"""
+type AccountMergeGQL {
+	"""
+	The token for `confirmAccountMerge`, it works for 10 minutes
+	"""
+	token: String!
+	"""
+	The account that will be deleted. Its servers, roles and API keys move to this one
+	"""
+	user: UserGQL!
+}
+
+type CollabAcceptedEventDataGQL {
+	"""
+	The collab's ID
+	"""
+	id: UlidGQL!
+	"""
+	The invite ID, this ID has been deleted from database
+	"""
+	inviteId: UlidGQL!
+	"""
+	The collab information
+	"""
+	collab: CollaborationSyncGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type CollabAcceptedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: CollabAcceptedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type CollabCreatedEventDataGQL {
+	"""
+	The collab's ID
+	"""
+	id: UlidGQL!
+	"""
+	The collab information
+	"""
+	collab: CollaborationSyncGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type CollabCreatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: CollabCreatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type CollabDeletedEventDataGQL {
+	"""
+	The collab's ID
+	"""
+	id: UlidGQL!
+	"""
+	The target sync that was deleted
+	"""
+	target: CollabDeletedEventDataSyncTargetGQL!
+	"""
+	The collab information, when the unlink/delete event occurs,
+	If there is only one of the synced server left, the collab will be deleted
+	entirely from the database, otherwise, only the sync target will be deleted
+	"""
+	collab: CollaborationSyncGQL
+}
+
+"""
+The sync target that was deleted, this is just a mini information
+without the full server and project information.
+"""
+type CollabDeletedEventDataSyncTargetGQL {
+	server: UlidGQL!
+	project: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type CollabDeletedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: CollabDeletedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A collab rejected event, this is done from the invitee side
+"""
+type CollabRejectedEventDataGQL {
+	"""
+	The collab/invite ID that was rejected
+	"""
+	id: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type CollabRejectedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: CollabRejectedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A collab retracted event, this is done from the inviter side
+"""
+type CollabRetractedEventDataGQL {
+	"""
+	The collab/invite ID that was retracted
+	"""
+	id: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type CollabRetractedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: CollabRetractedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type CollaborationInviteGQL {
+	"""
+	The invite ID
+	"""
+	id: UlidGQL!
+	"""
+	The source server and project
+	"""
+	source: CollaborationInviteSourceGQL!
+	"""
+	The target server and project
+	"""
+	target: CollaborationInviteTargetGQL!
+	"""
+	Creation time of the invite
+	"""
+	created: DateTimeGQL!
+	"""
+	Last updated time of the invite
+	"""
+	updated: DateTimeGQL!
+}
+
+type CollaborationInviteSourceGQL {
+	"""
+	The server information
+	"""
+	server: ServerGQL!
+	"""
+	The project information
+	"""
+	project: ProjectGQL!
+}
+
+type CollaborationInviteTargetGQL {
+	"""
+	The server information
+	"""
+	server: ServerGQL!
+	"""
+	The project information
+	
+	When not provided, this will be duplicated from the source
+	server when the invite is accepted.
+	"""
+	project: ProjectGQL
+}
+
+"""
+The input to start a collaboration
+"""
+input CollaborationRequestInputGQL {
+	"""
+	The original project request
+	"""
+	project: UlidGQL!
+	"""
+	The target project request
+	
+	If not provided, this will duplicate the original
+	project information into this server
+	"""
+	targetProject: UlidGQL
+	"""
+	The target server request
+	"""
+	targetServer: UlidGQL!
+}
+
+type CollaborationSyncGQL {
+	"""
+	The collaboration ID
+	"""
+	id: UlidGQL!
+	"""
+	The server information
+	"""
+	servers: [ServerGQL!]!
+	"""
+	All the attached projects
+	"""
+	projects: [ProjectGQL!]!
+	"""
+	The collaboration link creation
+	"""
+	created: DateTimeGQL!
+	"""
+	The collaboration link updated
+	"""
+	updated: DateTimeGQL!
+}
+
+"""
+The result of connecting a Discord user
+"""
+type ConnectDiscordGQL {
+	"""
+	The current user
+	"""
+	user: UserGQL!
+	"""
+	Set if the Discord user has another account: nothing is connected until this is confirmed
+	"""
+	merge: AccountMergeGQL
+}
+
+"""
+A datetime timestamp format in UTC timezone, follows RFC3339 format
+"""
+scalar DateTimeGQL
+
+"""
+The list of defualt roles that can be used
+"""
+type DefaultRolesGQL {
+	"""
+	The list of default roles
+	"""
+	roles: [RoleGQL!]!
+	kind: ProjectKindGQL!
+}
+
+"""
+A Discord user that is connected to an account
+"""
+type DiscordUserGQL {
+	"""
+	The Discord ID
+	"""
+	id: String!
+	"""
+	The username on Discord
+	"""
+	username: String!
+	"""
+	The hash of the avatar on Discord
+	"""
+	avatar: String
+}
+
+"""
+There is a new episode
+"""
+type EpisodeAddedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	When it airs
+	"""
+	aired: DateTimeGQL
+}
+
+"""
+An episode has a reason why it is late, another one, or none anymore
+"""
+type EpisodeDelayChangedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	The reason before, `null` if it was not delayed
+	"""
+	oldReason: String
+	"""
+	The reason now, `null` if it is not delayed anymore
+	"""
+	newReason: String
+}
+
+"""
+An episode is released, or not anymore
+"""
+type EpisodeReleaseChangedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	If it is released now
+	"""
+	released: Boolean!
+	"""
+	When it aired
+	"""
+	aired: DateTimeGQL
+}
+
+"""
+An episode is gone
+"""
+type EpisodeRemovedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+}
+
+"""
+An episode airs at another time
+"""
+type EpisodeRescheduledGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	When it would air before
+	"""
+	oldAired: DateTimeGQL
+	"""
+	When it airs now
+	"""
+	newAired: DateTimeGQL
+}
+
+"""
+A role is done with an episode, or not anymore
+"""
+type EpisodeRoleChangedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	If the role is done now
+	"""
+	finished: Boolean!
+	"""
+	Who had the role at that time, `null` for nobody or a deleted user.
+	
+	This can be someone else than the one who marked it, that is the `actor` of the event.
+	"""
+	user: UserGQL
+}
+
+"""
+Represents the kind of event that can be published
+"""
+enum EventKindGQL {
+	"""
+	User created event
+	"""
+	USER_CREATED
+	"""
+	User updated event
+	"""
+	USER_UPDATED
+	"""
+	User deleted event
+	"""
+	USER_DELETED
+	"""
+	Two accounts of the same person became one
+	"""
+	USER_MERGED
+	"""
+	Server created event
+	"""
+	SERVER_CREATED
+	"""
+	Server updated event
+	"""
+	SERVER_UPDATED
+	"""
+	Server deleted event
+	"""
+	SERVER_DELETED
+	"""
+	Server got premium time, or lost it
+	"""
+	SERVER_PREMIUM_CHANGED
+	"""
+	Project created event
+	"""
+	PROJECT_CREATED
+	"""
+	One thing changed in a project
+	"""
+	PROJECT_CHANGED
+	"""
+	Project deleted event
+	"""
+	PROJECT_DELETED
+	"""
+	Collaboration created event
+	"""
+	COLLABORATION_CREATED
+	"""
+	Collaboration accepted event
+	"""
+	COLLABORATION_ACCEPTED
+	"""
+	Collaboration rejected event
+	"""
+	COLLABORATION_REJECTED
+	"""
+	Collaboration deleted event
+	"""
+	COLLABORATION_DELETED
+	"""
+	Collaboration retracted event, used when the initiator cancels
+	"""
+	COLLABORATION_RETRACTED
+}
+
+"""
+An external search query result
+"""
+type ExternalSearch {
+	"""
+	The identifier from the external service
+	"""
+	id: String!
+	"""
+	The selected title of media.
+	
+	By default, the english title is selected. This can be changed by setting the `title` field.
+	when querying the external search. If not set, the english title will be selected.
+	"""
+	title: String!
+	"""
+	All the titles of the media
+	"""
+	titles: ExternalSearchTitle!
+	"""
+	The format of the media
+	"""
+	format: ProjectTypeGQL!
+	"""
+	The description of the media
+	"""
+	description: String
+	"""
+	The release date of the media
+	"""
+	releaseDate: ExternalSearchFuzzyDate
+	"""
+	The image URL of the media
+	"""
+	image: String
+	"""
+	The total "episodes" of the media
+	
+	This is only used if `kind` has multiple episodes format.
+	"""
+	episodes: Int
+	"""
+	The source of the media
+	"""
+	source: ExternalSearchSource!
+	"""
+	If the media is adult or NSFW
+	"""
+	nsfw: Boolean!
+}
+
+"""
+A "fuzzy"-date, where we might not have all the information
+to create a full date.
+"""
+type ExternalSearchFuzzyDate {
+	"""
+	The year of the date
+	"""
+	year: Int
+	"""
+	The month of the date
+	"""
+	month: Int
+	"""
+	The day of the date
+	"""
+	day: Int
+}
+
+"""
+The source of the external metadata search
+"""
+enum ExternalSearchSource {
+	"""
+	Anilist
+	"""
+	ANILIST
+	"""
+	The Movie Database
+	"""
+	TMDB
+	"""
+	Visual Novel Database
+	"""
+	VNDB
+}
+
+"""
+The resulting title from a external metadata search
+"""
+type ExternalSearchTitle {
+	"""
+	The english/translated title
+	"""
+	english: String
+	"""
+	The native title
+	"""
+	native: String
+	"""
+	The romanized title
+	"""
+	romanized: String
+}
+
+"""
+The preferred title to use for the external search
+"""
+enum ExternalSearchTitlePrefer {
+	"""
+	Use the english title
+	"""
+	ENGLISH
+	"""
+	Use the native title
+	"""
+	NATIVE
+	"""
+	Use the romanized title
+	"""
+	ROMANIZED
+}
+
+"""
+Information about an image
+"""
+type ImageMetadataGQL {
+	"""
+	The type of the image
+	"""
+	kind: String!
+	"""
+	The key of the image (usually the project ID)
+	"""
+	key: String!
+	"""
+	The filename of the image
+	"""
+	filename: String!
+	"""
+	The format of the image
+	"""
+	format: String!
+	"""
+	The parent of the image (usually the server ID)
+	"""
+	parent: String
+	"""
+	Get the full URL of the image without the host
+	"""
+	url: String!
+}
+
+"""
+The list of possible integrations actions.
+"""
+enum IntegrationActionGQL {
+	"""
+	Add
+	"""
+	ADD
+	"""
+	Update
+	"""
+	UPDATE
+	"""
+	Remove an integration
+	"""
+	REMOVE
+}
+
+"""
+An integration to search for
+"""
+input IntegrationFilterGQL {
+	"""
+	The ID of the integration, like the ID of a Discord server
+	"""
+	id: String!
+	"""
+	The type of the integration
+	"""
+	kind: IntegrationTypeGQL!
+}
+
+"""
+A metadata collection to hold integration information with other platform
+"""
+type IntegrationIdGQL {
+	"""
+	The ID of the integration
+	"""
+	id: String!
+	"""
+	The kind of the integration
+	"""
+	kind: IntegrationTypeGQL!
+}
+
+"""
+An integration input object on what to update
+
+All fields are required, and the following restrictions are applied:
+- `originalId` is required for `UPDATE` action
+- When removing and no ID is found, it will be ignored
+- When adding, if the ID is found, it will be ignored
+"""
+input IntegrationInputGQL {
+	"""
+	The integration ID or name
+	"""
+	id: String!
+	"""
+	Original ID of the integration
+	
+	Used only for `UPDATE` action
+	"""
+	originalId: String
+	"""
+	The integration type
+	"""
+	kind: IntegrationTypeGQL!
+	"""
+	The integration action
+	"""
+	action: IntegrationActionGQL!
+}
+
+"""
+The list of possible integrations types.
+"""
+enum IntegrationTypeGQL {
+	"""
+	A Discord Role ID
+	"""
+	DISCORD_ROLE
+	"""
+	A Discord User ID
+	"""
+	DISCORD_USER
+	"""
+	A Discord Text Channel ID
+	"""
+	DISCORD_TEXT_CHANNEL
+	"""
+	A Discord Guild ID
+	"""
+	DISCORD_GUILD
+	"""
+	Your group FansubDB ID
+	"""
+	FANSUBDB_ID
+	"""
+	A FansubDB Project ID
+	"""
+	FANSUBDB_PROJECT_ID
+	"""
+	A FansubDB Shows ID
+	"""
+	FANSUBDB_SHOWS_ID
+	"""
+	Anilist ID
+	"""
+	PVD_ANILIST
+	"""
+	MyAnimeList ID from Anilist
+	"""
+	PVD_ANILIST_MAL
+	"""
+	VNDB ID
+	"""
+	PVD_VNDB
+	"""
+	TMDB ID
+	"""
+	PVD_TMDB
+}
+
+"""
+A scalar that can represent any JSON value.
+"""
+scalar JSON
+
+"""
+The main Mutation Root type for the GraphQL schema. This is where all the mutation are defined.
+"""
+type MutationRoot {
+	"""
+	Authorize Discord OAuth2 token and state that was returned from the OAuth2 redirect
+	"""
+	auth(
+		"""
+		The OAuth2 token/code returned from Discord
+		"""
+		token: String!,
+		"""
+		The OAuth2 state
+		"""
+		state: String!
+	): UserSessionGQL!
+	"""
+	Create an account with an email and a password, and log in
+	"""
+	registerUser(
+		"""
+		The account to create
+		"""
+		input: UserRegisterInputGQL!
+	): UserSessionGQL!
+	"""
+	Log in with an email and a password
+	"""
+	loginWithPassword(
+		"""
+		The email address
+		"""
+		email: String!,
+		"""
+		The password
+		"""
+		password: String!
+	): UserSessionGQL!
+	"""
+	Set or change the password, and the email address to log in with
+	
+	This ends every other session, use the returned one from now on.
+	"""
+	setPassword(
+		"""
+		The new password, at least 10 characters
+		"""
+		password: String!,
+		"""
+		The email address, needed if there is none yet
+		"""
+		email: String,
+		"""
+		The current password, needed if there is one
+		"""
+		currentPassword: String
+	): UserSessionGQL!
+	"""
+	Send the email to verify the address again
+	"""
+	requestEmailVerification: OkResponse!
+	"""
+	Verify an email address with the token from the email
+	"""
+	verifyEmail(
+		"""
+		The token from the email
+		"""
+		token: String!
+	): OkResponse!
+	"""
+	Send an email to choose a new password
+	
+	The answer is the same when there is no account with this address.
+	"""
+	requestPasswordReset(
+		"""
+		The email address of the account
+		"""
+		email: String!
+	): OkResponse!
+	"""
+	Choose a new password with the token from the email, and log in
+	
+	This ends every other session.
+	"""
+	resetPassword(
+		"""
+		The token from the email
+		"""
+		token: String!,
+		"""
+		The new password, at least 10 characters
+		"""
+		password: String!
+	): UserSessionGQL!
+	"""
+	Start to add a passkey to this account
+	"""
+	startPasskeyRegistration(
+		"""
+		The current password, needed if there is one
+		"""
+		currentPassword: String
+	): PasskeyChallengeGQL!
+	"""
+	Add the passkey that the browser created
+	"""
+	finishPasskeyRegistration(
+		"""
+		The token from `startPasskeyRegistration`
+		"""
+		token: String!,
+		"""
+		The answer of the browser, from `credential.toJSON()`
+		"""
+		credential: JSON!,
+		"""
+		A name to recognize it later
+		"""
+		name: String!
+	): PasskeyGQL!
+	"""
+	Remove a passkey from this account
+	"""
+	removePasskey(
+		"""
+		The passkey ID
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Start to log in with a passkey, there is no need to ask who it is
+	"""
+	startPasskeyLogin: PasskeyChallengeGQL!
+	"""
+	Log in with a passkey
+	"""
+	loginWithPasskey(
+		"""
+		The token from `startPasskeyLogin`
+		"""
+		token: String!,
+		"""
+		The answer of the browser, from `credential.toJSON()`
+		"""
+		credential: JSON!
+	): UserSessionGQL!
+	"""
+	Get the page of Discord to connect a Discord user to this account
+	
+	It returns to the same page as a login, use `connectDiscord` there instead of `auth`.
+	"""
+	discordConnectUrl: String!
+	"""
+	Connect a Discord user to this account
+	
+	If that Discord user has an account already, nothing changes yet and `merge` is set.
+	Confirm it with `confirmAccountMerge`.
+	"""
+	connectDiscord(
+		"""
+		The OAuth2 token/code returned from Discord
+		"""
+		token: String!,
+		"""
+		The OAuth2 state
+		"""
+		state: String!
+	): ConnectDiscordGQL!
+	"""
+	Merge the other account into this one, the other account is deleted
+	"""
+	confirmAccountMerge(
+		"""
+		The token from `connectDiscord`
+		"""
+		token: String!
+	): UserGQL!
+	"""
+	Disconnect Discord from this account
+	
+	This needs an email and a password, otherwise nobody could log in anymore.
+	"""
+	disconnectDiscord: UserGQL!
+	"""
+	Disconnect/logout from Showtimes, this can also be used to revoke OAuth2 token
+	"""
+	disconnect(
+		"""
+		Revoke specific token, this only works for Owner auth
+		"""
+		token: String
+	): OkResponse!
+	"""
+	Create a new server in Showtimes
+	"""
+	createServer(
+		"""
+		The server information to be created
+		"""
+		input: ServerCreateInputGQL!
+	): ServerGQL!
+	"""
+	Create a new project in Showtimes
+	"""
+	createProject(
+		"""
+		The server ID for the project
+		"""
+		id: UlidGQL!,
+		"""
+		The project information to be created
+		"""
+		input: ProjectCreateInputGQL!
+	): ProjectGQL!
+	"""
+	Create a new RSS feed on Showtimes
+	"""
+	createRssFeed(
+		"""
+		The input to create the RSS feed
+		"""
+		input: RSSFeedCreateInputGQL!
+	): RssfeedGQL!
+	"""
+	Update user information
+	"""
+	updateUser(
+		"""
+		The user ID to update, when NOT provided will use the current user
+		"""
+		id: UlidGQL,
+		"""
+		The user information to update
+		"""
+		input: UserInputGQL!
+	): UserGQL!
+	"""
+	Create a new API key for the user
+	"""
+	createAPIKey(
+		"""
+		The user ID to update, when NOT provided will use the current user
+		"""
+		id: UlidGQL,
+		"""
+		The API key capabilities
+		"""
+		input: [APIKeyCapabilityGQL!]
+	): APIKeyDataGQL!
+	"""
+	Update server information
+	"""
+	updateServer(
+		"""
+		The server ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The server information to update
+		"""
+		input: ServerUpdateInputGQL!
+	): ServerGQL!
+	"""
+	Add a member to a server, or change what a member may do
+	
+	You need to be an admin of the server, and can only change members below you. The owner can
+	make someone else the owner, and becomes an admin.
+	"""
+	setServerMember(
+		"""
+		The server ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The user to add or change
+		"""
+		userId: UlidGQL!,
+		"""
+		What the member may do
+		"""
+		privilege: UserPrivilegeGQL!,
+		"""
+		The projects that a project manager may manage, this replaces the current list
+		"""
+		projectIds: [UlidGQL!]! = []
+	): ServerGQL!
+	"""
+	Remove a member from a server, or leave it yourself
+	"""
+	removeServerMember(
+		"""
+		The server ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The member to remove
+		"""
+		userId: UlidGQL!
+	): ServerGQL!
+	"""
+	Get the account of a Discord user, or create one that waits for them to log in
+	
+	This is for the bot, so people who never logged in can get a role in a project.
+	"""
+	ensureDiscordUser(
+		"""
+		The Discord ID
+		"""
+		id: String!,
+		"""
+		The username on Discord
+		"""
+		username: String!
+	): UserGQL!
+	"""
+	Update project information
+	"""
+	updateProject(
+		"""
+		The project ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The project information to update
+		"""
+		input: ProjectUpdateInputGQL!
+	): ProjectGQL!
+	"""
+	Add new episode automatically to a project
+	
+	This will use the last episode as the base for the new episode
+	"""
+	updateProjectProgressAddAuto(
+		"""
+		The project ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The total number of episodes to add, minimum of 1 and maximum of 100
+		"""
+		total: Int!
+	): ProjectGQL!
+	"""
+	Add new episode manually to a project
+	
+	You will need to provide each episode information
+	"""
+	updateProjectProgressAdd(
+		"""
+		The project ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The new episodes to be added, minimum of 1 and maximum of 100
+		"""
+		episodes: [ProgressCreateInputGQL!]!
+	): ProjectGQL!
+	"""
+	Add new episode automatically to a project
+	
+	This will use the last episode as the base for the new episode
+	"""
+	updateProjectProgressRemove(
+		"""
+		The project ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The episodes to delete, minimum of 1 and maximum of 100
+		"""
+		episodes: [Int!]!
+	): ProjectGQL!
+	"""
+	Update a RSS feed on Showtimes
+	"""
+	updateRssFeed(
+		"""
+		The RSS feed ID to update
+		"""
+		id: UlidGQL!,
+		"""
+		The input to update the RSS feed
+		"""
+		input: RSSFeedUpdateInputGQL!
+	): RssfeedGQL!
+	"""
+	Initiate a collaboration between projects
+	"""
+	collaborateProjects(
+		"""
+		The collaboration information to be created
+		"""
+		input: CollaborationRequestInputGQL!
+	): CollaborationInviteGQL!
+	"""
+	Accept a collaboration request between projects
+	"""
+	collaborateAccept(
+		"""
+		The collaboration ID to accept
+		"""
+		id: UlidGQL!
+	): CollaborationSyncGQL!
+	"""
+	Deny a collaboration request between projects
+	"""
+	collaborateDeny(
+		"""
+		The collaboration ID to deny
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Retract a collaboration request between projects
+	"""
+	collaborateRetract(
+		"""
+		The collaboration ID to retract
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Delete or unlink a collaboration between projects
+	"""
+	collaborateDelete(
+		"""
+		The collaboration ID target
+		"""
+		id: UlidGQL!,
+		"""
+		The target project to delete or remove
+		"""
+		target: UlidGQL!
+	): OkResponse!
+	"""
+	Delete a project from Showtimes
+	"""
+	deleteProject(
+		"""
+		The project ID to delete
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Delete a server from Showtimes
+	"""
+	deleteServer(
+		"""
+		The server ID to delete
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Delete a RSS feed on Showtimes
+	"""
+	deleteRssFeed(
+		"""
+		The RSS feed ID to delete
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Create a session for another user.
+	
+	This is mainly used by other services to orchestrate Showtimes on behalf of the user.
+	
+	Only available for Admin users.
+	"""
+	createSession(
+		"""
+		The user ID to create session for
+		"""
+		id: UlidGQL!
+	): UserSessionGQL!
+	"""
+	Add premium time to a server, on top of what it has left.
+	"""
+	addServerPremium(
+		"""
+		The server ID to give the time to
+		"""
+		id: UlidGQL!,
+		"""
+		How much time to add. It never ends if this goes past the year 9999
+		"""
+		seconds: Int!
+	): ServerPremiumGQL!
+	"""
+	Delete a server premium status.
+	"""
+	deleteServerPremium(
+		"""
+		The premium ID to delete
+		"""
+		id: UlidGQL!
+	): OkResponse!
+	"""
+	Preview RSS feed template or display.
+	
+	This uses the newest post that the server saw, or gets the feed if there is none yet. The
+	result is `null` if the feed is empty.
+	"""
+	previewRssFeed(
+		"""
+		The RSS feed ID to preview
+		"""
+		id: UlidGQL!,
+		"""
+		What to preview, the saved display if this is left out
+		"""
+		input: RSSFeedDisplayPreviewInputGQL
+	): RSSFeedRenderedGQL
+}
+
+"""
+A simple OK response
+"""
+type OkResponse {
+	"""
+	The message of the response
+	"""
+	message: String!
+	"""
+	The success status of the response
+	"""
+	success: Boolean!
+}
+
+"""
+A page information for pagination
+"""
+type PageInfoGQL {
+	"""
+	The total number of pages
+	"""
+	total: Int!
+	"""
+	The number of items per page
+	"""
+	perPage: Int!
+	"""
+	Next cursor to get the next page
+	"""
+	nextCursor: UlidGQL
+}
+
+"""
+A challenge for the passkey of a user
+"""
+type PasskeyChallengeGQL {
+	"""
+	Send this back together with the answer of the browser, it works once and for 5 minutes
+	"""
+	token: String!
+	"""
+	The options for `PublicKeyCredential.parseCreationOptionsFromJSON` or
+	`parseRequestOptionsFromJSON` in the browser
+	"""
+	options: JSON!
+}
+
+"""
+A passkey to log in with
+"""
+type PasskeyGQL {
+	"""
+	The ID, to remove it
+	"""
+	id: UlidGQL!
+	"""
+	The name that the user gave it
+	"""
+	name: String!
+	"""
+	When it was added
+	"""
+	created: DateTimeGQL!
+	"""
+	When it was used to log in the last time
+	"""
+	lastUsed: DateTimeGQL
+}
+
+"""
+The project poster information
+"""
+type PosterGQL {
+	"""
+	The poster metadata information
+	"""
+	image: ImageMetadataGQL!
+	"""
+	The int32 color value of the poster
+	"""
+	color: Int
+}
+
+"""
+The input object for update a project progress count manually.
+
+When a pre-existing episode is updated, the system will update the episode
+instead of adding a new one.
+
+Note: This can make the system out of sync with the external metadata.
+"""
+input ProgressCreateInputGQL {
+	"""
+	The episode title
+	"""
+	number: Int!
+	"""
+	Airing date of the progress
+	"""
+	aired: DateTimeGQL
+}
+
+"""
+The other titles of the project changed
+"""
+type ProjectAliasesChangedGQL {
+	"""
+	The aliases before
+	"""
+	oldAliases: [String!]!
+	"""
+	The aliases now
+	"""
+	newAliases: [String!]!
+}
+
+"""
+The input assignees for a project
+"""
+input ProjectAssigneeInputGQL {
+	"""
+	The user ID
+	"""
+	id: UlidGQL!
+	"""
+	The role key
+	"""
+	role: String!
+}
+
+"""
+The update information for a assignee for a project
+"""
+input ProjectAssigneeUpdateInputGQL {
+	"""
+	The person itself
+	
+	To remove a person from a role, just set this to `None` or `null`
+	"""
+	id: UlidGQL
+	"""
+	The role key
+	"""
+	role: String!
+}
+
+"""
+What changed in a project
+"""
+union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | EpisodeAddedGQL | EpisodeRemovedGQL | EpisodeRescheduledGQL | EpisodeDelayChangedGQL | EpisodeRoleChangedGQL | EpisodeReleaseChangedGQL
+
+type ProjectChangedEventDataGQL {
+	"""
+	The project ID
+	"""
+	id: UlidGQL!
+	"""
+	The ID of the server that the project belongs to
+	"""
+	serverId: UlidGQL!
+	"""
+	The same for everything that changed at once, also in the projects it is shared with
+	"""
+	batch: UlidGQL!
+	"""
+	Nobody should be told about this one, only update the data
+	"""
+	silent: Boolean!
+	"""
+	What changed
+	"""
+	change: ProjectChangeGQL!
+	"""
+	The project as it is now, `null` if it is deleted
+	"""
+	project: ProjectGQL
+	"""
+	The server that the project belongs to, `null` if it is deleted
+	"""
+	server: ServerGQL
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ProjectChangedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ProjectChangedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+The input object for creating a new project
+"""
+input ProjectCreateInputGQL {
+	"""
+	The external metadata being used to create the project
+	"""
+	metadata: ProjectCreateMetadataInputGQL!
+	"""
+	The roles list for the project
+	
+	When not being provided, the system will automatically create new one depending on the project type
+	"""
+	roles: [ProjectRoleInputGQL!]
+	"""
+	The assignees for the project
+	
+	To not assign anyone to specific (or all) roles, just do not include the role in this list
+	"""
+	assignees: [ProjectAssigneeInputGQL!]!
+	"""
+	The poster image
+	"""
+	poster: Upload
+	"""
+	The poster color (rgb color in integer format)
+	"""
+	posterColor: Int
+	"""
+	The aliases to be added to the project.
+	
+	If provided, the aliases from metadata will be ignored
+	"""
+	aliases: [String!]
+}
+
+"""
+The input information of an external metadata source
+"""
+input ProjectCreateMetadataInputGQL {
+	"""
+	The ID of the external metadata source
+	"""
+	id: String!
+	"""
+	The kind of the external metadata source
+	"""
+	kind: ExternalSearchSource!
+	"""
+	Override "episode" count
+	
+	The data will be extrapolated automatically
+	"""
+	episode: Int
+	"""
+	Override start date of the series or project
+	"""
+	startDate: DateTimeGQL
+}
+
+type ProjectCreatedEventDataGQL {
+	"""
+	The project ID
+	"""
+	id: UlidGQL!
+	"""
+	The project title
+	"""
+	title: String!
+	"""
+	The project information
+	"""
+	project: ProjectGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ProjectCreatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ProjectCreatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A project deleted event
+"""
+type ProjectDeletedEventDataGQL {
+	"""
+	The project ID that was deleted
+	"""
+	id: UlidGQL!
+	"""
+	The ID of the server that the project belonged to
+	"""
+	serverId: UlidGQL!
+	"""
+	The title of the project
+	"""
+	title: String!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ProjectDeletedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ProjectDeletedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type ProjectGQL {
+	"""
+	The project ID
+	"""
+	id: UlidGQL!
+	"""
+	The project title
+	"""
+	title: String!
+	"""
+	The project poster
+	"""
+	poster: PosterGQL!
+	"""
+	The project progress, this can fails if the roles are not found
+	"""
+	progress(
+		"""
+		Get X latest of episode to be returned in status. If not provided all will be returned.
+		"""
+		limitLatest: Int,
+		"""
+		Always return the last episode when there is no progress left. Used in combination with `limitLatest`.
+		"""
+		returnLast: Boolean! = true
+	): [ProjectProgressGQL!]!
+	"""
+	The project assignees or people that are working on it
+	"""
+	assignees: [RoleAssigneeGQL!]!
+	"""
+	The project integrations information.
+	
+	Can be used to link to other services like Discord or FansubDB.
+	"""
+	integrations: [IntegrationIdGQL!]!
+	"""
+	The project title aliases.
+	
+	This can be used for searching or displaying other names for the project.
+	"""
+	aliases: [String!]!
+	"""
+	The project creator or the server that created the project.
+	
+	If the server is not found, this will throw an error.
+	"""
+	creator: ServerGQL!
+	"""
+	The project first airing date, taken from the first episode.
+	"""
+	startTime: DateTimeGQL
+	"""
+	The project episode/progress total count.
+	"""
+	count: Int!
+	"""
+	The project kind or type.
+	"""
+	kind: ProjectTypeGQL!
+	"""
+	The project status
+	"""
+	status: ProjectStatusGQL!
+	"""
+	The project collaboration information
+	"""
+	collaboration: CollaborationSyncGQL
+	"""
+	The project creation date
+	"""
+	created: DateTimeGQL!
+	"""
+	The project last update date
+	"""
+	updated: DateTimeGQL!
+}
+
+"""
+The links of the project to other services changed
+"""
+type ProjectIntegrationsChangedGQL {
+	"""
+	The integrations before
+	"""
+	oldIntegrations: [IntegrationIdGQL!]!
+	"""
+	The integrations now
+	"""
+	newIntegrations: [IntegrationIdGQL!]!
+}
+
+"""
+The default roles for each project kind
+"""
+enum ProjectKindGQL {
+	"""
+	The project is a shows, movies, or anything relevant to it
+	"""
+	SHOWS
+	"""
+	The project is a literature types
+	"""
+	LITERATURE
+	"""
+	The project is a manga types
+	"""
+	MANGA
+	"""
+	The project is a games types
+	"""
+	GAMES
+	"""
+	The project is a unknown type
+	"""
+	UNKNOWN
+}
+
+"""
+A paginated data structure
+"""
+type ProjectPaginatedGQL {
+	"""
+	The items list
+	"""
+	nodes: [ProjectGQL!]!
+	"""
+	The page information
+	"""
+	pageInfo: PageInfoGQL!
+}
+
+"""
+The project has another poster, or only another color
+"""
+type ProjectPosterChangedGQL {
+	"""
+	The poster now
+	"""
+	poster: PosterGQL!
+}
+
+"""
+An episode or chapter or progress in a project
+"""
+type ProjectProgressGQL {
+	"""
+	The episode or chapter number.
+	
+	For any project like Movie, VN, Game, or OVA. This might only be a single episode.
+	"""
+	number: Int!
+	"""
+	Is the progress finished or released.
+	"""
+	finished: Boolean!
+	"""
+	The air date of the episode or chapter.
+	"""
+	airDate: DateTimeGQL
+	"""
+	The list of roles and their status for the episode.
+	"""
+	statuses: [RoleStatusGQL!]!
+	"""
+	The delay reason for this episode.
+	"""
+	delayReason: String
+}
+
+"""
+The update information of a status on each role of a progress
+"""
+input ProjectProgressStatusUpdateInputGQL {
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	The status of the role
+	"""
+	finished: Boolean!
+}
+
+"""
+The update information for a progress in the project
+
+All fields optional except `number`, provide if you
+want to update it.
+
+This is only used in `projectUpdate` mutation, if you want to
+remove or add episode manually use `projectProgressUpdate` mutation
+"""
+input ProjectProgressUpdateInputGQL {
+	"""
+	The episode number
+	"""
+	number: Int!
+	"""
+	Is episode finished or not
+	"""
+	finished: Boolean
+	"""
+	The airing/release date of the episode/chapter.
+	"""
+	aired: DateTimeGQL
+	"""
+	Delay reason, set `unsetDelay` to `true` to remove
+	"""
+	delayReason: String
+	"""
+	Unset the delay reason, when set to `true` this will take
+	precedence over `delayReason`
+	"""
+	unsetDelay: Boolean
+	"""
+	The status of each role in the episode
+	
+	This will only update the status for the role that is provided
+	in the list, to not update the status, just do not include the list
+	"""
+	statuses: [ProjectProgressStatusUpdateInputGQL!]
+	"""
+	Do a silent update, this will not broadcast the event for status change.
+	
+	This will be overridden when it's updating other synchronized project and
+	that project status is currently set to `ARCHIVED`.
+	"""
+	silent: Boolean! = false
+}
+
+"""
+The project has another title
+"""
+type ProjectRenamedGQL {
+	"""
+	The title before
+	"""
+	oldTitle: String!
+	"""
+	The title now
+	"""
+	newTitle: String!
+}
+
+"""
+There is a new role in the project
+"""
+type ProjectRoleAddedGQL {
+	"""
+	The role key
+	"""
+	key: String!
+	"""
+	The role name
+	"""
+	name: String!
+}
+
+"""
+The input for roles information
+"""
+input ProjectRoleInputGQL {
+	"""
+	The role key
+	"""
+	key: String!
+	"""
+	The role long name
+	"""
+	name: String!
+}
+
+"""
+A role is gone, together with its progress in every episode
+"""
+type ProjectRoleRemovedGQL {
+	"""
+	The role key
+	"""
+	key: String!
+	"""
+	The role name
+	"""
+	name: String!
+}
+
+"""
+A role has another name
+"""
+type ProjectRoleRenamedGQL {
+	"""
+	The role key
+	"""
+	key: String!
+	"""
+	The name before
+	"""
+	oldName: String!
+	"""
+	The name now
+	"""
+	newName: String!
+}
+
+"""
+The action for updating a role
+"""
+enum ProjectRoleUpdateAction {
+	"""
+	Add new role
+	"""
+	ADD
+	"""
+	Remove a role
+	"""
+	REMOVE
+	"""
+	Update a role
+	"""
+	UPDATE
+}
+
+"""
+The update information for a role
+"""
+input ProjectRoleUpdateInputGQL {
+	"""
+	The role itself
+	"""
+	role: ProjectRoleInputGQL!
+	"""
+	The action to perform for this role
+	"""
+	action: ProjectRoleUpdateAction!
+}
+
+"""
+Someone else does a role now, or nobody
+"""
+type ProjectStaffChangedGQL {
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	Who had the role before, `null` for nobody or a deleted user
+	"""
+	oldUser: UserGQL
+	"""
+	Who has the role now, `null` for nobody or a deleted user
+	"""
+	newUser: UserGQL
+}
+
+"""
+The project was paused, archived or continued
+"""
+type ProjectStatusChangedGQL {
+	"""
+	The status before
+	"""
+	oldStatus: ProjectStatusGQL!
+	"""
+	The status now
+	"""
+	newStatus: ProjectStatusGQL!
+}
+
+"""
+Enum to hold project status.
+"""
+enum ProjectStatusGQL {
+	"""
+	The project is currently ongoing or active.
+	
+	User can do any changes in the project.
+	"""
+	ACTIVE
+	"""
+	The project is currently paused or in hiatus.
+	
+	User can do any changes in the project.
+	This will give better user experience, when project is stalled.
+	"""
+	PAUSED
+	"""
+	The current project is dropped or archived.
+	
+	Determining archive or dropped status:
+	- When all episodes/chapters in the project are finished and released, the project is archived.
+	- Otherwise, the project is dropped.
+	
+	User can't do any changes in the project.
+	"""
+	ARCHIVED
+}
+
+"""
+Enum to hold project types or kinds.
+"""
+enum ProjectTypeGQL {
+	"""
+	The project is a movie.
+	"""
+	MOVIES
+	"""
+	The project is a series, this is the default.
+	"""
+	SERIES
+	"""
+	Oneshots of a series.
+	"""
+	OVA
+	"""
+	The project is a standard literature books.
+	"""
+	BOOKS
+	"""
+	The project is a manga.
+	"""
+	MANGA
+	"""
+	The project is a light novel.
+	"""
+	LIGHT_NOVEL
+	"""
+	The project is a standard games.
+	"""
+	GAMES
+	"""
+	The project is a visual novel.
+	"""
+	VISUAL_NOVEL
+	"""
+	The project is an unknown type.
+	"""
+	UNKNOWN
+}
+
+"""
+The input object for update a project
+
+All fields optional, only provide the fields that you want to update
+
+The update will be done in this order:
+0. Update title, aliases, etc.
+1. Update the roles
+2. Update the assignees
+3. Sync metadata (if needed)
+4. Update the progress
+5. Update the poster + poster color
+"""
+input ProjectUpdateInputGQL {
+	"""
+	The title of the project
+	"""
+	title: String
+	"""
+	The aliases for the project
+	
+	Providing empty list will remove all aliases
+	"""
+	aliases: [String!]
+	"""
+	The modified roles list for the project
+	"""
+	roles: [ProjectRoleUpdateInputGQL!]
+	"""
+	The modfied assignees for the project
+	"""
+	assignees: [ProjectAssigneeUpdateInputGQL!]
+	"""
+	The list of integration to add, update, or remove
+	"""
+	integrations: [IntegrationInputGQL!]
+	"""
+	The poster image
+	"""
+	poster: Upload
+	"""
+	The poster color (rgb color in integer format)
+	"""
+	posterColor: Int
+	"""
+	The status of the project.
+	
+	The only thing that can be modified when project is "ARCHIVED" is this field.
+	
+	When you're providing this, all other fields will be ignored.
+	"""
+	status: ProjectStatusGQL
+	"""
+	Synchronize the project with external metadata
+	
+	This will update the progress count.
+	
+	The behaviour are like this:
+	- When a new episode is found, it will be added to the end of the list
+	- When an episode is removed, if no progress (or released), it will be removed
+	- All episode will have their aired date updated
+	
+	Default to `false`
+	"""
+	syncMetadata: Boolean! = false
+	"""
+	The progress update for the project
+	
+	This will only update the progress, to add or remove episode/chapter, use `projectProgressUpdate` mutation
+	"""
+	progress: [ProjectProgressUpdateInputGQL!]
+}
+
+"""
+The root query for events queries.
+
+This providers multiple queries that can be used to
+get the stored events log for Showtimes API.
+"""
+type QueryEventsRoot {
+	"""
+	The user created event, use `watchUserCreated` to get a real-time stream instead.
+	"""
+	userCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [UserCreatedEventGQL!]!
+	"""
+	The user updated event, use `watchUserUpdated` to get a real-time stream instead.
+	"""
+	userUpdated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [UserUpdatedEventGQL!]!
+	"""
+	The user deleted event, use `watchUserDeleted` to get a real-time stream instead.
+	"""
+	userDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [UserDeletedEventGQL!]!
+	"""
+	The user merged event, use `watchUserMerged` to get a real-time stream instead.
+	"""
+	userMerged(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [UserMergedEventGQL!]!
+	"""
+	The server created event, use `watchServerCreated` to get a real-time stream instead.
+	"""
+	serverCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ServerCreatedEventGQL!]!
+	"""
+	The server updated event, use `watchServerUpdated` to get a real-time stream instead.
+	"""
+	serverUpdated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ServerUpdatedEventGQL!]!
+	"""
+	The server deleted event, use `watchServerDeleted` to get a real-time stream instead.
+	"""
+	serverDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ServerDeletedEventGQL!]!
+	"""
+	Who gave premium time to a server, or took it away.
+	"""
+	serverPremiumChanged(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ServerPremiumChangedEventGQL!]!
+	"""
+	The project created event, use `watchProjectCreated` to get a real-time stream instead.
+	"""
+	projectCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ProjectCreatedEventGQL!]!
+	"""
+	What changed in projects, use `watchProjectChanged` to get a real-time stream instead.
+	"""
+	projectChanged(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ProjectChangedEventGQL!]!
+	"""
+	The project deleted event, use `watchProjectDeleted` to get a real-time stream instead.
+	"""
+	projectDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [ProjectDeletedEventGQL!]!
+	"""
+	The collaboration created event, use `watchCollabCreated` to get a real-time stream instead.
+	"""
+	collabCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [CollabCreatedEventGQL!]!
+	"""
+	The collaboration acceptance event, use `watchCollabAccepted` to get a real-time stream instead.
+	"""
+	collabAccepted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [CollabAcceptedEventGQL!]!
+	"""
+	The collaboration rejection event, use `watchCollabRejected` to get a real-time stream instead.
+	"""
+	collabRejected(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [CollabRejectedEventGQL!]!
+	"""
+	The collaboration retraction event, use `watchCollabRetracted` to get a real-time stream instead.
+	"""
+	collabRetracted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [CollabRetractedEventGQL!]!
+	"""
+	The collaboration deletion or unlinking event, use `watchCollabDeleted` to get a real-time stream instead.
+	"""
+	collabDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [CollabDeletedEventGQL!]!
+	"""
+	A list of new RSS events, use `watchRSS` to get a real-time stream instead.
+	"""
+	rss(
+		"""
+		The RSS feed ID to query
+		"""
+		feedId: UlidGQL!,
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL!
+	): [RSSEventGQL!]!
+}
+
+"""
+The main Query Root type for the GraphQL schema. This is where all the queries are defined.
+"""
+type QueryRoot {
+	"""
+	Get current authenticated user
+	"""
+	current: UserSessionGQL!
+	"""
+	Get authenticated user associated servers
+	"""
+	servers(
+		"""
+		Specify server IDs to query
+		"""
+		ids: [UlidGQL!],
+		"""
+		Only servers with this integration
+		"""
+		integration: IntegrationFilterGQL,
+		"""
+		The number of servers to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL,
+		"""
+		Sort order, default to ID_ASC
+		"""
+		sort: SortOrderGQL
+	): ServerPaginatedGQL!
+	"""
+	Get authenticated user associated projects
+	"""
+	projects(
+		"""
+		Specify project IDs to query
+		"""
+		ids: [UlidGQL!],
+		"""
+		Limit projects to specific server IDs
+		"""
+		serverIds: [UlidGQL!],
+		"""
+		The number of project to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL,
+		"""
+		Sort order, default to ID_ASC
+		"""
+		sort: SortOrderGQL,
+		"""
+		Only projects with this text in the title or an alias
+		"""
+		search: String,
+		"""
+		Only projects with this status
+		"""
+		status: ProjectStatusGQL,
+		"""
+		Remove pagination limit, this only works if you're an Admin
+		"""
+		unpaged: Boolean! = false
+	): ProjectPaginatedGQL!
+	"""
+	Get all available users, you need a minimum of admin role to access this
+	"""
+	users(
+		"""
+		Specify user IDs to query
+		"""
+		ids: [UlidGQL!],
+		"""
+		The number of users to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL,
+		"""
+		Sort order, default to ID_ASC
+		"""
+		sort: SortOrderGQL
+	): UserPaginatedGQL!
+	"""
+	Get server statistics
+	"""
+	stats(
+		"""
+		Specify server ID to query
+		"""
+		id: UlidGQL!
+	): StatsGQL!
+	"""
+	Do a external searvice metadata search
+	"""
+	search: QuerySearchRoot!
+	"""
+	Query events updates from specific IDs
+	
+	Warning: This branch of query will return all updates from your provided IDs. It's recommended
+	to use the equivalent subscription instead for real-time updates. This is mainly used to get
+	older updates that is not yet processed by the client connecting to the subscription.
+	"""
+	events: QueryEventsRoot!
+}
+
+"""
+The root query for external search to multiple external sources.
+"""
+type QuerySearchRoot {
+	"""
+	Search for media from Anilist
+	"""
+	anilist(
+		"""
+		The query to search for
+		"""
+		query: String!,
+		"""
+		The prefer title to use, default to ENGLISH
+		"""
+		preferTitle: ExternalSearchTitlePrefer
+	): [ExternalSearch!]!
+	"""
+	Search for media from TMDb
+	
+	This metadata provider is optional, so this might just return an empty list.
+	"""
+	tmdb(
+		"""
+		The query to search for
+		"""
+		query: String!,
+		"""
+		The prefer title to use, default to ENGLISH
+		"""
+		preferTitle: ExternalSearchTitlePrefer
+	): [ExternalSearch!]!
+	"""
+	Search for media from VNDB
+	
+	This metadata provider is optional, so this might just return an empty list.
+	"""
+	vndb(
+		"""
+		The query to search for
+		"""
+		query: String!,
+		"""
+		The prefer title to use, default to ENGLISH
+		"""
+		preferTitle: ExternalSearchTitlePrefer
+	): [ExternalSearch!]!
+	"""
+	Get all the default roles list that can be used
+	"""
+	defaultRoles: [DefaultRolesGQL!]!
+}
+
+"""
+A rendered text data for an RSS entry
+
+This structure follows Discord rich embeds formatting.
+"""
+type RSSEventEmbedFormatValueGQL {
+	"""
+	Title of the embed
+	"""
+	title: RSSEventFormatValueGQL
+	"""
+	Description of the embed
+	"""
+	description: RSSEventFormatValueGQL
+	"""
+	URL of the embed
+	"""
+	url: RSSEventFormatValueGQL
+	"""
+	Thumbnail of the embed
+	"""
+	thumbnail: RSSEventFormatValueGQL
+	"""
+	Image of the embed
+	"""
+	image: RSSEventFormatValueGQL
+	"""
+	Footer of the embed
+	"""
+	footer: RSSEventFormatValueGQL
+	"""
+	Footer image of the embed
+	"""
+	footerImage: RSSEventFormatValueGQL
+	"""
+	Author of the embed
+	"""
+	author: RSSEventFormatValueGQL!
+	"""
+	Author image of the embed
+	"""
+	authorImage: RSSEventFormatValueGQL!
+	"""
+	Color of the embed
+	"""
+	color: Int
+	"""
+	A boolean indicating whether the RSS feed is timestamped or not.
+	"""
+	timestamped: Boolean!
+}
+
+"""
+A rendered text data for an RSS entry
+"""
+type RSSEventFormatValueGQL {
+	"""
+	Markdown formatted text, this is the default format
+	"""
+	markdown: String!
+	"""
+	HTML formatted text
+	"""
+	html: String!
+	"""
+	Plain text formatted text
+	"""
+	plain: String!
+}
+
+type RSSEventGQL {
+	"""
+	The ID of the event
+	"""
+	id: UlidGQL!
+	"""
+	The feed ID of the event
+	"""
+	feedId: UlidGQL!
+	"""
+	The server ID of the event
+	"""
+	serverId: UlidGQL!
+	"""
+	The hash/link/ID of the RSS entry
+	"""
+	hash: String!
+	"""
+	The timestamp of the entry or the event if it is not timestamped
+	"""
+	timestamp: DateTimeGQL!
+	"""
+	The rendered message of the event with integrations information
+	"""
+	rendered: RSSEventRenderedGQL!
+}
+
+"""
+A rendered entries of the RSS event
+"""
+type RSSEventRenderedGQL {
+	"""
+	The base message of the render text
+	"""
+	message: RSSEventFormatValueGQL!
+	"""
+	The embed message of the render text
+	"""
+	embed: RSSEventEmbedFormatValueGQL
+	"""
+	The integrations of the RSS feed
+	"""
+	integrations: [IntegrationIdGQL!]!
+}
+
+"""
+The RSS feed input object for creating a new RSS feed
+"""
+input RSSFeedCreateInputGQL {
+	"""
+	The RSS URL
+	"""
+	url: String!
+	"""
+	The attached server
+	"""
+	server: UlidGQL!
+	"""
+	The list of integration to add, update, or remove
+	"""
+	integrations: [IntegrationInputGQL!]
+}
+
+type RSSFeedDisplayGQL {
+	"""
+	The message of the RSS feed
+	"""
+	message: String
+	"""
+	The embed display information of the RSS feed
+	"""
+	embed: RSSFeedEmbedDisplayGQL
+}
+
+"""
+The RSS display feed input object for previewing an existing RSS feed
+"""
+input RSSFeedDisplayPreviewInputGQL {
+	"""
+	The message that will be send, maximum of 1500 characters
+	
+	This part cannot be removed entirely, if you don't want message leave it empty!
+	"""
+	message: String
+	"""
+	The embed display information of the RSS feed
+	"""
+	embed: RSSFeedEmbedDisplayUpdateInputGQL
+}
+
+"""
+The RSS display feed input object for updating an existing RSS feed
+"""
+input RSSFeedDisplayUpdateInputGQL {
+	"""
+	The message that will be send, maximum of 1500 characters
+	
+	This part cannot be removed entirely, if you don't want message leave it empty!
+	"""
+	message: String
+	"""
+	The embed display information of the RSS feed
+	
+	To remove the embed display information you should use `unsetEmbed` field.
+	"""
+	embed: RSSFeedEmbedDisplayUpdateInputGQL
+	"""
+	Unset the embed display information of the RSS feed.
+	
+	This takes precedence over the `embed` field
+	"""
+	unsetEmbed: Boolean
+}
+
+type RSSFeedEmbedDisplayGQL {
+	"""
+	The title of the RSS feed.
+	"""
+	title: String
+	"""
+	The description of the RSS feed.
+	"""
+	description: String
+	"""
+	The URL of the RSS feed.
+	"""
+	url: String
+	"""
+	The thumbnail URL of the RSS feed.
+	"""
+	thumbnail: String
+	"""
+	The image URL of the RSS feed.
+	"""
+	image: String
+	"""
+	The footer of the RSS feed.
+	"""
+	footer: String
+	"""
+	The footer image icon URL of the RSS feed.
+	"""
+	footerImage: String
+	"""
+	The author of the RSS feed.
+	"""
+	author: String
+	"""
+	The author icon URL of the RSS feed.
+	"""
+	authorImage: String
+	"""
+	The int color of the RSS feed.
+	"""
+	color: Int
+	"""
+	A boolean indicating whether the RSS feed is timestamped or not.
+	"""
+	timestamped: Boolean!
+}
+
+"""
+The RSS display embed feed input object for updating an existing RSS feed
+"""
+input RSSFeedEmbedDisplayUpdateInputGQL {
+	"""
+	The title of the RSS feed.
+	"""
+	title: String
+	"""
+	The description of the RSS feed.
+	"""
+	description: String
+	"""
+	The URL of the RSS feed.
+	"""
+	url: String
+	"""
+	The thumbnail URL of the RSS feed.
+	"""
+	thumbnail: String
+	"""
+	The image URL of the RSS feed.
+	"""
+	image: String
+	"""
+	The footer of the RSS feed.
+	"""
+	footer: String
+	"""
+	The footer image icon URL of the RSS feed.
+	"""
+	footerImage: String
+	"""
+	The author of the RSS feed.
+	"""
+	author: String
+	"""
+	The author icon URL of the RSS feed.
+	"""
+	authorImage: String
+	"""
+	The color of the RSS feed.
+	"""
+	color: Int
+	"""
+	A boolean indicating whether the RSS feed is timestamped or not.
+	"""
+	timestamped: Boolean
+}
+
+"""
+Something that a template can use
+"""
+type RSSFeedFieldGQL {
+	"""
+	The name, `{name}` in a template
+	"""
+	key: String!
+	"""
+	The value it is replaced with
+	"""
+	value: String!
+}
+
+"""
+A rendered entries of the RSS event without the integrations
+"""
+type RSSFeedRenderedGQL {
+	"""
+	The base message of the render text
+	"""
+	message: RSSEventFormatValueGQL!
+	"""
+	The embed message of the render text
+	"""
+	embed: RSSEventEmbedFormatValueGQL
+	"""
+	Everything that the templates can use, with the values of this post
+	"""
+	fields: [RSSFeedFieldGQL!]!
+}
+
+"""
+The RSS feed input object for updating an existing RSS feed
+"""
+input RSSFeedUpdateInputGQL {
+	"""
+	The RSS URL
+	"""
+	url: String
+	"""
+	The list of integration to add, update, or remove
+	"""
+	integrations: [IntegrationInputGQL!]
+	"""
+	The display information of the RSS feed
+	"""
+	display: RSSFeedDisplayUpdateInputGQL
+	"""
+	Enable or disable the RSS feed
+	"""
+	enable: Boolean
+}
+
+type RoleAssigneeGQL {
+	"""
+	The role information
+	"""
+	role: RoleGQL!
+	"""
+	The user information, this can be `None` if user not assigned.
+	
+	This will also silently return `None` if the user is not found.
+	"""
+	user: UserGQL
+}
+
+"""
+The role information on the project
+"""
+type RoleGQL {
+	"""
+	The order of the role, used for sorting
+	"""
+	order: Int!
+	"""
+	The role kind, this is always uppercased
+	"""
+	key: String!
+	"""
+	The role actual long name
+	"""
+	name: String!
+}
+
+"""
+The status of an episode for a role on the project
+"""
+type RoleStatusGQL {
+	"""
+	The role information
+	"""
+	role: RoleGQL!
+	"""
+	The status of the role
+	"""
+	finished: Boolean!
+}
+
+type RssfeedGQL {
+	"""
+	The RSS feed ID
+	"""
+	id: UlidGQL!
+	"""
+	The RSS feed URL
+	"""
+	url: String!
+	"""
+	The integrations of the RSS feed
+	"""
+	integrations: [IntegrationIdGQL!]!
+	"""
+	Is the RSS feed enabled?
+	"""
+	enabled: Boolean!
+	"""
+	The display information for the RSS feed
+	"""
+	display: RSSFeedDisplayGQL!
+	"""
+	The associated server of the RSS feed
+	"""
+	server: ServerGQL!
+	"""
+	The RSS feed creation date
+	"""
+	created: DateTimeGQL!
+	"""
+	The RSS feed last update date
+	"""
+	updated: DateTimeGQL!
+}
+
+"""
+The server input object for creating a new server
+"""
+input ServerCreateInputGQL {
+	"""
+	The server name
+	"""
+	name: String!
+	"""
+	The list of integration to add, update, or remove
+	"""
+	integrations: [IntegrationInputGQL!]
+	"""
+	The server avatar
+	"""
+	avatar: Upload
+	"""
+	Who will own the server, only admins can create one for someone else
+	"""
+	owner: UlidGQL
+}
+
+type ServerCreatedEventDataGQL {
+	"""
+	The server's ID
+	"""
+	id: UlidGQL!
+	"""
+	The server information
+	"""
+	server: ServerGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ServerCreatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ServerCreatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A server deleted event
+"""
+type ServerDeletedEventDataGQL {
+	"""
+	The server ID that was deleted
+	"""
+	id: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ServerDeletedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ServerDeletedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type ServerGQL {
+	"""
+	The server's ID
+	"""
+	id: UlidGQL!
+	"""
+	The server's name
+	"""
+	name: String!
+	"""
+	The server's owners
+	"""
+	owners: [ServerUserGQL!]!
+	"""
+	The server's avatar
+	"""
+	avatar: ImageMetadataGQL
+	"""
+	The server integrations information.
+	
+	Can be used to link to other services like Discord or FansubDB.
+	"""
+	integrations: [IntegrationIdGQL!]!
+	"""
+	The server's creation date
+	"""
+	created: DateTimeGQL!
+	"""
+	The server's last update date
+	"""
+	updated: DateTimeGQL!
+	"""
+	The list of server projects
+	"""
+	projects(
+		"""
+		Specify project IDs to query
+		"""
+		ids: [UlidGQL!],
+		"""
+		The number of projects to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL,
+		"""
+		Sort order, default to ID_ASC
+		"""
+		sort: SortOrderGQL
+	): ProjectPaginatedGQL!
+	"""
+	The RSS feeds of the server, only for its admins
+	"""
+	rssFeeds: [RssfeedGQL!]!
+	"""
+	The collaborations that wait for an answer, from and to this server, only for its managers
+	"""
+	collaborationInvites: [CollaborationInviteGQL!]!
+	"""
+	The list of server premium information
+	"""
+	premiums(
+		"""
+		Only return currently active premium, default to true
+		"""
+		activeOnly: Boolean
+	): [ServerPremiumGQL!]!
+}
+
+"""
+A paginated data structure
+"""
+type ServerPaginatedGQL {
+	"""
+	The items list
+	"""
+	nodes: [ServerGQL!]!
+	"""
+	The page information
+	"""
+	pageInfo: PageInfoGQL!
+}
+
+"""
+A server got premium time, or it was taken away
+"""
+type ServerPremiumChangedEventDataGQL {
+	"""
+	The server ID
+	"""
+	id: UlidGQL!
+	"""
+	The premium ID
+	"""
+	premiumId: UlidGQL!
+	"""
+	How much time was added, `null` if it was taken away
+	"""
+	addedSeconds: Int
+	"""
+	When it ends now, `null` if it was taken away
+	"""
+	endsAt: DateTimeGQL
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ServerPremiumChangedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ServerPremiumChangedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type ServerPremiumGQL {
+	"""
+	The server premium ID instance
+	"""
+	id: UlidGQL!
+	"""
+	The server premium target
+	
+	You will be unable to fetch the server if you're already
+	requesting this premium information from a server query
+	"""
+	server: ServerGQL
+	"""
+	The server premium ends at
+	"""
+	endsAt: DateTimeGQL!
+	"""
+	The server premium created at
+	"""
+	created: DateTimeGQL!
+	"""
+	The server premium updated at
+	"""
+	updated: DateTimeGQL!
+}
+
+"""
+The server input object on what to update
+
+All fields are optional
+"""
+input ServerUpdateInputGQL {
+	"""
+	The server name
+	"""
+	name: String
+	"""
+	The list of integration to add, update, or remove
+	"""
+	integrations: [IntegrationInputGQL!]
+	"""
+	The server avatar
+	"""
+	avatar: Upload
+}
+
+"""
+The data that contains the server updated information
+
+Used in conjuction with the [`ServerUpdatedEventDataGQL`]
+
+Not all fields will be present, only the fields that have been updated
+"""
+type ServerUpdatedEventDataContentGQL {
+	"""
+	The change in the server name
+	"""
+	name: String
+	"""
+	The change in the server integrations
+	"""
+	integrations: [IntegrationIdGQL!]
+	"""
+	The change in the owners of the server
+	"""
+	kind: [ServerUserGQL!]
+	"""
+	The change in the server avatar
+	"""
+	avatar: ImageMetadataGQL
+}
+
+type ServerUpdatedEventDataGQL {
+	"""
+	The server's ID
+	"""
+	id: UlidGQL!
+	"""
+	The server information
+	"""
+	server: ServerGQL!
+	"""
+	The server's data before the update
+	"""
+	before: ServerUpdatedEventDataContentGQL!
+	"""
+	The server's data after the update
+	"""
+	after: ServerUpdatedEventDataContentGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type ServerUpdatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: ServerUpdatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type ServerUserGQL {
+	"""
+	The complete user information
+	"""
+	user: UserGQL!
+	"""
+	The user's privilege
+	"""
+	privilege: UserPrivilegeGQL!
+	"""
+	The extra associated data with the user
+	
+	Used to store extra data like what projects the user is managing
+	"""
+	extras: [String!]!
+}
+
+"""
+Global sort order for the list
+"""
+enum SortOrderGQL {
+	"""
+	Sort by ID (Ascending)
+	"""
+	ID_ASC
+	"""
+	Sort by ID (Descending)
+	"""
+	ID_DESC
+	"""
+	Sort by Name (Ascending)
+	"""
+	NAME_ASC
+	"""
+	Sort by Name (Descending)
+	"""
+	NAME_DESC
+	"""
+	Sort by Created At (Ascending)
+	"""
+	CREATED_AT_ASC
+	"""
+	Sort by Created At (Descending)
+	"""
+	CREATED_AT_DESC
+	"""
+	Sort by Updated At (Ascending)
+	"""
+	UPDATED_AT_ASC
+	"""
+	Sort by Updated At (Descending)
+	"""
+	UPDATED_AT_DESC
+}
+
+type StatsGQL {
+	"""
+	Owners count in the server
+	"""
+	owners: Int!
+	"""
+	Project stats in the server
+	"""
+	projects: StatsProjectsGQL!
+}
+
+"""
+The stats object for projects
+"""
+type StatsProjectsGQL {
+	"""
+	The total projects
+	"""
+	total: Int!
+	"""
+	Total of finished projects
+	
+	This depends if all the project has "released" or "finished" status toggled
+	"""
+	finished: Int!
+	"""
+	Total of projects in progress
+	
+	Inverse of finished projects
+	"""
+	unfinished: Int!
+}
+
+"""
+The main Subscription Root type for the GraphQL schema. This is where all the subscription are defined.
+"""
+type SubscriptionRoot {
+	"""
+	Watch for user created events
+	"""
+	watchUserCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): UserCreatedEventGQL!
+	"""
+	Watch for user updates events
+	"""
+	watchUserUpdated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): UserUpdatedEventGQL!
+	"""
+	Watch for user deleted events
+	"""
+	watchUserDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): UserDeletedEventGQL!
+	"""
+	Watch for user merged events
+	"""
+	watchUserMerged(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): UserMergedEventGQL!
+	"""
+	Watch for server created events
+	"""
+	watchServerCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ServerCreatedEventGQL!
+	"""
+	Watch for server updates events
+	"""
+	watchServerUpdated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ServerUpdatedEventGQL!
+	"""
+	Watch for server deleted events
+	"""
+	watchServerDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ServerDeletedEventGQL!
+	"""
+	Watch for project created events
+	"""
+	watchProjectCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ProjectCreatedEventGQL!
+	"""
+	Watch for everything that changes in projects
+	"""
+	watchProjectChanged(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ProjectChangedEventGQL!
+	"""
+	Watch for project deleted events
+	"""
+	watchProjectDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): ProjectDeletedEventGQL!
+	"""
+	Watch for collaboration created events
+	"""
+	watchCollabCreated(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): CollabCreatedEventGQL!
+	"""
+	Watch for collaboration acceptances events
+	"""
+	watchCollabAccepted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): CollabAcceptedEventGQL!
+	"""
+	Watch for collaboration rejection events
+	"""
+	watchCollabRejected(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): CollabRejectedEventGQL!
+	"""
+	Watch for collaboration retraction events
+	"""
+	watchCollabRetracted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): CollabRetractedEventGQL!
+	"""
+	Watch for collaboration deleted events
+	"""
+	watchCollabDeleted(
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): CollabDeletedEventGQL!
+	"""
+	Watch for new RSS entries, from one feed or from all of them
+	"""
+	watchRSS(
+		"""
+		Only watch this RSS feed
+		"""
+		feedId: UlidGQL,
+		"""
+		The starting ID to query
+		"""
+		id: UlidGQL
+	): RSSEventGQL!
+}
+
+"""
+A ULID (Universally Unique Lexicographically Sortable Identifier) used to uniquely identify objects
+The following ULID are converted from UUID timestamp or UUIDv7 before being converted to a ULID
+"""
+scalar UlidGQL
+
+"""
+A multipart file upload
+"""
+scalar Upload
+
+"""
+The input information of an API key
+"""
+input UserAPIKeyInputGQL {
+	"""
+	The current API key to be reset or match with
+	
+	If not provided, we're assuming we're creating a new key
+	so make sure to set `capabilities`
+	"""
+	key: APIKeyGQL
+	"""
+	Reset the API key
+	"""
+	reset: Boolean
+	"""
+	Remove the API key
+	"""
+	remove: Boolean
+	"""
+	The privilege level of the API key
+	"""
+	capabilities: [APIKeyCapabilityGQL!]
+}
+
+type UserCreatedEventDataGQL {
+	"""
+	The user's ID
+	"""
+	id: UlidGQL!
+	"""
+	The user information
+	"""
+	user: UserGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type UserCreatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: UserCreatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A user deleted event
+"""
+type UserDeletedEventDataGQL {
+	"""
+	The user ID that was deleted
+	"""
+	id: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type UserDeletedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: UserDeletedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+type UserGQL {
+	"""
+	The user's ID
+	"""
+	id: UlidGQL!
+	"""
+	The user's username
+	"""
+	username: String!
+	"""
+	The user's kind
+	"""
+	kind: UserKindGQL!
+	"""
+	The user's API key, this will be `null` if you're not *this* user.
+	"""
+	apiKey: [APIKeyDataGQL!]
+	"""
+	The email address to log in with, this will be `null` if you're not *this* user.
+	"""
+	email: String
+	"""
+	If the email address is verified, this will be `null` if you're not *this* user.
+	"""
+	emailVerified: Boolean
+	"""
+	If there is a password to log in with, this will be `null` if you're not *this* user.
+	"""
+	hasPassword: Boolean
+	"""
+	The connected Discord user, this will be `null` if you're not *this* user.
+	"""
+	discord: DiscordUserGQL
+	"""
+	Check if the user is registered
+	"""
+	registered: Boolean!
+	"""
+	The passkeys to log in with, this will be `null` if you're not *this* user.
+	"""
+	passkeys: [PasskeyGQL!]
+	"""
+	The user's avatar
+	"""
+	avatar: ImageMetadataGQL
+	"""
+	The user's creation date
+	"""
+	created: DateTimeGQL!
+	"""
+	The user's last update date
+	"""
+	updated: DateTimeGQL!
+	"""
+	Get the server associated with the user
+	"""
+	servers(
+		"""
+		Specify server IDs to query
+		"""
+		ids: [UlidGQL!],
+		"""
+		The number of servers to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL,
+		"""
+		Sort order, default to ID_ASC
+		"""
+		sort: SortOrderGQL
+	): ServerPaginatedGQL!
+}
+
+"""
+The user input object on what to update
+
+All fields are optional
+"""
+input UserInputGQL {
+	"""
+	The user's username
+	"""
+	username: String
+	"""
+	The user's kind
+	
+	This could only work if you're an Admin or Owner
+	
+	The following restriction is applied:
+	- User -> Admin, with user auth: No
+	- Admin -> User, with user auth: Yes
+	- Any -> Owner, with any auth: No
+	- Owner -> Any, with any auth: Yes
+	"""
+	kind: UserKindGQL
+	"""
+	The user's avatar
+	"""
+	avatar: Upload
+	"""
+	Modify the user's API keys
+	"""
+	apiKeys: [UserAPIKeyInputGQL!]
+}
+
+"""
+Enum to hold user kinds
+"""
+enum UserKindGQL {
+	"""
+	A normal user
+	"""
+	USER
+	"""
+	An admin user, can see all users and manage all servers
+	"""
+	ADMIN
+	"""
+	"Owner" user, basically can do anything
+	"""
+	OWNER
+}
+
+"""
+Two accounts of the same person became one
+
+Older events still have the ID of the account that is gone.
+"""
+type UserMergedEventDataGQL {
+	"""
+	The user ID that stays
+	"""
+	id: UlidGQL!
+	"""
+	The user ID that is gone
+	"""
+	merged: UlidGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type UserMergedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: UserMergedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+A paginated data structure
+"""
+type UserPaginatedGQL {
+	"""
+	The items list
+	"""
+	nodes: [UserGQL!]!
+	"""
+	The page information
+	"""
+	pageInfo: PageInfoGQL!
+}
+
+"""
+Enum to hold user privileges on a server.
+
+There is no "normal" user, as all users are considered normal.
+"""
+enum UserPrivilegeGQL {
+	"""
+	A project manager on a server
+	
+	This user can:
+	- Manage single or multiple projects
+	"""
+	PROJECT_MANAGER
+	"""
+	A manager of the server
+	
+	In addition to project manager, this user can:
+	- Add and remove project
+	- Manage all project
+	"""
+	MANAGER
+	"""
+	A user with all the special privileges
+	
+	In addition to manager, this user can:
+	- Add and remove users
+	- Manage the server settings
+	"""
+	ADMIN
+	"""
+	A user with complete control over the server
+	
+	In addition to admin, this user can:
+	- Delete the server
+	- Add or remove admins
+	
+	Only one user can have this privilege
+	"""
+	OWNER
+}
+
+"""
+The input to create an account
+"""
+input UserRegisterInputGQL {
+	"""
+	The name that others see
+	"""
+	username: String!
+	"""
+	The email address to log in with
+	"""
+	email: String!
+	"""
+	The password, at least 10 characters
+	"""
+	password: String!
+}
+
+"""
+A user session object
+"""
+type UserSessionGQL {
+	"""
+	The user object
+	"""
+	user: UserGQL!
+	"""
+	The user's session token
+	"""
+	token: String!
+	"""
+	Refresh token for the current user session
+	
+	This will be available when you login or if you provide
+	`x-refresh-token` header when you are requesting user information.
+	"""
+	refreshToken: String
+}
+
+"""
+The data that contains the user's updated information
+
+Used in conjuction with the [`UserUpdatedEventDataGQL`]
+
+Not all fields will be present, only the fields that have been updated
+"""
+type UserUpdatedEventDataContentGQL {
+	"""
+	The change in the user's name
+	"""
+	name: String
+	"""
+	The change in the user's API key
+	"""
+	apiKey: [APIKeyDataGQL!]
+	"""
+	The change in the user's kind
+	"""
+	kind: UserKindGQL
+	"""
+	The change in the user's avatar
+	"""
+	avatar: ImageMetadataGQL
+	"""
+	The change in the user's discord meta
+	
+	This is just a boolean to prevent leaking sensitive information
+	"""
+	discordUpdated: Boolean!
+}
+
+type UserUpdatedEventDataGQL {
+	"""
+	The user's ID
+	"""
+	id: UlidGQL!
+	"""
+	The user information
+	"""
+	user: UserGQL!
+	"""
+	The user's data before the update
+	"""
+	before: UserUpdatedEventDataContentGQL!
+	"""
+	The user's data after the update
+	"""
+	after: UserUpdatedEventDataContentGQL!
+}
+
+"""
+The event structure that is broadcasted and stored
+"""
+type UserUpdatedEventGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event data information
+	"""
+	data: UserUpdatedEventDataGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The actor or the person who initiated the event
+	
+	This is an ULID compatible string
+	
+	If the event is initiated by the system/Owner, this will be `null`
+	"""
+	actor: String
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+}
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Provides a scalar specification URL for specifying the behavior of custom scalar types.
+"""
+directive @specifiedBy(url: String!) on SCALAR
+schema {
+	query: QueryRoot
+	mutation: MutationRoot
+	subscription: SubscriptionRoot
+}
