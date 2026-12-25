@@ -41,13 +41,13 @@ export const useServers = defineStore("servers", () => {
     );
   }
 
-  function canManage(project: Project) {
-    return (
-      project.status !== "ARCHIVED" &&
-      (isAtLeast(project.creator.id, "MANAGER") ||
-        membership(project.creator.id)?.extras.includes(project.id) === true)
-    );
-  }
+  /** Also of an archived project, where only the status can be changed */
+  const canChangeStatus = (project: Project) =>
+    isAtLeast(project.creator.id, "MANAGER") ||
+    membership(project.creator.id)?.extras.includes(project.id) === true;
+
+  const canManage = (project: Project) =>
+    project.status !== "ARCHIVED" && canChangeStatus(project);
 
   function hasRole(project: Project, key: string) {
     return (
@@ -62,5 +62,15 @@ export const useServers = defineStore("servers", () => {
     canManage(project) || hasRole(project, role);
   const canRelease = (project: Project) => canManage(project) || hasRole(project, "QC");
 
-  return { servers, activeId, active, load, isAtLeast, canMark, canRelease };
+  return {
+    servers,
+    activeId,
+    active,
+    load,
+    isAtLeast,
+    canChangeStatus,
+    canManage,
+    canMark,
+    canRelease,
+  };
 });

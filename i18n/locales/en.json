@@ -133,7 +133,8 @@
     "copied": "Copied",
     "picture": "Picture",
     "typeToConfirm": "Type \"{text}\" to continue",
-    "edit": "Edit"
+    "edit": "Edit",
+    "add": "Add"
   },
   "register": {
     "header": "Create account",
@@ -186,7 +187,8 @@
     "account": "Account",
     "logout": "Log out",
     "settings": "Settings",
-    "users": "Users"
+    "users": "Users",
+    "server": "Server"
   },
   "server": {
     "add": "Add server",
@@ -224,7 +226,33 @@
     "released": "Released ({n})",
     "releasedCount": "{n}/{count} released",
     "delay": "Delayed: {reason}",
-    "staff": "Staff"
+    "staff": "Staff",
+    "add": "Add project",
+    "addTo": "This will be added to {server}.",
+    "edit": "Edit project",
+    "title": "Title",
+    "poster": "Poster",
+    "aliases": "Aliases",
+    "aliasesHint": "One per line",
+    "delete": "Delete project",
+    "deleteTitle": "Delete {title}?",
+    "deleteText": "Its episodes, staff and collaboration are deleted too. This cannot be undone.",
+    "source": "Source",
+    "searchIn": "Search on {source}",
+    "nothingFound": "Nothing found",
+    "startDate": "First aired",
+    "episodeNumber": "Episode {n}",
+    "types": {
+      "MOVIES": "Movie",
+      "SERIES": "Series",
+      "OVA": "OVA",
+      "BOOKS": "Book",
+      "MANGA": "Manga",
+      "LIGHT_NOVEL": "Light novel",
+      "GAMES": "Game",
+      "VISUAL_NOVEL": "Visual novel",
+      "UNKNOWN": "Other"
+    }
   },
   "progress": {
     "done": "done",
@@ -258,7 +286,17 @@
     "2001": "Server not found",
     "102": "This was not accepted, check what you filled in",
     "1001": "User not found",
-    "1029": "This account still owns a server. Choose another owner or delete the server first"
+    "1029": "This account still owns a server. Choose another owner or delete the server first",
+    "3006": "This project has no episodes yet",
+    "3007": "This role exists already",
+    "6001": "This source is not supported",
+    "6003": "The poster could not be downloaded",
+    "6010": "Anilist did not answer properly, try again later",
+    "6011": "TMDB did not answer properly, try again later",
+    "6012": "VNDB did not answer properly, try again later",
+    "6030": "The number of episodes is not known yet",
+    "6031": "The date is not complete yet",
+    "6032": "The date is not known yet"
   },
   "embedCode": {
     "header": "Embed code",
@@ -319,5 +357,23 @@
     "deleteText": "Its rights and roles in every server are gone too. This cannot be undone.",
     "deleteOwnTitle": "Delete your account?",
     "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone."
+  },
+  "episode": {
+    "add": "Add episodes",
+    "count": "Number of episodes",
+    "edit": "Edit episode {n}",
+    "airs": "Airs",
+    "delay": "Reason for the delay",
+    "delayHint": "Leave empty if there is no delay",
+    "removeSure": "Really remove?",
+    "sync": "Update from {source}"
+  },
+  "staff": {
+    "edit": "Edit staff",
+    "removeRole": "Remove the role {name}",
+    "addPerson": "Add a person",
+    "addRole": "Add a role",
+    "key": "Abbreviation",
+    "keyHint": "For example: TL"
   }
 }

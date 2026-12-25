@@ -1259,7 +1259,7 @@ type MutationRoot {
 		"""
 		username: String!,
 		"""
-		The server that they will work for, everyone but the bot needs to manage it
+		The server that they will work for, everyone but the bot has to be a member of it
 		"""
 		serverId: UlidGQL
 	): UserGQL!
@@ -2634,6 +2634,10 @@ The root query for external search to multiple external sources.
 """
 type QuerySearchRoot {
 	"""
+	The sources that this server is set up for
+	"""
+	sources: [ExternalSearchSource!]!
+	"""
 	Search for media from Anilist
 	"""
 	anilist(
@@ -3214,7 +3218,7 @@ type ServerGQL {
 	"""
 	owners: [ServerUserGQL!]!
 	"""
-	The members and everyone who has a role in a project of the server, only for its managers
+	The members and everyone who has a role in a project of the server, only for its members
 	"""
 	people: [UserGQL!]!
 	"""

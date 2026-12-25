@@ -16,19 +16,65 @@
               count: project.progress.length,
             })
           }}
-          <template v-if="project.status !== 'ACTIVE'">
+          <template
+            v-if="project.status !== 'ACTIVE' && !servers.canChangeStatus(project)"
+          >
             · {{ $t(`project.statuses.${project.status}`) }}
           </template>
         </p>
         <p v-if="partners.length" class="text-sm text-muted-foreground">
           {{ $t("embed.card.collabWith", [partners.join(", ")]) }}
         </p>
+        <div v-if="servers.canChangeStatus(project)" class="mt-2 flex flex-wrap gap-2">
+          <UISelect
+            v-model="status"
+            class="h-9"
+            :disabled="isBusy"
+            :aria-label="$t('project.status')"
+          >
+            <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
+              {{ $t(`project.statuses.${item}`) }}
+            </option>
+          </UISelect>
+          <ProjectEditDialog
+            v-if="servers.canManage(project)"
+            :project
+            @change="project = $event"
+          >
+            <UIButton size="sm" variant="outline">{{ $t("common.edit") }}</UIButton>
+          </ProjectEditDialog>
+          <ConfirmDialog
+            v-if="servers.isAtLeast(project.creator.id, 'MANAGER')"
+            :title="$t('project.deleteTitle', { title: project.title })"
+            :text="$t('project.deleteText')"
+            :action="$t('project.delete')"
+            :run="remove"
+          >
+            <UIButton size="sm" variant="ghost">{{ $t("common.remove") }}</UIButton>
+          </ConfirmDialog>
+        </div>
       </div>
     </header>
 
     <div class="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_auto]">
       <section class="flex flex-col gap-2">
-        <h2 class="font-semibold">{{ $t("project.episodes") }}</h2>
+        <div class="flex min-h-9 flex-wrap items-center justify-end gap-2">
+          <h2 class="mr-auto font-semibold">{{ $t("project.episodes") }}</h2>
+          <template v-if="servers.canManage(project)">
+            <UIButton
+              v-if="provider"
+              size="sm"
+              variant="ghost"
+              :disabled="isBusy"
+              @click="change({ syncMetadata: true })"
+            >
+              {{ $t("episode.sync", { source: provider }) }}
+            </UIButton>
+            <AddEpisodesDialog :project @change="project = $event">
+              <UIButton size="sm" variant="outline">{{ $t("episode.add") }}</UIButton>
+            </AddEpisodesDialog>
+          </template>
+        </div>
         <p v-if="open.length === 0" class="text-sm text-muted-foreground">
           {{ $t(project.progress.length ? "project.allReleased" : "project.noEpisodes") }}
         </p>
@@ -40,6 +86,7 @@
           :pending
           @mark="(role, done) => mark(episode.number, role, done)"
           @release="release(episode.number, true)"
+          @edit="edit(episode)"
         />
         <details v-if="open.length < project.progress.length">
           <summary class="cursor-pointer py-2 text-sm">
@@ -53,12 +100,24 @@
             :pending
             @mark="(role, done) => mark(episode.number, role, done)"
             @release="release(episode.number, false)"
+            @edit="edit(episode)"
           />
         </details>
       </section>
 
       <section class="flex flex-col gap-2">
-        <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
+        <div class="flex min-h-9 items-center justify-between gap-2">
+          <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
+          <StaffDialog
+            v-if="servers.canManage(project)"
+            :project
+            @change="project = $event"
+          >
+            <UIButton size="sm" variant="outline" :aria-label="$t('staff.edit')">
+              {{ $t("common.edit") }}
+            </UIButton>
+          </StaffDialog>
+        </div>
         <dl class="grid max-w-96 grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
           <template v-for="{ role, user } in project.assignees" :key="role.key">
             <dt class="text-muted-foreground">{{ roleName(role) }}</dt>
@@ -67,6 +126,12 @@
         </dl>
       </section>
     </div>
+    <EpisodeDialog
+      v-model:open="isEditing"
+      :project
+      :episode="editing"
+      @change="project = $event"
+    />
   </template>
   <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("project.missing") }}</p>
 </template>
@@ -76,8 +141,10 @@ definePageMeta({ layout: "dashboard" });
 
 const id = useRoute().params.id as string;
 const auth = useAuth();
+const servers = useServers();
 const roleName = useRoleName();
-const { fail } = useNotice();
+const { t } = useI18n();
+const { tell, fail } = useNotice();
 
 const project = shallowRef<ProjectDetail>();
 const missing = ref(false);
@@ -109,6 +176,55 @@ const { pending, mark, release } = useProgress(
     }
   },
 );
+
+// Where the schedule came from, and can come from again
+const PROVIDERS = {
+  PVD_ANILIST: "Anilist",
+  PVD_TMDB: "TMDB",
+  PVD_VNDB: "VNDB",
+};
+const provider = computed(
+  () =>
+    Object.entries(PROVIDERS).find(([kind]) =>
+      project.value?.integrations.some((integration) => integration.kind === kind),
+    )?.[1],
+);
+
+const isEditing = ref(false);
+const editing = shallowRef<Episode>();
+const isBusy = ref(false);
+
+function edit(episode: Episode) {
+  editing.value = episode;
+  isEditing.value = true;
+}
+
+async function change(input: VariablesOf<typeof UpdateProjectMutation>["input"]) {
+  isBusy.value = true;
+
+  try {
+    project.value = (
+      await auth.request(UpdateProjectMutation, { id, input })
+    ).updateProject;
+    tell(t("common.saved"));
+  } catch (error) {
+    fail(error);
+    // Show again what was there before
+    triggerRef(project);
+  } finally {
+    isBusy.value = false;
+  }
+}
+
+const status = computed({
+  get: () => project.value?.status,
+  set: (value) => void change({ status: value }),
+});
+
+async function remove() {
+  await auth.request(DeleteProjectMutation, { id });
+  await navigateTo("/dashboard");
+}
 
 onMounted(load);
 useHead({ title: () => project.value?.title });

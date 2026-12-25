@@ -338,6 +338,7 @@ export const EnsurePersonMutation = graphql(`
   mutation EnsurePerson($discordId: String!, $name: String!, $serverId: UlidGQL!) {
     ensureDiscordUser(id: $discordId, username: $name, serverId: $serverId) {
       id
+      username
     }
   }
 `);
@@ -510,6 +511,7 @@ const ProjectWithCurrent = graphql(
 );
 export type ProjectWithCurrent = ResultOf<typeof ProjectWithCurrent>;
 export type ProjectStatus = ProjectWithCurrent["status"];
+export const PROJECT_STATUSES: ProjectStatus[] = ["ACTIVE", "PAUSED", "ARCHIVED"];
 
 export const ProjectsQuery = graphql(
   `
@@ -544,6 +546,11 @@ const ProjectDetail = graphql(
   `
     fragment ProjectDetail on ProjectGQL {
       ...Project
+      aliases
+      integrations {
+        id
+        kind
+      }
       progress {
         ...Episode
       }
@@ -569,6 +576,107 @@ export const ProjectQuery = graphql(
     }
   `,
   [ProjectDetail],
+);
+
+export const UpdateProjectMutation = graphql(
+  `
+    mutation UpdateProject($id: UlidGQL!, $input: ProjectUpdateInputGQL!) {
+      updateProject(id: $id, input: $input) {
+        ...ProjectDetail
+      }
+    }
+  `,
+  [ProjectDetail],
+);
+export const AddNextEpisodesMutation = graphql(
+  `
+    mutation AddNextEpisodes($id: UlidGQL!, $total: Int!) {
+      updated: updateProjectProgressAddAuto(id: $id, total: $total) {
+        ...ProjectDetail
+      }
+    }
+  `,
+  [ProjectDetail],
+);
+export const AddEpisodesMutation = graphql(
+  `
+    mutation AddEpisodes($id: UlidGQL!, $episodes: [ProgressCreateInputGQL!]!) {
+      updated: updateProjectProgressAdd(id: $id, episodes: $episodes) {
+        ...ProjectDetail
+      }
+    }
+  `,
+  [ProjectDetail],
+);
+export const RemoveEpisodesMutation = graphql(
+  `
+    mutation RemoveEpisodes($id: UlidGQL!, $episodes: [Int!]!) {
+      updated: updateProjectProgressRemove(id: $id, episodes: $episodes) {
+        ...ProjectDetail
+      }
+    }
+  `,
+  [ProjectDetail],
+);
+export const DeleteProjectMutation = graphql(`
+  mutation DeleteProject($id: UlidGQL!) {
+    deleteProject(id: $id) {
+      success
+    }
+  }
+`);
+export const CreateProjectMutation = graphql(`
+  mutation CreateProject($server: UlidGQL!, $input: ProjectCreateInputGQL!) {
+    createProject(id: $server, input: $input) {
+      id
+    }
+  }
+`);
+
+const Media = graphql(`
+  fragment Media on ExternalSearch {
+    id
+    title
+    format
+    episodes
+    image
+    nsfw
+    releaseDate {
+      year
+      day
+    }
+  }
+`);
+export type FoundMedia = ResultOf<typeof Media>;
+export const SearchSourcesQuery = graphql(`
+  query SearchSources {
+    search {
+      sources
+    }
+  }
+`);
+export const SearchMediaQuery = graphql(
+  `
+    query SearchMedia(
+      $query: String!
+      $anilist: Boolean!
+      $tmdb: Boolean!
+      $vndb: Boolean!
+    ) {
+      search {
+        anilist(query: $query, preferTitle: ROMANIZED) @include(if: $anilist) {
+          ...Media
+        }
+        tmdb(query: $query) @include(if: $tmdb) {
+          ...Media
+        }
+        vndb(query: $query, preferTitle: ROMANIZED) @include(if: $vndb) {
+          ...Media
+        }
+      }
+    }
+  `,
+  [Media],
 );
 
 // The answer only has what changes, the list and the page of a project each need other episodes

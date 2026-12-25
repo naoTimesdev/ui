@@ -31,12 +31,7 @@
         </div>
       </fieldset>
       <FormError :text="error" />
-      <div class="flex justify-end gap-2">
-        <UIButton variant="outline" @click="open = false">
-          {{ $t("common.cancel") }}
-        </UIButton>
-        <UIButton type="submit" :disabled="pending">{{ $t("common.save") }}</UIButton>
-      </div>
+      <DialogActions :pending @cancel="open = false" />
     </form>
   </UIDialog>
 </template>
@@ -52,7 +47,7 @@ const emit = defineEmits<{ saved: [] }>();
 
 const auth = useAuth();
 const open = ref(false);
-const picker = useTemplateRef<{ resolve: () => Promise<string> }>("picker");
+const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
 const privilege = ref<Privilege>("MANAGER");
 const managed = ref<string[]>([]);
 const projects = shallowRef<{ id: string; title: string }[]>();
@@ -64,7 +59,7 @@ const outsiders = computed(() =>
 );
 
 const { pending, error, submit } = useSubmit(async () => {
-  const userId = member?.user.id ?? (await picker.value?.resolve());
+  const userId = member?.user.id ?? (await picker.value?.resolve())?.id;
 
   if (userId) {
     await auth.request(SetMemberMutation, {

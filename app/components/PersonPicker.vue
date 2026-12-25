@@ -34,10 +34,12 @@ const chosen = ref(people[0]?.id ?? SOMEONE_NEW);
 const discordId = ref("");
 const name = ref("");
 
-/** The ID of the chosen person, someone new gets a place to log in to later */
-async function resolve() {
-  if (chosen.value !== SOMEONE_NEW) {
-    return chosen.value;
+/** The chosen person, someone new gets an account that waits for them to log in */
+async function resolve(): Promise<Person> {
+  const known = people.find(({ id }) => id === chosen.value);
+
+  if (known) {
+    return known;
   }
 
   const { ensureDiscordUser } = await auth.request(EnsurePersonMutation, {
@@ -46,7 +48,10 @@ async function resolve() {
     serverId,
   });
 
-  return ensureDiscordUser.id;
+  discordId.value = "";
+  name.value = "";
+
+  return ensureDiscordUser;
 }
 
 defineExpose({ resolve });

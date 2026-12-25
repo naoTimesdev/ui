@@ -8,10 +8,20 @@
       :aria-label="$t('project.search')"
     />
     <UISelect v-model="status" :aria-label="$t('project.status')">
-      <option v-for="item in STATUSES" :key="item" :value="item">
+      <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
         {{ $t(`project.statuses.${item}`) }}
       </option>
     </UISelect>
+    <UIButton
+      v-if="canAdd"
+      :as="NuxtLink"
+      to="/dashboard/projects/new"
+      class="ml-auto"
+      :aria-label="$t('project.add')"
+    >
+      <Icon name="i-lucide-plus" class="size-4" />
+      <span class="hidden sm:inline">{{ $t("project.add") }}</span>
+    </UIButton>
   </div>
   <div class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
     <ProjectCard
@@ -54,12 +64,16 @@ import { NuxtLink } from "#components";
 
 definePageMeta({ layout: "dashboard" });
 
-const STATUSES = ["ACTIVE", "PAUSED", "ARCHIVED"] as const satisfies ProjectStatus[];
-
 const { t } = useI18n();
 const auth = useAuth();
 const servers = useServers();
 const { fail } = useNotice();
+
+const canAdd = computed(() =>
+  (servers.active ? [servers.active] : servers.servers).some(({ id }) =>
+    servers.isAtLeast(id, "MANAGER"),
+  ),
+);
 
 const search = ref("");
 const status = ref<ProjectStatus>("ACTIVE");

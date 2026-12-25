@@ -133,7 +133,8 @@
     "copied": "Tersalin",
     "picture": "Gambar",
     "typeToConfirm": "Ketik \"{text}\" untuk melanjutkan",
-    "edit": "Ubah"
+    "edit": "Ubah",
+    "add": "Tambah"
   },
   "register": {
     "header": "Buat akun",
@@ -186,7 +187,8 @@
     "account": "Akun",
     "logout": "Keluar",
     "settings": "Pengaturan",
-    "users": "Pengguna"
+    "users": "Pengguna",
+    "server": "Peladen"
   },
   "server": {
     "add": "Tambah peladen",
@@ -224,7 +226,33 @@
     "released": "Sudah dirilis ({n})",
     "releasedCount": "{n}/{count} dirilis",
     "delay": "Ditunda: {reason}",
-    "staff": "Staf"
+    "staff": "Staf",
+    "add": "Tambah proyek",
+    "addTo": "Akan ditambahkan ke {server}.",
+    "edit": "Ubah proyek",
+    "title": "Judul",
+    "poster": "Poster",
+    "aliases": "Alias",
+    "aliasesHint": "Satu per baris",
+    "delete": "Hapus proyek",
+    "deleteTitle": "Hapus {title}?",
+    "deleteText": "Episode, staf, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan.",
+    "source": "Sumber",
+    "searchIn": "Cari di {source}",
+    "nothingFound": "Tidak ditemukan",
+    "startDate": "Mulai tayang",
+    "episodeNumber": "Episode {n}",
+    "types": {
+      "MOVIES": "Film",
+      "SERIES": "Serial",
+      "OVA": "OVA",
+      "BOOKS": "Buku",
+      "MANGA": "Manga",
+      "LIGHT_NOVEL": "Novel ringan",
+      "GAMES": "Gim",
+      "VISUAL_NOVEL": "Novel visual",
+      "UNKNOWN": "Lainnya"
+    }
   },
   "progress": {
     "done": "selesai",
@@ -258,7 +286,17 @@
     "2001": "Peladen tidak ditemukan",
     "102": "Isian ini tidak bisa diterima, periksa lagi",
     "1001": "Pengguna tidak ditemukan",
-    "1029": "Akun ini masih memiliki peladen. Pilih pemilik lain atau hapus peladennya dulu"
+    "1029": "Akun ini masih memiliki peladen. Pilih pemilik lain atau hapus peladennya dulu",
+    "3006": "Proyek ini belum punya episode",
+    "3007": "Tugas ini sudah ada",
+    "6001": "Sumber ini tidak didukung",
+    "6003": "Gagal mengambil posternya",
+    "6010": "Anilist tidak menjawab dengan benar, coba lagi nanti",
+    "6011": "TMDB tidak menjawab dengan benar, coba lagi nanti",
+    "6012": "VNDB tidak menjawab dengan benar, coba lagi nanti",
+    "6030": "Jumlah episodenya belum diketahui",
+    "6031": "Tanggal tayangnya belum lengkap",
+    "6032": "Tanggal tayangnya belum diketahui"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -319,5 +357,23 @@
     "deleteText": "Hak akses dan tugasnya di semua peladen ikut hilang. Ini tidak bisa dibatalkan.",
     "deleteOwnTitle": "Hapus akunmu?",
     "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan."
+  },
+  "episode": {
+    "add": "Tambah episode",
+    "count": "Jumlah episode",
+    "edit": "Ubah episode {n}",
+    "airs": "Tayang",
+    "delay": "Alasan ditunda",
+    "delayHint": "Kosongkan kalau tidak ditunda",
+    "removeSure": "Yakin hapus?",
+    "sync": "Perbarui dari {source}"
+  },
+  "staff": {
+    "edit": "Ubah staf",
+    "removeRole": "Hapus tugas {name}",
+    "addPerson": "Tambah orang",
+    "addRole": "Tambah tugas",
+    "key": "Singkatan",
+    "keyHint": "Contoh: TL"
   }
 }

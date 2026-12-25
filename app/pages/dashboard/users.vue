@@ -82,14 +82,7 @@
         required
       />
       <FormError :text="save.error.value" />
-      <div class="flex justify-end gap-2">
-        <UIButton variant="outline" @click="isEditing = false">
-          {{ $t("common.cancel") }}
-        </UIButton>
-        <UIButton type="submit" :disabled="save.pending.value">
-          {{ $t("common.save") }}
-        </UIButton>
-      </div>
+      <DialogActions :pending="save.pending.value" @cancel="isEditing = false" />
     </form>
   </UIDialog>
 </template>

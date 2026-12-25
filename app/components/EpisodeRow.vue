@@ -13,16 +13,26 @@
       :episode
       @mark="(role, done) => $emit('mark', role, done)"
     />
-    <UIButton
-      v-if="servers.canRelease(project)"
-      size="sm"
-      class="h-8"
-      :variant="ready && !episode.finished ? 'default' : 'outline'"
-      :disabled="pending"
-      @click="$emit('release')"
-    >
-      {{ $t(episode.finished ? "progress.unrelease" : "progress.release") }}
-    </UIButton>
+    <div v-if="servers.canRelease(project)" class="ml-auto flex items-center gap-2">
+      <UIButton
+        size="icon"
+        variant="ghost"
+        class="size-8"
+        :aria-label="$t('episode.edit', { n: episode.number })"
+        @click="$emit('edit')"
+      >
+        <Icon name="i-lucide-pencil" class="size-4" />
+      </UIButton>
+      <UIButton
+        size="sm"
+        class="h-8"
+        :variant="ready && !episode.finished ? 'default' : 'outline'"
+        :disabled="pending"
+        @click="$emit('release')"
+      >
+        {{ $t(episode.finished ? "progress.unrelease" : "progress.release") }}
+      </UIButton>
+    </div>
   </div>
 </template>
 
@@ -33,7 +43,7 @@ const { episode } = defineProps<{
   pending: boolean;
 }>();
 
-defineEmits<{ mark: [role: string, finished: boolean]; release: [] }>();
+defineEmits<{ mark: [role: string, finished: boolean]; release: []; edit: [] }>();
 
 const servers = useServers();
 const ready = computed(() => episode.statuses.every(({ finished }) => finished));

@@ -124,3 +124,16 @@ export function timeAgo(
     nowDate,
   );
 }
+
+/** The value of a `datetime-local` input, which has no time zone and means the local one */
+export function toLocalInput(date: string | null) {
+  if (!date) {
+    return "";
+  }
+
+  const local = new Date(date);
+
+  local.setMinutes(local.getMinutes() - local.getTimezoneOffset());
+
+  return local.toISOString().slice(0, 16);
+}
