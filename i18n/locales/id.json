@@ -430,6 +430,7 @@
     "person": "Pengisi {name}"
   },
   "collab": {
+    "none": "Belum ada kolaborasi",
     "header": "Kolaborasi",
     "waiting": "{server} (menunggu jawaban)",
     "retract": "Batalkan",
@@ -447,6 +448,7 @@
     "inviteName": "Undang {name}"
   },
   "rss": {
+    "pickColor": "Pilih warna",
     "none": "Belum ada umpan RSS",
     "header": "Umpan RSS",
     "address": "Alamat umpan",

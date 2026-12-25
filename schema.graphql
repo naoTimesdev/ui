@@ -1536,6 +1536,21 @@ type MutationRoot {
 		"""
 		input: RSSFeedDisplayPreviewInputGQL
 	): RSSFeedRenderedGQL
+	"""
+	Preview an RSS feed that is not added yet, with the message that new feeds have.
+	
+	The result is `null` if the feed is empty.
+	"""
+	previewRssUrl(
+		"""
+		The server ID it would be added to
+		"""
+		server: UlidGQL!,
+		"""
+		The RSS URL
+		"""
+		url: String!
+	): RSSFeedRenderedGQL
 }
 
 """
@@ -3394,6 +3409,10 @@ type ServerGQL {
 	The collaborations that wait for an answer, from and to this server, only for its managers
 	"""
 	collaborationInvites: [CollaborationInviteGQL!]!
+	"""
+	The projects of this server that it makes together with others, only for its managers
+	"""
+	collaboratingProjects: [ProjectGQL!]!
 	"""
 	The list of server premium information
 	"""

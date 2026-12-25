@@ -430,6 +430,7 @@
     "person": "Nu ngagarap {name}"
   },
   "collab": {
+    "none": "Tacan aya kolaborasi",
     "header": "Kolaborasi",
     "waiting": "{server} (ngantosan jawaban)",
     "retract": "Bolaykeun",
@@ -447,6 +448,7 @@
     "inviteName": "Ulem {name}"
   },
   "rss": {
+    "pickColor": "Pilih warna",
     "none": "Can aya eupan RSS",
     "header": "Eupan RSS",
     "address": "Alamat eupan",

@@ -430,6 +430,7 @@
     "person": "Who does {name}"
   },
   "collab": {
+    "none": "No collaborations yet",
     "header": "Collaboration",
     "waiting": "{server} (waiting for an answer)",
     "retract": "Retract",
@@ -447,6 +448,7 @@
     "inviteName": "Invite {name}"
   },
   "rss": {
+    "pickColor": "Pick a color",
     "none": "No RSS feeds yet",
     "header": "RSS feeds",
     "address": "Feed address",

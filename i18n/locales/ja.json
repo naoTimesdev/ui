@@ -430,6 +430,7 @@
     "person": "{name} の担当者"
   },
   "collab": {
+    "none": "コラボはまだありません",
     "header": "共同制作",
     "waiting": "{server}（返答待ち）",
     "retract": "取り消す",
@@ -447,6 +448,7 @@
     "inviteName": "{name} を招待"
   },
   "rss": {
+    "pickColor": "色を選ぶ",
     "none": "RSS フィードはまだありません",
     "header": "RSS フィード",
     "address": "フィードのアドレス",

@@ -430,6 +430,7 @@
     "person": "Petugas {name}"
   },
   "collab": {
+    "none": "Belum ada kolaborasi",
     "header": "Kerjasama",
     "waiting": "{server} (menunggu jawapan)",
     "retract": "Tarik balik",
@@ -447,6 +448,7 @@
     "inviteName": "Jemput {name}"
   },
   "rss": {
+    "pickColor": "Pilih warna",
     "none": "Belum ada suapan RSS",
     "header": "Suapan RSS",
     "address": "Alamat suapan",

@@ -430,6 +430,7 @@
     "person": "ڤتوݢس {name}"
   },
   "collab": {
+    "none": "بلوم اد کولابوراسي",
     "header": "کرجاسام",
     "waiting": "{server} (منوڠݢو جواڤن)",
     "retract": "تاريق باليق",
@@ -447,6 +448,7 @@
     "inviteName": "جمڤوت {name}"
   },
   "rss": {
+    "pickColor": "ڤيليه ورنا",
     "none": "بلوم اد سواڤن RSS",
     "header": "سواڤن RSS",
     "address": "علامت سواڤن",

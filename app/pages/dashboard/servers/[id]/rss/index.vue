@@ -17,6 +17,8 @@
             type="url"
             placeholder="https://"
             required
+            @input="($event as InputEvent).inputType === 'insertFromPaste' && lookUp()"
+            @change="lookUp"
           />
           <ChannelPicker
             v-model="channel"
@@ -33,7 +35,17 @@
             {{ $t("common.add") }}
           </UIButton>
         </div>
-        <FormError :text="add.error.value" />
+        <FormError :text="add.error.value ?? look.error.value" />
+        <p v-if="look.pending.value" class="text-sm text-muted-foreground">
+          {{ $t("common.loading") }}
+        </p>
+        <section v-else-if="newest !== undefined" class="flex flex-col gap-1.5 text-sm">
+          <h2 class="font-medium">{{ $t("rss.preview") }}</h2>
+          <div class="rounded-md border bg-muted/50 p-3">
+            <FeedPreview v-if="newest" :message="newest" />
+            <template v-else>{{ $t("rss.empty") }}</template>
+          </div>
+        </section>
       </form>
     </UIPanel>
 
@@ -114,6 +126,32 @@ const premiumEnd = computed(() => {
     : undefined;
 });
 
+/** The message for the newest post, or nothing if there is no post */
+const newest = ref<string | null>();
+let looked = "";
+const look = useSubmit(async () => {
+  const wanted = (looked = url.value.trim());
+  const { previewRssUrl: found } = await auth.request(PreviewUrlMutation, {
+    server: id,
+    url: wanted,
+  });
+
+  // Someone can type another one in the meantime
+  if (wanted === url.value.trim()) {
+    newest.value = found?.message.markdown ?? null;
+  }
+});
+
+async function lookUp() {
+  const wanted = url.value.trim();
+
+  // Leaving the field after pasting is not another address
+  if (!look.pending.value && wanted !== looked && /^https?:\/\/./.test(wanted)) {
+    await look.submit();
+    await lookUp();
+  }
+}
+
 const add = useSubmit(async () => {
   const { createRssFeed: feed } = await auth.request(CreateFeedMutation, {
     input: {
@@ -127,7 +165,13 @@ const add = useSubmit(async () => {
 
   feeds.value = [...(feeds.value ?? []), feed];
   url.value = "";
+  looked = "";
   tell(t(feed.enabled ? "common.saved" : "rss.savedDisabled"));
+});
+
+watch(url, () => {
+  newest.value = undefined;
+  look.error.value = undefined;
 });
 
 async function toggle(feed: Feed) {

@@ -430,6 +430,7 @@
     "person": "Sing nggarap {name}"
   },
   "collab": {
+    "none": "Durung ana kolaborasi",
     "header": "Kolaborasi",
     "waiting": "{server} (ngenteni wangsulan)",
     "retract": "Batalake",
@@ -447,6 +448,7 @@
     "inviteName": "Ulemi {name}"
   },
   "rss": {
+    "pickColor": "Pilih werna",
     "none": "Durung ana umpan RSS",
     "header": "Umpan RSS",
     "address": "Alamat umpan",

@@ -54,7 +54,7 @@
       <!-- Under the rest if there is no space next to it -->
       <div
         v-if="servers.active"
-        class="order-last flex w-full gap-6 overflow-x-auto text-sm lg:order-none lg:ms-4 lg:w-auto"
+        class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-none lg:ms-4 lg:w-auto"
       >
         <NuxtLink
           v-for="tab in tabs"
@@ -67,7 +67,7 @@
               : 'border-transparent text-muted-foreground hover:text-foreground'
           "
         >
-          <Icon :name="tab.icon" class="size-4" />
+          <Icon :name="tab.icon" class="hidden size-4 sm:block" />
           {{ tab.name }}
         </NuxtLink>
       </div>
@@ -166,6 +166,16 @@ const tabs = computed(() => {
       icon: "i-lucide-clapperboard",
       active: /^\/dashboard(\/projects|\/?$)/.test(route.path),
     },
+    ...(servers.active && servers.isAtLeast(servers.active.id, "MANAGER")
+      ? [
+          {
+            to: `${settings}/collaborations`,
+            name: t("collab.header"),
+            icon: "i-lucide-handshake",
+            active: route.path === `${settings}/collaborations`,
+          },
+        ]
+      : []),
     ...(servers.active && servers.isAtLeast(servers.active.id, "ADMIN")
       ? [
           {

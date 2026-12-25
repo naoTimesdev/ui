@@ -541,6 +541,15 @@ export const DeleteFeedMutation = graphql(`
     }
   }
 `);
+export const PreviewUrlMutation = graphql(`
+  mutation PreviewUrl($server: UlidGQL!, $url: String!) {
+    previewRssUrl(server: $server, url: $url) {
+      message {
+        markdown
+      }
+    }
+  }
+`);
 export const FeedFieldsMutation = graphql(`
   mutation FeedFields($id: UlidGQL!) {
     previewRssFeed(id: $id) {
@@ -917,6 +926,11 @@ export const InvitesQuery = graphql(`
             project {
               id
               title
+              poster {
+                image {
+                  url
+                }
+              }
             }
           }
           target {
@@ -936,6 +950,32 @@ export const InvitesQuery = graphql(`
 export type Invite = ResultOf<
   typeof InvitesQuery
 >["servers"]["nodes"][number]["collaborationInvites"][number];
+export const CollaborationsQuery = graphql(`
+  query Collaborations($id: UlidGQL!) {
+    servers(ids: [$id]) {
+      nodes {
+        collaboratingProjects {
+          id
+          title
+          poster {
+            image {
+              url
+            }
+          }
+          collaboration {
+            servers {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`);
+export type Collaboration = ResultOf<
+  typeof CollaborationsQuery
+>["servers"]["nodes"][number]["collaboratingProjects"][number];
 export const SearchServersQuery = graphql(`
   query SearchServers($query: String!) {
     searchServers(query: $query) {

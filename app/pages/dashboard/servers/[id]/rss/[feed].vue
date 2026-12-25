@@ -42,12 +42,22 @@
             data-template
             :label="$t(`rss.${key}`)"
           />
-          <UIField
-            v-model="color"
-            :label="$t('rss.color')"
-            placeholder="#1ABC9C"
-            pattern="\s*#?[0-9a-fA-F]{6}\s*"
-          />
+          <UIField :label="$t('rss.color')">
+            <span class="flex gap-2">
+              <UIInput
+                v-model="color"
+                placeholder="#1ABC9C"
+                pattern="\s*#?[0-9a-fA-F]{6}\s*"
+              />
+              <input
+                type="color"
+                class="h-10 w-12 shrink-0 cursor-pointer rounded-md border border-input bg-card p-1"
+                :aria-label="$t('rss.pickColor')"
+                :value="hexColor(colorNumber ?? 0)"
+                @input="color = ($event.target as HTMLInputElement).value"
+              />
+            </span>
+          </UIField>
         </div>
         <label class="flex items-center gap-2 text-sm">
           <input v-model="timestamped" type="checkbox" class="size-4 accent-primary" />
