@@ -67,6 +67,9 @@
             >
               {{ $t("nav.users") }}
             </UIDropdownMenuItem>
+            <UIDropdownMenuItem @select="navigateTo('/about')">
+              {{ $t("about.header") }}
+            </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="auth.logout().catch(fail)">
               {{ $t("nav.logout") }}
             </UIDropdownMenuItem>
@@ -90,6 +93,30 @@
       </NuxtLink>
     </nav>
   </header>
+  <div
+    v-if="auth.user?.discord?.reconnect && !isLater"
+    class="border-b bg-muted px-4 py-2 text-sm sm:px-8"
+  >
+    <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-4 gap-y-2">
+      <span>{{ connect.error.value ?? $t("discord.reconnectText") }}</span>
+      <button
+        type="button"
+        class="font-semibold underline underline-offset-4"
+        :disabled="connect.pending.value"
+        @click="connect.submit"
+      >
+        {{ $t("discord.reconnect") }}
+      </button>
+      <button
+        type="button"
+        class="ml-auto"
+        :aria-label="$t('common.close')"
+        @click="isLater = true"
+      >
+        <Icon name="i-lucide-x" class="block size-4" />
+      </button>
+    </div>
+  </div>
   <div class="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
     <slot />
   </div>
@@ -101,6 +128,8 @@ const servers = useServers();
 const { fail } = useNotice();
 const { t } = useI18n();
 const route = useRoute();
+const connect = useDiscordConnect();
+const isLater = useSessionStorage("naotimesui.reconnect-later", false);
 const tabs = computed(() => [
   { to: "/dashboard", name: t("nav.projects") },
   ...(servers.active && servers.isAtLeast(servers.active.id, "ADMIN")

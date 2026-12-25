@@ -88,18 +88,30 @@
       <div class="flex flex-col gap-8">
         <section class="flex flex-col gap-3">
           <h2 class="font-semibold">Discord</h2>
-          <div class="flex items-center justify-between gap-2 text-sm">
-            <span>{{ user.discord?.username ?? $t("discord.none") }}</span>
+          <div class="flex flex-wrap items-center gap-2 text-sm">
+            <span class="mr-auto">{{
+              user.discord?.username ?? $t("discord.none")
+            }}</span>
             <UIButton
+              v-if="!user.discord || user.discord.reconnect"
               variant="outline"
               size="sm"
-              :disabled="discord.pending.value"
-              @click="discord.submit"
+              :disabled="connect.pending.value"
+              @click="connect.submit"
             >
-              {{ $t(user.discord ? "discord.disconnect" : "discord.connect") }}
+              {{ $t(user.discord ? "discord.reconnect" : "discord.connect") }}
+            </UIButton>
+            <UIButton
+              v-if="user.discord"
+              variant="outline"
+              size="sm"
+              :disabled="disconnect.pending.value"
+              @click="disconnect.submit"
+            >
+              {{ $t("discord.disconnect") }}
             </UIButton>
           </div>
-          <FormError :text="discord.error.value" />
+          <FormError :text="connect.error.value ?? disconnect.error.value" />
         </section>
 
         <section v-if="hasPasskeys" class="flex flex-col gap-3">
@@ -156,6 +168,8 @@
             </UIButton>
           </form>
         </section>
+
+        <ApiKeys />
 
         <label class="flex items-center justify-between text-sm">
           <span class="font-semibold">{{ $t("common.language") }}</span>
@@ -239,14 +253,9 @@ const changeLogin = useSubmit(async () => {
   tell(t("common.saved"));
 });
 
-const discord = useSubmit(async () => {
-  if (user.value?.discord) {
-    auth.user = (await auth.request(DisconnectDiscordMutation)).user;
-  } else {
-    const { discordConnectUrl } = await auth.request(DiscordConnectUrlMutation);
-
-    leaveForDiscord(discordConnectUrl, "connect", "/dashboard/profile");
-  }
+const connect = useDiscordConnect();
+const disconnect = useSubmit(async () => {
+  auth.user = (await auth.request(DisconnectDiscordMutation)).user;
 });
 
 const passkey = useSubmit(async () => {

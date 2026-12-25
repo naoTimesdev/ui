@@ -27,7 +27,7 @@
       class="overflow-x-auto rounded-md border bg-muted p-3 text-xs"
     ><code>{{ code }}</code></pre>
     <div class="flex gap-2">
-      <UIButton variant="outline" size="sm" @click="copy">
+      <UIButton variant="outline" size="sm" @click="copy(code)">
         {{ $t("common.copy") }}
       </UIButton>
       <UIButton variant="ghost" size="sm" as="a" :href="url" target="_blank">
@@ -40,8 +40,8 @@
 <script setup lang="ts">
 const { serverId } = defineProps<{ serverId: string }>();
 
-const { locale, locales, t } = useI18n();
-const { tell, fail } = useNotice();
+const { locale, locales } = useI18n();
+const copy = useCopy();
 const { domainUrl } = useRuntimeConfig().public;
 
 const lang = ref<string>(locale.value);
@@ -61,13 +61,4 @@ const code = computed(
   () =>
     `<iframe src="${url.value}" title="naoTimes" width="100%" height="600" style="border: 0"></iframe>`,
 );
-
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(code.value);
-    tell(t("common.copied"));
-  } catch (error) {
-    fail(error);
-  }
-}
 </script>
