@@ -81,6 +81,7 @@
       </div>
 
       <div class="flex min-w-0 flex-col gap-10">
+        <ServerMembers :server @change="refresh" />
         <EmbedCode :server-id="server.id" />
         <ConfirmDialog
           v-if="servers.isAtLeast(server.id, 'OWNER')"
@@ -128,7 +129,7 @@ const guild = computed(() => integration("DISCORD_GUILD"));
 const channelId = computed(() => integration("DISCORD_TEXT_CHANNEL"));
 
 function show(value: ServerDetail) {
-  server.value = value;
+  server.value = { ...value, people: server.value?.people };
   name.value = value.name;
   channel.value = channelId.value ?? "";
 }
@@ -190,19 +191,27 @@ async function remove() {
   await navigateTo("/dashboard");
 }
 
-onMounted(async () => {
-  try {
-    const [found] = (await auth.request(ServerQuery, { id })).servers.nodes;
+async function load() {
+  const [found] = (await auth.request(ServerQuery, { id })).servers.nodes;
 
-    missing.value = !found;
+  missing.value = !found;
 
-    if (found) {
-      show(found);
-      servers.activeId = id;
-    }
-  } catch (error) {
-    fail(error);
+  if (found) {
+    show(found);
+    servers.activeId = id;
   }
-});
+
+  // Only admins add members, and the server knows best who is one
+  const people = await auth.request(PeopleQuery, { id }).catch(() => undefined);
+
+  if (server.value) {
+    server.value = { ...server.value, people: people?.servers.nodes[0]?.people };
+  }
+}
+
+/** The own rights can be different too, after passing on the server */
+const refresh = () => Promise.all([load(), servers.load()]).catch(fail);
+
+onMounted(() => load().catch(fail));
 useHead({ title: () => server.value?.name });
 </script>

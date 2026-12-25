@@ -18,6 +18,7 @@
             autocomplete="off"
             required
           />
+          <slot name="fields" />
           <FormError :text="error" />
           <div class="flex justify-end gap-2">
             <AlertDialogCancel as-child>

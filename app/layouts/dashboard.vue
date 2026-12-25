@@ -55,6 +55,12 @@
             <UIDropdownMenuItem @select="navigateTo('/dashboard/profile')">
               {{ $t("nav.account") }}
             </UIDropdownMenuItem>
+            <UIDropdownMenuItem
+              v-if="auth.user.kind !== 'USER'"
+              @select="navigateTo('/dashboard/users')"
+            >
+              {{ $t("nav.users") }}
+            </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="auth.logout().catch(fail)">
               {{ $t("nav.logout") }}
             </UIDropdownMenuItem>

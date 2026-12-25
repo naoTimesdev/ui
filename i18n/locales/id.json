@@ -132,7 +132,8 @@
     "copy": "Salin",
     "copied": "Tersalin",
     "picture": "Gambar",
-    "typeToConfirm": "Ketik \"{text}\" untuk melanjutkan"
+    "typeToConfirm": "Ketik \"{text}\" untuk melanjutkan",
+    "edit": "Ubah"
   },
   "register": {
     "header": "Buat akun",
@@ -184,7 +185,8 @@
     "projects": "Proyek",
     "account": "Akun",
     "logout": "Keluar",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "users": "Pengguna"
   },
   "server": {
     "add": "Tambah peladen",
@@ -253,7 +255,10 @@
     "1028": "Hanya pemilik server Discord ini yang bisa menghubungkannya",
     "110": "Gambar ini tidak bisa dipakai. Maksimal 2 MB dan 2048 piksel",
     "120": "Gambar gagal disimpan, coba lagi",
-    "2001": "Peladen tidak ditemukan"
+    "2001": "Peladen tidak ditemukan",
+    "102": "Isian ini tidak bisa diterima, periksa lagi",
+    "1001": "Pengguna tidak ditemukan",
+    "1029": "Akun ini masih memiliki peladen. Pilih pemilik lain atau hapus peladennya dulu"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -272,5 +277,47 @@
       "pink": "Merah muda",
       "none": "Tanpa warna"
     }
+  },
+  "person": {
+    "label": "Orang",
+    "new": "Orang lain…",
+    "discordId": "ID Discord",
+    "discordIdHint": "Klik kanan orangnya di Discord, lalu Salin ID Pengguna",
+    "name": "Nama"
+  },
+  "member": {
+    "header": "Anggota",
+    "add": "Tambah anggota",
+    "privilege": "Hak akses",
+    "privileges": {
+      "OWNER": "Pemilik",
+      "ADMIN": "Admin",
+      "MANAGER": "Pengelola",
+      "PROJECT_MANAGER": "Pengelola proyek"
+    },
+    "ownerText": "Peladen hanya punya satu pemilik. Kamu akan menjadi admin.",
+    "projectCount": "{n} proyek",
+    "editName": "Ubah {name}",
+    "remove": "Keluarkan",
+    "removeName": "Keluarkan {name}",
+    "removeTitle": "Keluarkan {name}?",
+    "removeText": "Tugasnya di proyek tetap ada, tapi peladen ini tidak bisa dikelola lagi olehnya.",
+    "leave": "Keluar",
+    "leaveTitle": "Keluar dari {name}?",
+    "leaveText": "Hanya admin peladen yang bisa menambahkanmu lagi."
+  },
+  "user": {
+    "search": "Cari nama atau ID Discord",
+    "admin": "Admin",
+    "joined": "Terdaftar {date}",
+    "ghost": "Belum pernah masuk",
+    "none": "Tidak ada pengguna",
+    "edit": "Ubah pengguna",
+    "delete": "Hapus akun",
+    "deleteName": "Hapus {name}",
+    "deleteTitle": "Hapus akun {name}?",
+    "deleteText": "Hak akses dan tugasnya di semua peladen ikut hilang. Ini tidak bisa dibatalkan.",
+    "deleteOwnTitle": "Hapus akunmu?",
+    "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan."
   }
 }

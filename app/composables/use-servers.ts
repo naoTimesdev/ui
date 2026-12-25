@@ -1,4 +1,5 @@
-const PRIVILEGES: Privilege[] = ["PROJECT_MANAGER", "MANAGER", "ADMIN", "OWNER"];
+/** From the lowest to the highest */
+export const PRIVILEGES: Privilege[] = ["PROJECT_MANAGER", "MANAGER", "ADMIN", "OWNER"];
 
 /** The servers of the user, and what they may do there */
 export const useServers = defineStore("servers", () => {

@@ -4,25 +4,33 @@
 
     <div class="grid items-start gap-x-16 gap-y-8 lg:grid-cols-2">
       <div class="flex flex-col gap-8">
-        <form class="flex items-end gap-2" @submit.prevent="rename.submit">
-          <UIField
-            v-model="username"
-            class="grow"
-            :label="$t('account.username')"
-            autocomplete="nickname"
-            minlength="3"
-            maxlength="128"
-            required
-          />
+        <form class="flex flex-col gap-4" @submit.prevent="profile.submit">
+          <div class="flex items-start gap-4">
+            <ImagePicker
+              v-model="avatar"
+              :label="$t('common.picture')"
+              :current="user.avatar ? imageUrl(user.avatar.url) : undefined"
+            />
+            <UIField
+              v-model="username"
+              class="min-w-0 grow"
+              :label="$t('account.username')"
+              autocomplete="nickname"
+              minlength="3"
+              maxlength="128"
+              required
+            />
+          </div>
+          <FormError :text="profile.error.value" />
           <UIButton
             type="submit"
             variant="outline"
-            :disabled="rename.pending.value || username === user.username"
+            class="self-start"
+            :disabled="profile.pending.value || (!avatar && username === user.username)"
           >
             {{ $t("common.save") }}
           </UIButton>
         </form>
-        <FormError :text="rename.error.value" />
 
         <section class="flex flex-col gap-4">
           <h2 class="font-semibold">{{ $t("account.login") }}</h2>
@@ -153,6 +161,27 @@
           <span class="font-semibold">{{ $t("common.language") }}</span>
           <LangSelect />
         </label>
+
+        <ConfirmDialog
+          :title="$t('user.deleteOwnTitle')"
+          :text="$t('user.deleteOwnText')"
+          :typed="user.username"
+          :action="$t('user.delete')"
+          :run="deleteAccount"
+        >
+          <UIButton variant="destructive" class="self-start">
+            {{ $t("user.delete") }}
+          </UIButton>
+          <template v-if="user.hasPassword" #fields>
+            <UIField
+              v-model="deletePassword"
+              :label="$t('account.currentPassword')"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </template>
+        </ConfirmDialog>
       </div>
     </div>
   </template>
@@ -168,18 +197,26 @@ const user = computed(() => auth.user);
 const hasPasskeys = supportsPasskeys();
 
 const username = ref(auth.user?.username ?? "");
+const avatar = shallowRef<File>();
 const email = ref(auth.user?.email ?? "");
 const password = ref("");
 const currentPassword = ref("");
 const passkeyName = ref("");
 const passkeyPassword = ref("");
+const deletePassword = ref("");
 
 async function reload() {
   auth.user = (await auth.request(CurrentQuery)).current.user;
 }
 
-const rename = useSubmit(async () => {
-  auth.user = (await auth.request(RenameUserMutation, { username: username.value })).user;
+const profile = useSubmit(async () => {
+  auth.user = (
+    await auth.request(UpdateProfileMutation, {
+      username: username.value,
+      avatar: avatar.value,
+    })
+  ).user;
+  avatar.value = undefined;
   tell(t("common.saved"));
 });
 
@@ -237,6 +274,11 @@ async function remove(id: string) {
   } catch (error) {
     fail(error);
   }
+}
+
+async function deleteAccount() {
+  await auth.request(DeleteUserMutation, { password: deletePassword.value || null });
+  auth.leave();
 }
 
 useHead({ title: () => t("nav.account") });

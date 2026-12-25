@@ -1,6 +1,6 @@
 import type { ResultOf, VariablesOf } from "gql.tada";
 
-export type { VariablesOf };
+export type { ResultOf, VariablesOf };
 
 const CurrentUser = graphql(`
   fragment CurrentUser on UserGQL {
@@ -137,10 +137,10 @@ export const SetPasswordMutation = graphql(
   `,
   [Session],
 );
-export const RenameUserMutation = graphql(
+export const UpdateProfileMutation = graphql(
   `
-    mutation RenameUser($username: String!) {
-      user: updateUser(input: { username: $username }) {
+    mutation UpdateProfile($username: String!, $avatar: Upload) {
+      user: updateUser(input: { username: $username, avatar: $avatar }) {
         ...CurrentUser
       }
     }
@@ -279,20 +279,92 @@ export const CreateServerMutation = graphql(`
   }
 `);
 
-const ServerDetail = graphql(`
-  fragment ServerDetail on ServerGQL {
-    id
-    name
-    avatar {
-      url
-    }
-    integrations {
+const Member = graphql(`
+  fragment Member on ServerUserGQL {
+    privilege
+    extras
+    user {
       id
-      kind
+      username
+      avatar {
+        url
+      }
     }
   }
 `);
-export type ServerDetail = ResultOf<typeof ServerDetail>;
+export type ServerMember = ResultOf<typeof Member>;
+const ServerDetail = graphql(
+  `
+    fragment ServerDetail on ServerGQL {
+      id
+      name
+      avatar {
+        url
+      }
+      owners {
+        ...Member
+      }
+      integrations {
+        id
+        kind
+      }
+    }
+  `,
+  [Member],
+);
+export type ServerDetail = ResultOf<typeof ServerDetail> & { people?: Person[] };
+const Person = graphql(`
+  fragment Person on UserGQL {
+    id
+    username
+  }
+`);
+export type Person = ResultOf<typeof Person>;
+export const PeopleQuery = graphql(
+  `
+    query People($id: UlidGQL!) {
+      servers(ids: [$id]) {
+        nodes {
+          people {
+            ...Person
+          }
+        }
+      }
+    }
+  `,
+  [Person],
+);
+export const EnsurePersonMutation = graphql(`
+  mutation EnsurePerson($discordId: String!, $name: String!, $serverId: UlidGQL!) {
+    ensureDiscordUser(id: $discordId, username: $name, serverId: $serverId) {
+      id
+    }
+  }
+`);
+export const SetMemberMutation = graphql(`
+  mutation SetMember(
+    $id: UlidGQL!
+    $userId: UlidGQL!
+    $privilege: UserPrivilegeGQL!
+    $projectIds: [UlidGQL!]!
+  ) {
+    setServerMember(
+      id: $id
+      userId: $userId
+      privilege: $privilege
+      projectIds: $projectIds
+    ) {
+      id
+    }
+  }
+`);
+export const RemoveMemberMutation = graphql(`
+  mutation RemoveMember($id: UlidGQL!, $userId: UlidGQL!) {
+    removeServerMember(id: $id, userId: $userId) {
+      id
+    }
+  }
+`);
 export const ServerQuery = graphql(
   `
     query Server($id: UlidGQL!) {
@@ -323,7 +395,60 @@ export const DeleteServerMutation = graphql(`
   }
 `);
 
+// Users, only for admins
+export const UsersQuery = graphql(`
+  query Users($search: String, $cursor: UlidGQL) {
+    users(search: $search, cursor: $cursor, perPage: 50, sort: NAME_ASC) {
+      nodes {
+        id
+        username
+        kind
+        registered
+        created
+        discord {
+          id
+        }
+        avatar {
+          url
+        }
+      }
+      pageInfo {
+        total
+        nextCursor
+      }
+    }
+  }
+`);
+export type ListedUser = ResultOf<typeof UsersQuery>["users"]["nodes"][number];
+export const RenameOtherUserMutation = graphql(`
+  mutation RenameOtherUser($id: UlidGQL!, $username: String!) {
+    updateUser(id: $id, input: { username: $username }) {
+      username
+    }
+  }
+`);
+export const DeleteUserMutation = graphql(`
+  mutation DeleteUser($id: UlidGQL, $password: String) {
+    deleteUser(id: $id, currentPassword: $password) {
+      success
+    }
+  }
+`);
+
 // Projects
+export const ProjectNamesQuery = graphql(`
+  query ProjectNames($serverId: UlidGQL!, $cursor: UlidGQL) {
+    projects(serverIds: [$serverId], cursor: $cursor, perPage: 100, sort: NAME_ASC) {
+      nodes {
+        id
+        title
+      }
+      pageInfo {
+        nextCursor
+      }
+    }
+  }
+`);
 const Episode = graphql(`
   fragment Episode on ProjectProgressGQL {
     number

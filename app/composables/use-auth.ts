@@ -60,12 +60,17 @@ export const useAuth = defineStore("auth", () => {
     return user.value;
   }
 
-  async function logout() {
-    // Only the API can remove the session, so this has to work
-    await request(LogoutMutation);
+  /** The API has ended the session, so this and every other tab has to know */
+  function leave() {
     tabs.postMessage("logout");
     end();
   }
 
-  return { user, start, request, load, logout };
+  async function logout() {
+    // Only the API can remove the session, so this has to work
+    await request(LogoutMutation);
+    leave();
+  }
+
+  return { user, start, request, load, logout, leave };
 });

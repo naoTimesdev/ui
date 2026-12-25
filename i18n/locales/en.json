@@ -132,7 +132,8 @@
     "copy": "Copy",
     "copied": "Copied",
     "picture": "Picture",
-    "typeToConfirm": "Type \"{text}\" to continue"
+    "typeToConfirm": "Type \"{text}\" to continue",
+    "edit": "Edit"
   },
   "register": {
     "header": "Create account",
@@ -184,7 +185,8 @@
     "projects": "Projects",
     "account": "Account",
     "logout": "Log out",
-    "settings": "Settings"
+    "settings": "Settings",
+    "users": "Users"
   },
   "server": {
     "add": "Add server",
@@ -253,7 +255,10 @@
     "1028": "Only the owner of this Discord server can link it",
     "110": "This picture cannot be used. At most 2 MB and 2048 pixels",
     "120": "The picture could not be saved, try again",
-    "2001": "Server not found"
+    "2001": "Server not found",
+    "102": "This was not accepted, check what you filled in",
+    "1001": "User not found",
+    "1029": "This account still owns a server. Choose another owner or delete the server first"
   },
   "embedCode": {
     "header": "Embed code",
@@ -272,5 +277,47 @@
       "pink": "Pink",
       "none": "None"
     }
+  },
+  "person": {
+    "label": "Person",
+    "new": "Someone else…",
+    "discordId": "Discord ID",
+    "discordIdHint": "Right-click them in Discord, then Copy User ID",
+    "name": "Name"
+  },
+  "member": {
+    "header": "Members",
+    "add": "Add member",
+    "privilege": "Rights",
+    "privileges": {
+      "OWNER": "Owner",
+      "ADMIN": "Admin",
+      "MANAGER": "Manager",
+      "PROJECT_MANAGER": "Project manager"
+    },
+    "ownerText": "A server has one owner. You will become an admin.",
+    "projectCount": "{n} projects",
+    "editName": "Edit {name}",
+    "remove": "Remove",
+    "removeName": "Remove {name}",
+    "removeTitle": "Remove {name}?",
+    "removeText": "They keep their roles in projects, but can no longer manage this server.",
+    "leave": "Leave",
+    "leaveTitle": "Leave {name}?",
+    "leaveText": "Only an admin of the server can add you again."
+  },
+  "user": {
+    "search": "Search name or Discord ID",
+    "admin": "Admin",
+    "joined": "Joined {date}",
+    "ghost": "Never logged in",
+    "none": "No users",
+    "edit": "Edit user",
+    "delete": "Delete account",
+    "deleteName": "Delete {name}",
+    "deleteTitle": "Delete the account {name}?",
+    "deleteText": "Its rights and roles in every server are gone too. This cannot be undone.",
+    "deleteOwnTitle": "Delete your account?",
+    "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone."
   }
 }

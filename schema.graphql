@@ -1114,6 +1114,21 @@ type MutationRoot {
 	"""
 	disconnectDiscord: UserGQL!
 	"""
+	Delete an account, this cannot be undone
+	
+	Someone who owns a server has to give it away or delete it first.
+	"""
+	deleteUser(
+		"""
+		Someone else, only for admins
+		"""
+		id: UlidGQL,
+		"""
+		Needed for your own account, if it has a password
+		"""
+		currentPassword: String
+	): OkResponse!
+	"""
 	Disconnect/logout from Showtimes, this can also be used to revoke OAuth2 token
 	"""
 	disconnect(
@@ -1232,7 +1247,7 @@ type MutationRoot {
 	"""
 	Get the account of a Discord user, or create one that waits for them to log in
 	
-	This is for the bot, so people who never logged in can get a role in a project.
+	People who never logged in can get a role in a project this way.
 	"""
 	ensureDiscordUser(
 		"""
@@ -1242,7 +1257,11 @@ type MutationRoot {
 		"""
 		The username on Discord
 		"""
-		username: String!
+		username: String!,
+		"""
+		The server that they will work for, everyone but the bot needs to manage it
+		"""
+		serverId: UlidGQL
 	): UserGQL!
 	"""
 	Update project information
@@ -2571,6 +2590,10 @@ type QueryRoot {
 		"""
 		ids: [UlidGQL!],
 		"""
+		Only users with this text in the name, or with this Discord ID
+		"""
+		search: String,
+		"""
 		The number of users to return, default to 20
 		"""
 		perPage: Int,
@@ -3190,6 +3213,10 @@ type ServerGQL {
 	The server's owners
 	"""
 	owners: [ServerUserGQL!]!
+	"""
+	The members and everyone who has a role in a project of the server, only for its managers
+	"""
+	people: [UserGQL!]!
 	"""
 	The server's avatar
 	"""
