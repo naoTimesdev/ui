@@ -57,6 +57,18 @@ The API key and the capabilities associated with it
 """
 type APIKeyDataGQL {
 	"""
+	The ID, to delete it without knowing the key
+	"""
+	id: UlidGQL!
+	"""
+	What the user calls it
+	"""
+	name: String!
+	"""
+	When it was created
+	"""
+	created: DateTimeGQL!
+	"""
 	The API key, when you just reset or create a new API key
 	
 	This will be available.
@@ -432,6 +444,24 @@ type DefaultRolesGQL {
 }
 
 """
+A text channel on Discord
+"""
+type DiscordChannelGQL {
+	"""
+	The ID of the channel
+	"""
+	id: String!
+	"""
+	The name of the channel, without the `#`
+	"""
+	name: String!
+	"""
+	The name of the category that it is in
+	"""
+	category: String
+}
+
+"""
 A Discord server that the user owns
 """
 type DiscordGuildGQL {
@@ -469,6 +499,10 @@ type DiscordUserGQL {
 	The hash of the avatar on Discord
 	"""
 	avatar: String
+	"""
+	If the user has to connect Discord again, because we ask for more than what they allowed
+	"""
+	reconnect: Boolean!
 }
 
 """
@@ -1201,6 +1235,8 @@ type MutationRoot {
 	): UserGQL!
 	"""
 	Create a new API key for the user
+	
+	This is the only time that the key is shown. An API key cannot make another one.
 	"""
 	createAPIKey(
 		"""
@@ -1208,10 +1244,27 @@ type MutationRoot {
 		"""
 		id: UlidGQL,
 		"""
+		What to call it, to recognize it later
+		"""
+		name: String!,
+		"""
 		The API key capabilities
 		"""
 		input: [APIKeyCapabilityGQL!]
 	): APIKeyDataGQL!
+	"""
+	Delete an API key, it stops working right away
+	"""
+	deleteAPIKey(
+		"""
+		The ID of the API key
+		"""
+		id: UlidGQL!,
+		"""
+		Whose key it is, when NOT provided will use the current user
+		"""
+		userId: UlidGQL
+	): OkResponse!
 	"""
 	Update server information
 	"""
@@ -1727,6 +1780,12 @@ input ProjectCreateInputGQL {
 	If provided, the aliases from metadata will be ignored
 	"""
 	aliases: [String!]
+	"""
+	Create a role for the project in the linked Discord server
+	
+	The project has no `DISCORD_ROLE` integration if that did not work
+	"""
+	createDiscordRole: Boolean! = false
 }
 
 """
@@ -1814,6 +1873,14 @@ type ProjectDeletedEventDataGQL {
 	The title of the project
 	"""
 	title: String!
+	"""
+	What it was connected to, empty for older events
+	"""
+	integrations: [IntegrationIdGQL!]!
+	"""
+	If it was in a collaboration, so that others go on with it
+	"""
+	shared: Boolean!
 }
 
 """
@@ -3304,6 +3371,12 @@ type ServerGQL {
 	"""
 	rssFeeds: [RssfeedGQL!]!
 	"""
+	The text channels of the linked Discord server, only for admins of this server
+	
+	`null` if they cannot be looked up, mostly because the bot is not in there
+	"""
+	discordChannels: [DiscordChannelGQL!]
+	"""
 	The collaborations that wait for an answer, from and to this server, only for its managers
 	"""
 	collaborationInvites: [CollaborationInviteGQL!]!
@@ -3776,31 +3849,6 @@ A multipart file upload
 """
 scalar Upload
 
-"""
-The input information of an API key
-"""
-input UserAPIKeyInputGQL {
-	"""
-	The current API key to be reset or match with
-	
-	If not provided, we're assuming we're creating a new key
-	so make sure to set `capabilities`
-	"""
-	key: APIKeyGQL
-	"""
-	Reset the API key
-	"""
-	reset: Boolean
-	"""
-	Remove the API key
-	"""
-	remove: Boolean
-	"""
-	The privilege level of the API key
-	"""
-	capabilities: [APIKeyCapabilityGQL!]
-}
-
 type UserCreatedEventDataGQL {
 	"""
 	The user's ID
@@ -3984,10 +4032,6 @@ input UserInputGQL {
 	The user's avatar
 	"""
 	avatar: Upload
-	"""
-	Modify the user's API keys
-	"""
-	apiKeys: [UserAPIKeyInputGQL!]
 }
 
 """

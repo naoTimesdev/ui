@@ -17,13 +17,7 @@
           placeholder="https://"
           required
         />
-        <UIField
-          v-model="channel"
-          :label="$t('rss.channel')"
-          inputmode="numeric"
-          pattern="\s*\d{15,25}\s*"
-          required
-        />
+        <ChannelPicker v-model="channel" :label="$t('rss.channel')" :channels required />
         <UIButton type="submit" :disabled="add.pending.value">
           {{ $t("common.add") }}
         </UIButton>
@@ -42,6 +36,9 @@
           class="min-w-48 flex-1 font-medium wrap-anywhere underline-offset-4 hover:underline"
         >
           {{ feed.url }}
+          <span v-if="channelName(feed)" class="block text-xs text-muted-foreground">
+            #{{ channelName(feed) }}
+          </span>
         </NuxtLink>
         <label class="flex items-center gap-2">
           <!-- It only changes once the server has saved it -->
@@ -81,6 +78,13 @@ const premiums = shallowRef<{ endsAt: string }[]>([]);
 const url = ref("");
 const channel = ref("");
 const pending = ref(false);
+const { channels, load: loadChannels } = useChannels(id);
+
+function channelName({ integrations }: Feed) {
+  return channels.value?.find((item) =>
+    integrations.some(({ id: linked }) => linked === item.id),
+  )?.name;
+}
 
 const premiumEnd = computed(() => {
   const last = Math.max(...premiums.value.map(({ endsAt }) => Date.parse(endsAt)));
@@ -139,6 +143,7 @@ onMounted(async () => {
       channel.value =
         server.integrations.find(({ kind }) => kind === "DISCORD_TEXT_CHANNEL")?.id ?? "";
       servers.activeId = id;
+      void loadChannels();
     }
   } catch (error) {
     fail(error);

@@ -4,7 +4,9 @@
     "unavailable": {
       "header": "App not available",
       "message": "The API serving naoTimes is currently offline, please wait..."
-    }
+    },
+    "notFound": "Page not found.",
+    "failed": "Something went wrong, try again later."
   },
   "login": {
     "header": "Log in to naoTimes",
@@ -173,7 +175,9 @@
   "discord": {
     "none": "Not connected",
     "connect": "Connect",
-    "disconnect": "Disconnect"
+    "disconnect": "Disconnect",
+    "reconnect": "Reconnect",
+    "reconnectText": "Reconnect Discord to use new features."
   },
   "passkey": {
     "name": "Passkey name",
@@ -199,8 +203,7 @@
     "name": "Name",
     "submit": "Add",
     "missing": "Server not found",
-    "channel": "Announcement channel ID",
-    "channelHint": "Right-click the channel in Discord, then Copy ID. Leave empty for no announcements",
+    "channel": "Announcement channel",
     "unlinkTitle": "Disconnect the Discord server?",
     "unlinkText": "Commands of the bot and announcements will stop working there.",
     "delete": "Delete server",
@@ -271,7 +274,9 @@
     "aliasNumber": "Alias {n}",
     "aliasEmpty": "An alias cannot be empty",
     "addAlias": "Add alias",
-    "removeAlias": "Remove the alias {name}"
+    "removeAlias": "Remove the alias {name}",
+    "createRole": "Create a Discord role for this project",
+    "roleFailed": "The project was added, but the Discord role could not be created"
   },
   "progress": {
     "done": "done",
@@ -279,7 +284,8 @@
     "release": "Release",
     "unrelease": "Undo release",
     "released": "{title} released",
-    "unreleased": "Release of {title} undone"
+    "unreleased": "Release of {title} undone",
+    "silent": "Without announcement"
   },
   "errors": {
     "offline": "The server cannot be reached, try again",
@@ -326,7 +332,8 @@
     "7021": "The feed cannot be fetched, check the address",
     "7022": "This address is not an RSS or Atom feed",
     "7023": "The address is not valid",
-    "7024": "The limit of active feeds is reached, turn off another one first"
+    "7024": "The limit of active feeds is reached, turn off another one first",
+    "132": "API key not found"
   },
   "embedCode": {
     "header": "Embed code",
@@ -405,7 +412,9 @@
     "addPerson": "Add a person",
     "addRole": "Add a role",
     "key": "Abbreviation",
-    "keyHint": "For example: TL"
+    "keyHint": "For example: TL",
+    "roleName": "Name of the role {key}",
+    "person": "Who does {name}"
   },
   "collab": {
     "header": "Collaboration",
@@ -429,7 +438,7 @@
     "address": "Feed address",
     "premium": "Premium until {date}",
     "url": "Title link",
-    "channel": "Discord channel ID",
+    "channel": "Discord channel",
     "enabled": "Active",
     "savedDisabled": "Saved, but not active because the limit of active feeds is reached",
     "deleteTitle": "Remove this feed?",
@@ -455,5 +464,39 @@
     "days": "Days to add",
     "end": "End premium",
     "sure": "End it now?"
+  },
+  "about": {
+    "header": "About",
+    "text": "naoTimes is a Discord bot and website to keep track of what fansub groups work on, made by N4O since 2019.",
+    "docs": "Documentation",
+    "support": "Support it on Trakteer",
+    "thanks": "Thanks to",
+    "people": "Kresendo, everyone who translated the embed, and everyone who uses naoTimes."
+  },
+  "apiKey": {
+    "header": "API keys",
+    "add": "Create API key",
+    "capabilities": "It can be used to",
+    "once": "Copy it now, this key cannot be shown again.",
+    "deleteTitle": "Delete the key {name}?",
+    "deleteText": "Everything that uses this key stops working right away.",
+    "removeName": "Delete the key {name}",
+    "can": {
+      "QUERY_SERVERS": "See servers",
+      "QUERY_PROJECTS": "See projects",
+      "QUERY_STATS": "See statistics",
+      "QUERY_SEARCH": "Search",
+      "MANAGE_PROJECTS": "Change projects",
+      "DELETE_PROJECTS": "Delete projects",
+      "MANAGE_COLLABORATION": "Manage collaborations",
+      "MANAGE_RSS": "Manage RSS feeds",
+      "MANAGE_SERVERS": "Change servers",
+      "DELETE_SERVERS": "Delete servers",
+      "MANAGE_USERS": "Change accounts"
+    }
+  },
+  "channel": {
+    "hint": "Right-click the channel in Discord, then Copy ID",
+    "none": "None"
   }
 }

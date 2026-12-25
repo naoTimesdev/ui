@@ -5,7 +5,13 @@ import type { introspection } from "../graphql-env";
 export const graphql = initGraphQLTada<{
   introspection: introspection;
   disableMasking: true;
-  scalars: { UlidGQL: string; DateTimeGQL: string; JSON: unknown; Upload: File };
+  scalars: {
+    UlidGQL: string;
+    DateTimeGQL: string;
+    APIKeyGQL: string;
+    JSON: unknown;
+    Upload: File;
+  };
 }>();
 
 /** The codes of the server that the UI treats in a special way */

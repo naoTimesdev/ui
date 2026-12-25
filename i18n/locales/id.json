@@ -4,7 +4,9 @@
     "unavailable": {
       "header": "Aplikasi tidak tersedia",
       "message": "Peladen yang melayani naoTimes sedang offline, mohon tunggu..."
-    }
+    },
+    "notFound": "Laman tidak ditemukan.",
+    "failed": "Terjadi kesalahan, coba lagi nanti."
   },
   "login": {
     "header": "Masuk ke naoTimes",
@@ -173,7 +175,9 @@
   "discord": {
     "none": "Belum terhubung",
     "connect": "Hubungkan",
-    "disconnect": "Putuskan"
+    "disconnect": "Putuskan",
+    "reconnect": "Hubungkan ulang",
+    "reconnectText": "Hubungkan ulang Discord untuk memakai fitur baru."
   },
   "passkey": {
     "name": "Nama passkey",
@@ -199,8 +203,7 @@
     "name": "Nama",
     "submit": "Tambah",
     "missing": "Peladen tidak ditemukan",
-    "channel": "ID kanal pengumuman",
-    "channelHint": "Klik kanan kanalnya di Discord, lalu Salin ID. Kosongkan untuk mematikan pengumuman",
+    "channel": "Kanal pengumuman",
     "unlinkTitle": "Putuskan server Discord?",
     "unlinkText": "Perintah bot dan pengumuman di sana akan berhenti berfungsi.",
     "delete": "Hapus peladen",
@@ -271,7 +274,9 @@
     "aliasNumber": "Alias {n}",
     "aliasEmpty": "Alias tidak boleh kosong",
     "addAlias": "Tambah alias",
-    "removeAlias": "Hapus alias {name}"
+    "removeAlias": "Hapus alias {name}",
+    "createRole": "Buat role Discord untuk proyek ini",
+    "roleFailed": "Proyek ditambahkan, tetapi role Discord tidak bisa dibuat"
   },
   "progress": {
     "done": "selesai",
@@ -279,7 +284,8 @@
     "release": "Rilis",
     "unrelease": "Batal rilis",
     "released": "{title} dirilis",
-    "unreleased": "Rilis {title} dibatalkan"
+    "unreleased": "Rilis {title} dibatalkan",
+    "silent": "Tanpa pengumuman"
   },
   "errors": {
     "offline": "Server tidak dapat dihubungi, coba lagi",
@@ -326,7 +332,8 @@
     "7021": "Umpannya tidak bisa diambil, periksa alamatnya",
     "7022": "Alamat ini bukan umpan RSS atau Atom",
     "7023": "Alamatnya tidak benar",
-    "7024": "Batas umpan aktif sudah tercapai, matikan yang lain dulu"
+    "7024": "Batas umpan aktif sudah tercapai, matikan yang lain dulu",
+    "132": "Kunci API tidak ditemukan"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -405,7 +412,9 @@
     "addPerson": "Tambah orang",
     "addRole": "Tambah tugas",
     "key": "Singkatan",
-    "keyHint": "Contoh: TL"
+    "keyHint": "Contoh: TL",
+    "roleName": "Nama tugas {key}",
+    "person": "Pengisi {name}"
   },
   "collab": {
     "header": "Kolaborasi",
@@ -429,7 +438,7 @@
     "address": "Alamat umpan",
     "premium": "Premium sampai {date}",
     "url": "Tautan judul",
-    "channel": "ID kanal Discord",
+    "channel": "Kanal Discord",
     "enabled": "Aktif",
     "savedDisabled": "Tersimpan, tapi belum aktif karena batas umpan aktif sudah tercapai",
     "deleteTitle": "Hapus umpan ini?",
@@ -455,5 +464,39 @@
     "days": "Tambah berapa hari",
     "end": "Cabut premium",
     "sure": "Yakin cabut?"
+  },
+  "about": {
+    "header": "Tentang",
+    "text": "naoTimes adalah bot Discord dan web untuk mencatat garapan fansub, dibuat oleh N4O sejak 2019.",
+    "docs": "Dokumentasi",
+    "support": "Dukung lewat Trakteer",
+    "thanks": "Terima kasih",
+    "people": "Kresendo, para penerjemah embed, dan semua yang memakai naoTimes."
+  },
+  "apiKey": {
+    "header": "Kunci API",
+    "add": "Buat kunci API",
+    "capabilities": "Boleh dipakai untuk",
+    "once": "Salin sekarang, kunci ini tidak bisa dilihat lagi.",
+    "deleteTitle": "Hapus kunci {name}?",
+    "deleteText": "Semua yang memakai kunci ini langsung berhenti bekerja.",
+    "removeName": "Hapus kunci {name}",
+    "can": {
+      "QUERY_SERVERS": "Lihat peladen",
+      "QUERY_PROJECTS": "Lihat proyek",
+      "QUERY_STATS": "Lihat statistik",
+      "QUERY_SEARCH": "Pencarian",
+      "MANAGE_PROJECTS": "Ubah proyek",
+      "DELETE_PROJECTS": "Hapus proyek",
+      "MANAGE_COLLABORATION": "Atur kolaborasi",
+      "MANAGE_RSS": "Atur umpan RSS",
+      "MANAGE_SERVERS": "Ubah peladen",
+      "DELETE_SERVERS": "Hapus peladen",
+      "MANAGE_USERS": "Ubah akun"
+    }
+  },
+  "channel": {
+    "hint": "Klik kanan kanalnya di Discord, lalu Salin ID",
+    "none": "Tidak ada"
   }
 }

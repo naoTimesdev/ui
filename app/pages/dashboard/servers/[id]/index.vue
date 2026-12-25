@@ -44,13 +44,7 @@
             class="flex flex-col gap-4"
             @submit.prevent="announcements.submit"
           >
-            <UIField
-              v-model="channel"
-              :label="$t('server.channel')"
-              :hint="$t('server.channelHint')"
-              inputmode="numeric"
-              pattern="\d{15,25}"
-            />
+            <ChannelPicker v-model="channel" :label="$t('server.channel')" :channels />
             <FormError :text="announcements.error.value" />
             <div class="flex flex-wrap gap-2">
               <UIButton
@@ -127,6 +121,7 @@ const name = ref("");
 const avatar = shallowRef<File>();
 const channel = ref("");
 const isLinking = ref(false);
+const { channels, load: loadChannels } = useChannels(id);
 let chosen: DiscordGuild | undefined;
 
 const canEdit = computed(() => servers.isAtLeast(id, "ADMIN"));
@@ -134,6 +129,12 @@ const integration = (kind: string) =>
   server.value?.integrations.find((item) => item.kind === kind)?.id;
 const guild = computed(() => integration("DISCORD_GUILD"));
 const channelId = computed(() => integration("DISCORD_TEXT_CHANNEL"));
+
+watch([guild, canEdit], () => {
+  if (guild.value && canEdit.value) {
+    void loadChannels();
+  }
+});
 
 function show(value: ServerDetail) {
   server.value = { ...value, people: server.value?.people };

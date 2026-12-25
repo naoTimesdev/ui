@@ -13,13 +13,7 @@
       @focusin="remember"
     >
       <UIField v-model="url" :label="$t('rss.address')" type="url" required />
-      <UIField
-        v-model="channel"
-        :label="$t('rss.channel')"
-        inputmode="numeric"
-        pattern="\s*\d{15,25}\s*"
-        required
-      />
+      <ChannelPicker v-model="channel" :label="$t('rss.channel')" :channels required />
       <UIField :label="$t('rss.message')">
         <UITextarea
           v-model="message"
@@ -124,6 +118,7 @@ const feed = shallowRef<Feed>();
 const missing = ref(false);
 const url = ref("");
 const channel = ref("");
+const { channels, load: loadChannels } = useChannels(id);
 const message = ref("");
 const hasEmbed = ref(false);
 const embed = reactive<FeedEmbedText>(emptyEmbed());
@@ -283,6 +278,7 @@ onMounted(async () => {
     if (found) {
       show(found);
       servers.activeId = id;
+      void loadChannels();
       await loadValues();
     } else {
       missing.value = true;

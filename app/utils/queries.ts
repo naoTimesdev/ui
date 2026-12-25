@@ -1,4 +1,6 @@
 import type { ResultOf, VariablesOf } from "gql.tada";
+// The server routes have no automatic imports from here
+import { graphql } from "./gql";
 
 export type { ResultOf, VariablesOf };
 
@@ -13,6 +15,13 @@ const CurrentUser = graphql(`
     discord {
       id
       username
+      reconnect
+    }
+    apiKey {
+      id
+      name
+      created
+      capabilities
     }
     passkeys {
       id
@@ -147,6 +156,20 @@ export const UpdateProfileMutation = graphql(
   `,
   [CurrentUser],
 );
+export const CreateApiKeyMutation = graphql(`
+  mutation CreateApiKey($name: String!, $capabilities: [APIKeyCapabilityGQL!]!) {
+    createAPIKey(name: $name, input: $capabilities) {
+      apiKey
+    }
+  }
+`);
+export const DeleteApiKeyMutation = graphql(`
+  mutation DeleteApiKey($id: UlidGQL!) {
+    deleteAPIKey(id: $id) {
+      success
+    }
+  }
+`);
 export const DiscordConnectUrlMutation = graphql(`
   mutation DiscordConnectUrl {
     discordConnectUrl
@@ -245,6 +268,9 @@ const UserServer = graphql(`
   fragment UserServer on ServerGQL @_unmask {
     id
     name
+    integrations {
+      kind
+    }
     owners {
       privilege
       extras
@@ -326,6 +352,22 @@ const ServerDetail = graphql(
   [Member],
 );
 export type ServerDetail = ResultOf<typeof ServerDetail> & { people?: Person[] };
+export const ChannelsQuery = graphql(`
+  query Channels($id: UlidGQL!) {
+    servers(ids: [$id]) {
+      nodes {
+        discordChannels {
+          id
+          name
+          category
+        }
+      }
+    }
+  }
+`);
+export type DiscordChannel = NonNullable<
+  ResultOf<typeof ChannelsQuery>["servers"]["nodes"][number]["discordChannels"]
+>[number];
 const Person = graphql(`
   fragment Person on UserGQL {
     id
@@ -786,6 +828,9 @@ export const CreateProjectMutation = graphql(`
   mutation CreateProject($server: UlidGQL!, $input: ProjectCreateInputGQL!) {
     createProject(id: $server, input: $input) {
       id
+      integrations {
+        kind
+      }
     }
   }
 `);
@@ -982,3 +1027,40 @@ export const EmbedProjectsQuery = graphql(
 export type EmbedProject = ResultOf<
   typeof EmbedProjectsQuery
 >["projects"]["nodes"][number];
+export const StatusQuery = graphql(`
+  query Status($id: UlidGQL!) {
+    projects(serverIds: [$id], unpaged: true) {
+      nodes {
+        id
+        title
+        startTime
+        updated
+        integrations {
+          id
+          kind
+        }
+        assignees {
+          role {
+            key
+            name
+          }
+          user {
+            username
+          }
+        }
+        progress(limitLatest: 1, returnLast: false) {
+          number
+          airDate
+          statuses {
+            finished
+            role {
+              key
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`);
+export type StatusProject = ResultOf<typeof StatusQuery>["projects"]["nodes"][number];
