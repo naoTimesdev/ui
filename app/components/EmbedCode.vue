@@ -40,6 +40,14 @@
         {{ $t("embedCode.open") }}
       </UIButton>
     </div>
+    <!-- The embed has no background, that comes from the website it is on -->
+    <iframe
+      :src="preview"
+      :title="$t('rss.preview')"
+      loading="lazy"
+      class="h-96 w-full rounded-md border scheme-light"
+      :class="theme === 'true' ? 'bg-zinc-900' : 'bg-zinc-50'"
+    />
   </UIPanel>
 </template>
 
@@ -62,6 +70,12 @@ const url = computed(() => {
   address.hash = new URLSearchParams(options).toString();
 
   return address.toString();
+});
+// From here, where it also works while this is not the public address
+const preview = computed(() => {
+  const { pathname, search, hash } = new URL(url.value);
+
+  return pathname + search + hash;
 });
 const code = computed(
   () =>
