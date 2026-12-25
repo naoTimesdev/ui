@@ -241,24 +241,37 @@ export const RemovePasskeyMutation = graphql(`
 `);
 
 // Servers
-export const ServersQuery = graphql(`
-  query Servers {
-    servers(perPage: 100, sort: NAME_ASC) {
-      nodes {
+const UserServer = graphql(`
+  fragment UserServer on ServerGQL @_unmask {
+    id
+    name
+    owners {
+      privilege
+      extras
+      user {
         id
-        name
-        owners {
-          privilege
-          extras
-          user {
-            id
-          }
-        }
       }
     }
   }
 `);
-export type UserServer = ResultOf<typeof ServersQuery>["servers"]["nodes"][number];
+export type UserServer = ResultOf<typeof UserServer>;
+export const ServersQuery = graphql(
+  `
+    query Servers($active: [UlidGQL!]!) {
+      servers(perPage: 100, sort: NAME_ASC) {
+        nodes {
+          ...UserServer
+        }
+      }
+      active: servers(ids: $active) {
+        nodes {
+          ...UserServer
+        }
+      }
+    }
+  `,
+  [UserServer],
+);
 export type Privilege = UserServer["owners"][number]["privilege"];
 export const DiscordGuildsQuery = graphql(`
   query DiscordGuilds {
@@ -388,6 +401,16 @@ export const UpdateServerMutation = graphql(
   `,
   [ServerDetail],
 );
+export const StatsQuery = graphql(`
+  query Stats($id: UlidGQL!) {
+    stats(id: $id) {
+      projects {
+        total
+        finished
+      }
+    }
+  }
+`);
 export const DeleteServerMutation = graphql(`
   mutation DeleteServer($id: UlidGQL!) {
     deleteServer(id: $id) {
@@ -480,6 +503,50 @@ export const FeedFieldsMutation = graphql(`
         key
         value
       }
+    }
+  }
+`);
+
+// All servers, only for admins
+export const ListServersQuery = graphql(`
+  query ListServers($search: String, $cursor: UlidGQL) {
+    servers(search: $search, cursor: $cursor, perPage: 50, sort: NAME_ASC) {
+      nodes {
+        id
+        name
+        avatar {
+          url
+        }
+        projects(perPage: 2) {
+          pageInfo {
+            total
+          }
+        }
+        premiums(activeOnly: true) {
+          id
+          endsAt
+        }
+      }
+      pageInfo {
+        total
+        nextCursor
+      }
+    }
+  }
+`);
+export type ListedServer = ResultOf<typeof ListServersQuery>["servers"]["nodes"][number];
+export const AddPremiumMutation = graphql(`
+  mutation AddPremium($id: UlidGQL!, $seconds: Int!) {
+    addServerPremium(id: $id, seconds: $seconds) {
+      id
+      endsAt
+    }
+  }
+`);
+export const EndPremiumMutation = graphql(`
+  mutation EndPremium($id: UlidGQL!) {
+    deleteServerPremium(id: $id) {
+      success
     }
   }
 `);

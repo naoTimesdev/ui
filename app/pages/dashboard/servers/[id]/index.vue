@@ -4,6 +4,7 @@
       <h1 class="text-xl font-semibold wrap-anywhere">{{ server.name }}</h1>
       <p class="text-xs text-muted-foreground">
         {{ $t("server.id") }}: <span class="select-all">{{ server.id }}</span>
+        <template v-if="stats"> · {{ $t("server.stats", stats) }}</template>
       </p>
     </div>
 
@@ -120,6 +121,7 @@ const servers = useServers();
 const { tell, fail } = useNotice();
 
 const server = shallowRef<ServerDetail>();
+const stats = shallowRef<{ total: number; finished: number }>();
 const missing = ref(false);
 const name = ref("");
 const avatar = shallowRef<File>();
@@ -204,6 +206,7 @@ async function load() {
   if (found) {
     show(found);
     servers.activeId = id;
+    stats.value = (await auth.request(StatsQuery, { id })).stats.projects;
   }
 
   // Only admins add members, and the server knows best who is one

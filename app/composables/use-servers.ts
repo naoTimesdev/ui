@@ -13,9 +13,33 @@ export const useServers = defineStore("servers", () => {
       : servers.value.find(({ id }) => id === activeId.value),
   );
 
+  let latest = 0;
+
   async function load() {
-    servers.value = (await auth.request(ServersQuery)).servers.nodes;
+    const current = ++latest;
+    const found = await auth.request(ServersQuery, {
+      active: activeId.value ? [activeId.value] : [],
+    });
+
+    if (current !== latest) {
+      return;
+    }
+
+    // Admins can open every server, also one that is not on the first page
+    servers.value = [
+      ...found.servers.nodes,
+      ...found.active.nodes.filter(
+        ({ id }) => !found.servers.nodes.some((server) => server.id === id),
+      ),
+    ];
   }
+
+  watch(activeId, (id) => {
+    if (id && !servers.value.some((server) => server.id === id)) {
+      // The list only stays as it was if this fails
+      load().catch(() => undefined);
+    }
+  });
 
   // Someone else can log in without reloading the page
   watch(

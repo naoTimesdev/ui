@@ -57,6 +57,12 @@
             </UIDropdownMenuItem>
             <UIDropdownMenuItem
               v-if="auth.user.kind !== 'USER'"
+              @select="navigateTo('/dashboard/servers')"
+            >
+              {{ $t("nav.allServers") }}
+            </UIDropdownMenuItem>
+            <UIDropdownMenuItem
+              v-if="auth.user.kind !== 'USER'"
               @select="navigateTo('/dashboard/users')"
             >
               {{ $t("nav.users") }}

@@ -206,7 +206,10 @@
     "delete": "Hapus peladen",
     "deleteTitle": "Hapus {name}?",
     "deleteText": "Semua proyek, umpan RSS, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan.",
-    "id": "ID naoTimes"
+    "id": "ID naoTimes",
+    "search": "Cari nama atau ID",
+    "projects": "{n} proyek",
+    "stats": "{total} proyek, {finished} selesai"
   },
   "project": {
     "search": "Cari judul",
@@ -445,5 +448,12 @@
     "insert": "Sisipkan",
     "preview": "Pratinjau",
     "empty": "Umpan ini belum punya kiriman untuk pratinjau"
+  },
+  "premium": {
+    "header": "Premium",
+    "of": "Premium {name}",
+    "days": "Tambah berapa hari",
+    "end": "Cabut premium",
+    "sure": "Yakin cabut?"
   }
 }

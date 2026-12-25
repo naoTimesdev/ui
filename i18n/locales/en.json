@@ -206,7 +206,10 @@
     "delete": "Delete server",
     "deleteTitle": "Delete {name}?",
     "deleteText": "All of its projects, RSS feeds and collaborations are deleted too. This cannot be undone.",
-    "id": "naoTimes ID"
+    "id": "naoTimes ID",
+    "search": "Search by name or ID",
+    "projects": "{n} projects",
+    "stats": "{total} projects, {finished} finished"
   },
   "project": {
     "search": "Search titles",
@@ -445,5 +448,12 @@
     "insert": "Insert",
     "preview": "Preview",
     "empty": "This feed has no posts to preview yet"
+  },
+  "premium": {
+    "header": "Premium",
+    "of": "Premium of {name}",
+    "days": "Days to add",
+    "end": "End premium",
+    "sure": "End it now?"
   }
 }

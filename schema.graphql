@@ -2567,6 +2567,10 @@ type QueryRoot {
 		"""
 		integration: IntegrationFilterGQL,
 		"""
+		A part of the name, or a whole ID of the server or its Discord server
+		"""
+		search: String,
+		"""
 		The number of servers to return, default to 20
 		"""
 		perPage: Int,
