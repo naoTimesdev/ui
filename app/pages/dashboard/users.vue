@@ -27,6 +27,7 @@
       </div>
       <div class="ms-auto flex gap-1">
         <UIButton
+          icon="pencil"
           size="sm"
           variant="outline"
           :aria-label="$t('member.editName', { name: user.username })"
@@ -43,6 +44,7 @@
           :run="() => remove(user.id)"
         >
           <UIButton
+            icon="trash-2"
             size="sm"
             variant="ghost"
             :aria-label="$t('user.deleteName', { name: user.username })"
@@ -59,6 +61,7 @@
     :text="$t('user.none')"
   />
   <UIButton
+    icon="chevron-down"
     v-if="cursor"
     variant="outline"
     class="self-center"

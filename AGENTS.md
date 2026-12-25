@@ -22,6 +22,10 @@ commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typ
 - Only `/embed` is rendered on the server, and only it may use `apiPrivateKey`. Never put a secret in `runtimeConfig.public`.
 - Sections go in `UIPanel`, rows of it with `flush`. Use `EmptyState`, `LoadingBlocks`, `SearchInput` and `NameAvatar`
   instead of new markup. The pink (`primary`) is only for the main button, where someone is, and progress.
+- A button gets its icon with `icon="…"`, a name from Lucide.
+- A checkbox that changes something else first: no `@click.prevent`, the browser puts it back after Vue has changed it. Set
+  `checked` in `@change`, as in `SingleProgress`.
+- Motion only with `transform` and `opacity`, and none with `prefers-reduced-motion`.
 - A link is only as wide as its text: in a flex column it needs `self-start` or `self-center`.
 - Do the most important thing in the most direct way. No taglines or explanations nobody asked for.
 

@@ -280,6 +280,7 @@
     "roleFailed": "Projek sudah ditambah, tetapi peranan Discord tidak dapat dicipta"
   },
   "bulk": {
+    "done": "Semua selesai",
     "header": "Ubah banyak",
     "selected": "{n} dipilih",
     "all": "Pilih semua",

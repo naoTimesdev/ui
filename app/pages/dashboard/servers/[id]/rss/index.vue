@@ -24,7 +24,12 @@
             :channels
             required
           />
-          <UIButton type="submit" class="sm:mt-6.5" :disabled="add.pending.value">
+          <UIButton
+            icon="plus"
+            type="submit"
+            class="sm:mt-6.5"
+            :disabled="add.pending.value"
+          >
             {{ $t("common.add") }}
           </UIButton>
         </div>
@@ -68,7 +73,9 @@
           :action="$t('common.remove')"
           :run="() => remove(feed.id)"
         >
-          <UIButton size="sm" variant="ghost">{{ $t("common.remove") }}</UIButton>
+          <UIButton icon="trash-2" size="sm" variant="ghost">{{
+            $t("common.remove")
+          }}</UIButton>
         </ConfirmDialog>
       </li>
     </ul>

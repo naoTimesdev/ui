@@ -3,7 +3,17 @@
     class="sticky top-23 z-20 flex flex-col gap-3 bg-card px-4 py-3 shadow-sm sm:px-5 lg:top-14"
   >
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-      <label class="flex items-center gap-3">
+      <label v-if="single" class="flex items-center gap-3">
+        <input
+          type="checkbox"
+          class="size-4 accent-primary"
+          :checked="isEverythingDone"
+          :disabled="own.length === 0"
+          @change="markEverything"
+        />
+        {{ $t("bulk.done") }}
+      </label>
+      <label v-else class="flex items-center gap-3">
         <input
           type="checkbox"
           class="size-4 accent-primary"
@@ -26,6 +36,7 @@
           {{ $t("common.cancel") }}
         </UIButton>
         <UIButton
+          icon="check"
           size="sm"
           :disabled="bulk.pending.value || bulk.count.value === 0"
           @click="releases ? (isAsking = true) : bulk.save('')"
@@ -37,6 +48,7 @@
     <!-- For everything that is chosen -->
     <div v-if="together" class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <EpisodeRoles
+        v-if="!single"
         :project
         :episode="together"
         @mark="(role, done) => bulk.mark(bulk.selected.value, role, done)"
@@ -44,12 +56,13 @@
       <template v-if="servers.canRelease(project)">
         <UIInput
           v-model="delay"
-          class="h-8 max-w-60 min-w-40 flex-1"
+          :class="cn('h-8 min-w-40 flex-1', !single && 'max-w-60')"
           :placeholder="$t('episode.delay')"
           :aria-label="$t('episode.delay')"
           @change="bulk.delay(bulk.selected.value, delay.trim())"
         />
         <UIButton
+          :icon="together.finished ? 'undo-2' : 'send'"
           size="sm"
           variant="outline"
           class="ms-auto h-8"
@@ -79,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-const { bulk, numbers } = defineProps<{
+const { project, bulk, numbers } = defineProps<{
   project: ProjectDetail;
   bulk: ReturnType<typeof useBulk>;
   /** The episodes that "all" stands for */
@@ -90,6 +103,7 @@ const servers = useServers();
 const isAsking = ref(false);
 const url = ref("");
 const delay = ref("");
+const single = computed(() => isSingle(project));
 const isAll = computed(
   () =>
     numbers.length > 0 && numbers.every((number) => bulk.selected.value.includes(number)),
@@ -117,9 +131,25 @@ const together = computed<Episode | undefined>(() => {
 const releases = computed(() =>
   bulk.changes.value
     .filter(({ change }) => change.finished)
-    .map(({ change }) => `#${change.number}`)
+    .map(({ change }) => (single.value ? project.title : `#${change.number}`))
     .join(", "),
 );
+
+// The roles of others stay as they are
+const own = computed(
+  () =>
+    together.value?.statuses.filter(({ role }) => servers.canMark(project, role.key)) ??
+    [],
+);
+const isEverythingDone = computed(() => own.value.every(({ finished }) => finished));
+
+function markEverything() {
+  const isFinished = !isEverythingDone.value;
+
+  for (const { role } of own.value) {
+    bulk.mark(bulk.selected.value, role.key, isFinished);
+  }
+}
 
 async function submit() {
   if (await bulk.save(url.value.trim())) {

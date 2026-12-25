@@ -23,10 +23,16 @@
         </span>
       </p>
       <div class="flex gap-2">
-        <UIButton size="sm" :disabled="pending" @click="answer(invite, true)">
+        <UIButton
+          icon="check"
+          size="sm"
+          :disabled="pending"
+          @click="answer(invite, true)"
+        >
           {{ $t("collab.accept") }}
         </UIButton>
         <UIButton
+          icon="x"
           size="sm"
           variant="outline"
           :disabled="pending"

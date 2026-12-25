@@ -24,6 +24,7 @@
         {{ $t("rss.premium", { date: day(server.premiums[0].endsAt) }) }}
       </UIBadge>
       <UIButton
+        icon="crown"
         size="sm"
         variant="outline"
         :aria-label="$t('premium.of', { name: server.name })"
@@ -39,6 +40,7 @@
     :text="$t('project.nothingFound')"
   />
   <UIButton
+    icon="chevron-down"
     v-if="cursor"
     variant="outline"
     class="self-center"

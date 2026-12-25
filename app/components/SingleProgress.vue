@@ -25,9 +25,12 @@
             class="size-4 shrink-0 accent-primary"
             :checked="finished"
             :disabled="!servers.canMark(project, role.key)"
-            @click.prevent="$emit('mark', role.key, !finished)"
+            @change="toggle($event, role.key, finished)"
           />
-          <span class="grow" :class="{ 'text-muted-foreground line-through': finished }">
+          <span
+            class="grow transition-colors"
+            :class="{ 'text-muted-foreground line-through': finished }"
+          >
             {{ roleName(role) }}
           </span>
           <span class="text-end wrap-anywhere text-muted-foreground">
@@ -36,15 +39,19 @@
         </label>
       </li>
     </ul>
-    <div v-if="servers.canRelease(project)" class="flex gap-2 px-4 py-3 sm:px-5">
+    <div
+      v-if="servers.canRelease(project) && !isBulk"
+      class="flex gap-2 px-4 py-3 sm:px-5"
+    >
       <UIButton
+        :icon="episode.finished ? 'undo-2' : 'send'"
         :variant="ready && !episode.finished ? 'default' : 'outline'"
         :disabled="pending"
         @click="$emit('release')"
       >
         {{ $t(episode.finished ? "progress.unrelease" : "progress.release") }}
       </UIButton>
-      <UIButton variant="ghost" @click="$emit('edit')">
+      <UIButton icon="pencil" variant="outline" @click="$emit('edit')">
         {{ $t("episode.editSingle") }}
       </UIButton>
     </div>
@@ -56,11 +63,24 @@ const { project, episode } = defineProps<{
   project: Project;
   episode: Episode;
   pending: boolean;
+  /** The bar of the bulk mode has the buttons then */
+  isBulk: boolean;
 }>();
 
-defineEmits<{ mark: [role: string, finished: boolean]; release: []; edit: [] }>();
+const emit = defineEmits<{
+  mark: [role: string, finished: boolean];
+  release: [];
+  edit: [];
+}>();
 
 const servers = useServers();
+
+function toggle(event: Event, role: string, finished: boolean) {
+  // Not with `preventDefault`, that puts it back after Vue has already changed it
+  (event.target as HTMLInputElement).checked = finished;
+  emit("mark", role, !finished);
+}
+
 const roleName = useRoleName();
 const ready = computed(() => episode.statuses.every(({ finished }) => finished));
 const people = computed(

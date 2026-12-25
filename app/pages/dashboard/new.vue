@@ -19,7 +19,7 @@
         maxlength="128"
         required
       />
-      <UIButton type="submit" variant="outline" :disabled="add.pending.value">
+      <UIButton icon="plus" type="submit" variant="outline" :disabled="add.pending.value">
         {{ $t("server.submit") }}
       </UIButton>
     </form>

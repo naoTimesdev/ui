@@ -64,6 +64,7 @@
         @mark="(role, done) => mark(episode!.number, role, done)"
       />
       <UIButton
+        icon="send"
         v-if="servers.canRelease(project)"
         size="sm"
         class="h-8"

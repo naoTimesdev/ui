@@ -20,8 +20,7 @@
         <Icon name="i-lucide-x" class="size-4" />
       </UIButton>
     </div>
-    <UIButton size="sm" variant="outline" class="self-start" @click="add">
-      <Icon name="i-lucide-plus" class="size-4" />
+    <UIButton size="sm" variant="outline" class="self-start" @click="add" icon="plus">
       {{ $t("project.addAlias") }}
     </UIButton>
   </fieldset>

@@ -14,8 +14,8 @@
       to="/dashboard/projects/new"
       class="ms-auto"
       :aria-label="$t('project.add')"
+      icon="plus"
     >
-      <Icon name="i-lucide-plus" class="size-4" />
       <span class="hidden sm:inline">{{ $t("project.add") }}</span>
     </UIButton>
   </div>
@@ -39,10 +39,11 @@
     :icon="failed ? 'i-lucide-triangle-alert' : 'i-lucide-clapperboard'"
     :text="$t(failed ? 'project.failed' : 'project.none')"
   >
-    <UIButton v-if="failed" variant="outline" @click="load()">
+    <UIButton icon="refresh-cw" v-if="failed" variant="outline" @click="load()">
       {{ $t("common.retry") }}
     </UIButton>
     <UIButton
+      icon="plus"
       v-else-if="servers.servers.length === 0 && !search"
       :as="NuxtLink"
       to="/dashboard/new"
@@ -51,6 +52,7 @@
     </UIButton>
   </EmptyState>
   <UIButton
+    icon="chevron-down"
     v-if="cursor"
     variant="outline"
     class="self-center"

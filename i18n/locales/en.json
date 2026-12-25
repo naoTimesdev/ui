@@ -280,6 +280,7 @@
     "roleFailed": "The project was added, but the Discord role could not be created"
   },
   "bulk": {
+    "done": "All done",
     "header": "Edit several",
     "selected": "{n} selected",
     "all": "Select all",

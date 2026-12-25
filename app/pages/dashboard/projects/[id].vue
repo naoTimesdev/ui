@@ -68,8 +68,7 @@
           :project
           @change="project = $event"
         >
-          <UIButton size="sm" variant="outline">
-            <Icon name="i-lucide-pencil" class="size-4" />
+          <UIButton size="sm" variant="outline" icon="pencil">
             {{ $t("common.edit") }}
           </UIButton>
         </ProjectEditDialog>
@@ -81,8 +80,7 @@
           :partners
           @change="load"
         >
-          <UIButton size="sm" variant="outline">
-            <Icon name="i-lucide-handshake" class="size-4" />
+          <UIButton size="sm" variant="outline" icon="handshake">
             {{ $t("collab.header") }}
           </UIButton>
         </CollabDialog>
@@ -93,8 +91,7 @@
           :action="$t('project.delete')"
           :run="remove"
         >
-          <UIButton size="sm" variant="danger">
-            <Icon name="i-lucide-trash-2" class="size-4" />
+          <UIButton size="sm" variant="danger" icon="trash-2">
             {{ $t("common.remove") }}
           </UIButton>
         </ConfirmDialog>
@@ -112,18 +109,17 @@
             {{ $t("progress.silent") }}
           </label>
           <UIButton
-            v-if="
-              canChange && !single && !bulk.isActive.value && project.progress.length > 1
-            "
+            v-if="canChange && !bulk.isActive.value && project.progress.length > 0"
             size="sm"
             variant="outline"
-            @click="bulk.isActive.value = true"
+            icon="list-checks"
+            @click="startBulk"
           >
-            <Icon name="i-lucide-list-checks" class="size-4" />
             {{ $t("bulk.header") }}
           </UIButton>
           <template v-if="servers.canManage(project) && !bulk.isActive.value">
             <UIButton
+              icon="refresh-cw"
               v-if="provider"
               size="sm"
               variant="ghost"
@@ -133,7 +129,7 @@
               {{ $t("episode.sync", { source: provider }) }}
             </UIButton>
             <AddEpisodesDialog :project @change="project = $event">
-              <UIButton size="sm" :variant="single ? 'ghost' : 'outline'">
+              <UIButton icon="plus" size="sm" variant="outline">
                 {{ $t("episode.add", { unit: unitInText }) }}
               </UIButton>
             </AddEpisodesDialog>
@@ -143,19 +139,24 @@
               :project
               @change="project = $event"
             >
-              <UIButton size="sm" variant="outline">{{ $t("staff.edit") }}</UIButton>
+              <UIButton icon="users" size="sm" variant="outline">{{
+                $t("staff.edit")
+              }}</UIButton>
             </StaffDialog>
           </template>
         </template>
-        <SingleProgress
-          v-if="single"
-          :project
-          :episode="single"
-          :pending
-          @mark="(role, done) => mark(single!.number, role, done)"
-          @release="single.finished ? release(single, false) : ask(single)"
-          @edit="edit(single)"
-        />
+        <template v-if="single">
+          <BulkBar v-if="bulk.isActive.value" :project :bulk :numbers="[single.number]" />
+          <SingleProgress
+            :project
+            :episode="bulk.shown(single)"
+            :pending
+            :is-bulk="bulk.isActive.value"
+            @mark="(role, done) => markOne(single!, role, done)"
+            @release="releaseOne(single)"
+            @edit="edit(single)"
+          />
+        </template>
         <template v-else>
           <BulkBar
             v-if="bulk.isActive.value"
@@ -230,7 +231,12 @@
             :project
             @change="project = $event"
           >
-            <UIButton size="sm" variant="outline" :aria-label="$t('staff.edit')">
+            <UIButton
+              icon="pencil"
+              size="sm"
+              variant="outline"
+              :aria-label="$t('staff.edit')"
+            >
               {{ $t("common.edit") }}
             </UIButton>
           </StaffDialog>
@@ -354,6 +360,12 @@ const bulk = useBulk(project, silent, (progress, updated) => {
     project.value = { ...project.value, progress, updated };
   }
 });
+
+function startBulk() {
+  bulk.isActive.value = true;
+  // There is nothing to choose from
+  bulk.selected.value = single.value ? [single.value.number] : [];
+}
 
 function markOne({ number }: Episode, role: string, finished: boolean) {
   if (bulk.isActive.value) {

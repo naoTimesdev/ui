@@ -67,7 +67,9 @@
       :action="$t('collab.leave')"
       :run="leave"
     >
-      <UIButton variant="ghost" class="self-start">{{ $t("collab.leave") }}</UIButton>
+      <UIButton icon="log-out" variant="ghost" class="self-start">{{
+        $t("collab.leave")
+      }}</UIButton>
     </ConfirmDialog>
   </UIDialog>
 </template>

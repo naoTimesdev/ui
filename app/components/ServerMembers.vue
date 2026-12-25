@@ -7,8 +7,7 @@
         :privileges="grantable"
         @saved="$emit('change')"
       >
-        <UIButton size="sm" variant="outline">
-          <Icon name="i-lucide-user-plus" class="size-4" />
+        <UIButton size="sm" variant="outline" icon="user-plus">
           {{ $t("member.add") }}
         </UIButton>
       </MemberDialog>
@@ -37,6 +36,7 @@
             @saved="$emit('change')"
           >
             <UIButton
+              icon="pencil"
               size="sm"
               variant="outline"
               :aria-label="$t('member.editName', { name: member.user.username })"
@@ -51,6 +51,7 @@
             :run="() => remove(member.user.id)"
           >
             <UIButton
+              icon="user-minus"
               size="sm"
               variant="ghost"
               :aria-label="$t('member.removeName', { name: member.user.username })"
@@ -66,7 +67,9 @@
           :action="$t('member.leave')"
           :run="() => remove(member.user.id)"
         >
-          <UIButton size="sm" variant="ghost">{{ $t("member.leave") }}</UIButton>
+          <UIButton icon="log-out" size="sm" variant="ghost">{{
+            $t("member.leave")
+          }}</UIButton>
         </ConfirmDialog>
       </li>
     </ul>

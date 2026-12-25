@@ -24,6 +24,7 @@
             </div>
             <FormError :text="profile.error.value" />
             <UIButton
+              icon="check"
               type="submit"
               variant="outline"
               class="self-start"
@@ -76,6 +77,7 @@
             />
             <FormError :text="changeLogin.error.value" />
             <UIButton
+              icon="check"
               type="submit"
               variant="outline"
               class="self-start"
@@ -93,6 +95,7 @@
               user.discord?.username ?? $t("discord.none")
             }}</span>
             <UIButton
+              icon="link"
               v-if="!user.discord || user.discord.reconnect"
               variant="outline"
               size="sm"
@@ -102,6 +105,7 @@
               {{ $t(user.discord ? "discord.reconnect" : "discord.connect") }}
             </UIButton>
             <UIButton
+              icon="unlink"
               v-if="user.discord"
               variant="outline"
               size="sm"
@@ -132,6 +136,7 @@
                 </span>
               </span>
               <UIButton
+                icon="trash-2"
                 variant="outline"
                 size="sm"
                 :aria-label="$t('passkey.removeName', { name: item.name })"
@@ -158,6 +163,7 @@
             />
             <FormError :text="passkey.error.value" />
             <UIButton
+              icon="fingerprint"
               type="submit"
               variant="outline"
               class="self-start"
@@ -184,8 +190,7 @@
           :action="$t('user.delete')"
           :run="deleteAccount"
         >
-          <UIButton variant="danger" class="self-start">
-            <Icon name="i-lucide-trash-2" class="size-4" />
+          <UIButton variant="danger" class="self-start" icon="trash-2">
             {{ $t("user.delete") }}
           </UIButton>
           <template v-if="user.hasPassword" #fields>

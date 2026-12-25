@@ -7,7 +7,7 @@
     <p class="text-sm">
       {{ $t(error.status === 404 ? "app.notFound" : "app.failed") }}
     </p>
-    <UIButton variant="outline" @click="clearError({ redirect: '/' })">
+    <UIButton icon="arrow-left" variant="outline" @click="clearError({ redirect: '/' })">
       {{ $t("common.back") }}
     </UIButton>
   </main>

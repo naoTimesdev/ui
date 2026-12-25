@@ -29,6 +29,7 @@
             </div>
             <FormError :text="general.error.value" />
             <UIButton
+              icon="check"
               type="submit"
               variant="outline"
               class="self-start"
@@ -49,6 +50,7 @@
             <FormError :text="announcements.error.value" />
             <div class="flex flex-wrap gap-2">
               <UIButton
+                icon="check"
                 type="submit"
                 variant="outline"
                 :disabled="
@@ -63,7 +65,9 @@
                 :action="$t('discord.disconnect')"
                 :run="unlink"
               >
-                <UIButton variant="ghost">{{ $t("discord.disconnect") }}</UIButton>
+                <UIButton icon="unlink" variant="ghost">{{
+                  $t("discord.disconnect")
+                }}</UIButton>
               </ConfirmDialog>
             </div>
           </form>
@@ -75,7 +79,13 @@
             />
             <FormError :text="link.error.value" />
           </template>
-          <UIButton v-else variant="outline" class="self-start" @click="isLinking = true">
+          <UIButton
+            icon="link"
+            v-else
+            variant="outline"
+            class="self-start"
+            @click="isLinking = true"
+          >
             {{ $t("discord.connect") }}
           </UIButton>
         </UIPanel>
@@ -92,8 +102,7 @@
           :action="$t('server.delete')"
           :run="remove"
         >
-          <UIButton variant="danger" class="self-start">
-            <Icon name="i-lucide-trash-2" class="size-4" />
+          <UIButton variant="danger" class="self-start" icon="trash-2">
             {{ $t("server.delete") }}
           </UIButton>
         </ConfirmDialog>

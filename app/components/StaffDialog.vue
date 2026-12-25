@@ -41,6 +41,7 @@
         <PersonPicker ref="picker" :server-id="project.creator.id" :people="[]" />
         <FormError :text="addPerson.error.value" />
         <UIButton
+          icon="plus"
           type="submit"
           variant="outline"
           class="self-start"
@@ -66,7 +67,7 @@
           required
         />
         <FormError :text="addRole.error.value" />
-        <UIButton type="submit" variant="outline" class="self-start">
+        <UIButton icon="plus" type="submit" variant="outline" class="self-start">
           {{ $t("common.add") }}
         </UIButton>
       </form>

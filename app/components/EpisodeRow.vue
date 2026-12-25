@@ -29,6 +29,7 @@
         <Icon name="i-lucide-pencil" class="size-4" />
       </UIButton>
       <UIButton
+        :icon="episode.finished ? 'undo-2' : 'send'"
         size="sm"
         class="h-8"
         :variant="ready && !episode.finished ? 'default' : 'outline'"

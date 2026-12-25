@@ -26,12 +26,17 @@
       class="overflow-x-auto rounded-md border bg-muted p-3 text-xs"
     ><code>{{ code }}</code></pre>
     <div class="flex gap-2">
-      <UIButton variant="outline" size="sm" @click="copy(code)">
-        <Icon name="i-lucide-copy" class="size-4" />
+      <UIButton variant="outline" size="sm" @click="copy(code)" icon="copy">
         {{ $t("common.copy") }}
       </UIButton>
-      <UIButton variant="ghost" size="sm" as="a" :href="url" target="_blank">
-        <Icon name="i-lucide-external-link" class="size-4" />
+      <UIButton
+        variant="ghost"
+        size="sm"
+        as="a"
+        :href="url"
+        target="_blank"
+        icon="external-link"
+      >
         {{ $t("embedCode.open") }}
       </UIButton>
     </div>

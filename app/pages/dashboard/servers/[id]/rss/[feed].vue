@@ -56,7 +56,12 @@
       </template>
 
       <FormError :text="save.error.value" />
-      <UIButton type="submit" class="self-start" :disabled="save.pending.value">
+      <UIButton
+        icon="check"
+        type="submit"
+        class="self-start"
+        :disabled="save.pending.value"
+      >
         {{ $t("common.save") }}
       </UIButton>
     </form>

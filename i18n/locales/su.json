@@ -280,6 +280,7 @@
     "roleFailed": "Proyék geus ditambahkeun, tapi role Discord teu bisa dijieun"
   },
   "bulk": {
+    "done": "Sadayana réngsé",
     "header": "Robah loba",
     "selected": "{n} dipilih",
     "all": "Pilih sadayana",

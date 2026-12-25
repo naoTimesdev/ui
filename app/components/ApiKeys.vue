@@ -1,7 +1,7 @@
 <template>
   <UIPanel :title="$t('apiKey.header')" flush>
     <template #actions>
-      <UIButton variant="outline" size="sm" @click="start">
+      <UIButton icon="plus" variant="outline" size="sm" @click="start">
         {{ $t("apiKey.add") }}
       </UIButton>
     </template>
@@ -25,6 +25,7 @@
           :run="() => remove(key.id)"
         >
           <UIButton
+            icon="trash-2"
             variant="outline"
             size="sm"
             :aria-label="$t('apiKey.removeName', { name: key.name })"
@@ -44,7 +45,7 @@
           <UIButton variant="outline" @click="isOpen = false">
             {{ $t("common.close") }}
           </UIButton>
-          <UIButton @click="copy(secret)">{{ $t("common.copy") }}</UIButton>
+          <UIButton icon="copy" @click="copy(secret)">{{ $t("common.copy") }}</UIButton>
         </div>
       </template>
       <form v-else class="flex flex-col gap-4" @submit.prevent="create.submit">

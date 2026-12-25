@@ -280,6 +280,7 @@
     "roleFailed": "Proyek ditambahkan, tetapi role Discord tidak bisa dibuat"
   },
   "bulk": {
+    "done": "Semua selesai",
     "header": "Ubah banyak",
     "selected": "{n} dipilih",
     "all": "Pilih semua",

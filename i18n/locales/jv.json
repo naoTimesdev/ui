@@ -280,6 +280,7 @@
     "roleFailed": "Proyek wis ditambahake, nanging role Discord ora bisa digawe"
   },
   "bulk": {
+    "done": "Kabeh rampung",
     "header": "Owahi akeh",
     "selected": "{n} dipilih",
     "all": "Pilih kabeh",

@@ -18,7 +18,11 @@
         ]"
         @click="toggle(role.key, finished)"
       >
-        <Icon v-if="finished" name="i-lucide-check" class="size-3.5" />
+        <Icon
+          v-if="finished"
+          name="i-lucide-check"
+          class="size-3.5 motion-safe:animate-in motion-safe:zoom-in-50"
+        />
         {{ role.key }}
         <span class="sr-only">
           {{ describe(role) }},
