@@ -348,7 +348,7 @@
     "7024": "The limit of active feeds is reached, turn off another one first",
     "132": "API key not found",
     "8001": "This news is gone",
-    "8003": "The message is still empty"
+    "8003": "The title is still empty"
   },
   "embedCode": {
     "header": "Embed code",
@@ -528,13 +528,18 @@
   },
   "news": {
     "header": "News",
+    "unread": "There is new news",
+    "all": "All news",
+    "read": "Read",
     "add": "Add news",
     "edit": "Edit news",
-    "text": "Shown at the top of the dashboard until people close it",
-    "message": "Message",
+    "date": "Release date",
+    "dateHint": "Leave empty for now, or choose a later one to schedule it",
+    "body": "Text (Markdown)",
     "link": "Link (optional)",
-    "more": "Read more",
+    "more": "Read more on {site}",
     "publish": "Publish",
+    "upcoming": "Scheduled",
     "none": "No news yet",
     "deleteTitle": "Delete this news?"
   },

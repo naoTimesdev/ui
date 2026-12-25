@@ -348,7 +348,7 @@
     "7024": "Had suapan aktif sudah dicapai, matikan yang lain dahulu",
     "132": "Kunci API tidak ditemui",
     "8001": "Berita ini sudah tiada",
-    "8003": "Berita ini masih kosong"
+    "8003": "Tajuknya masih kosong"
   },
   "embedCode": {
     "header": "Kod benaman",
@@ -528,13 +528,18 @@
   },
   "news": {
     "header": "Berita",
+    "unread": "Ada berita baharu",
+    "all": "Semua berita",
+    "read": "Baca",
     "add": "Tambah berita",
     "edit": "Ubah berita",
-    "text": "Dipaparkan di atas papan pemuka semua orang sehingga mereka menutupnya",
-    "message": "Kandungan",
+    "date": "Tarikh keluaran",
+    "dateHint": "Kosongkan untuk sekarang, atau pilih kemudian untuk menjadualkan",
+    "body": "Kandungan (Markdown)",
     "link": "Pautan (pilihan)",
-    "more": "Selanjutnya",
+    "more": "Selanjutnya di {site}",
     "publish": "Terbitkan",
+    "upcoming": "Dijadualkan",
     "none": "Belum ada berita",
     "deleteTitle": "Padam berita ini?"
   },

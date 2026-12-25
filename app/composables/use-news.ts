@@ -1,12 +1,30 @@
-/** What the admins wrote, the newest first */
+/** The titles of the latest news, and if there are any that this person has not seen */
 export function useNews() {
   const auth = useAuth();
-  const news = useState<News[] | undefined>("news", () => shallowRef());
+  const latest = useState<NewsTitle[]>("news", () => shallowRef([]));
+  // The date of the newest one that was seen
+  const seen = useLocalStorage("naotimesui.news-seen", "", {
+    writeDefaults: false,
+  });
+
+  const unread = computed(() => {
+    const [newest] = latest.value;
+
+    // Without a valid date nothing was seen yet
+    return newest && !(Date.parse(seen.value) >= Date.parse(newest.publishedAt))
+      ? newest
+      : undefined;
+  });
 
   async function load() {
-    // shortcut: all of them at once, add pages if there are ever more than 100
-    news.value = (await auth.request(NewsQuery)).news;
+    latest.value = (await auth.request(LatestNewsQuery)).news;
   }
 
-  return { news, load };
+  function markSeen() {
+    if (unread.value) {
+      seen.value = unread.value.publishedAt;
+    }
+  }
+
+  return { latest, unread, load, markSeen };
 }

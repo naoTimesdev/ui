@@ -348,7 +348,7 @@
     "7024": "Wates eupan aktif geus kahontal, pareuman heula nu séjén",
     "132": "Konci API teu kapanggih",
     "8001": "Warta ieu geus euweuh",
-    "8003": "Wartana kosong kénéh"
+    "8003": "Judulna kosong kénéh"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -528,13 +528,18 @@
   },
   "news": {
     "header": "Warta",
+    "unread": "Aya warta anyar",
+    "all": "Sadaya warta",
+    "read": "Baca",
     "add": "Tambah warta",
     "edit": "Robah warta",
-    "text": "Némbongan di luhur dasbor sadaya jalma nepi ka ditutup",
-    "message": "Eusi",
+    "date": "Tanggal rilis",
+    "dateHint": "Kosongkeun pikeun ayeuna, atawa pilih engké pikeun ngajadwalkeun",
+    "body": "Eusi (Markdown)",
     "link": "Tautan (opsional)",
-    "more": "Salengkepna",
+    "more": "Salengkepna di {site}",
     "publish": "Terbitkeun",
+    "upcoming": "Dijadwalkeun",
     "none": "Can aya warta",
     "deleteTitle": "Hapus warta ieu?"
   },

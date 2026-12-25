@@ -72,15 +72,20 @@
         </NuxtLink>
       </div>
       <div class="ms-auto flex items-center gap-2">
+        <div v-if="auth.user" class="hidden sm:block"><NewsMenu /></div>
         <DarkToggle />
         <UIDropdownMenu v-if="auth.user">
           <UIDropdownMenuTrigger as-child>
             <button
               type="button"
-              class="rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden"
+              class="relative rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden"
               :aria-label="$t('nav.account')"
             >
               <NameAvatar :name="auth.user.username" :image="auth.user.avatar" />
+              <span
+                v-if="news.unread.value"
+                class="absolute end-0 top-0 size-2.5 rounded-full border-2 border-card bg-primary sm:hidden"
+              />
             </button>
           </UIDropdownMenuTrigger>
           <UIDropdownMenuContent align="end" class="w-64">
@@ -106,12 +111,14 @@
               <Icon name="i-lucide-users" class="size-4" />
               {{ $t("nav.users") }}
             </UIDropdownMenuItem>
-            <UIDropdownMenuItem
-              v-if="auth.user.kind !== 'USER'"
-              @select="navigateTo('/dashboard/news')"
-            >
+            <!-- Next to this menu on a wider screen -->
+            <UIDropdownMenuItem class="sm:hidden" @select="navigateTo('/dashboard/news')">
               <Icon name="i-lucide-megaphone" class="size-4" />
               {{ $t("news.header") }}
+              <span
+                v-if="news.unread.value"
+                class="ms-auto size-2 rounded-full bg-primary"
+              />
             </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="navigateTo('/dashboard/changelog')">
               <Icon name="i-lucide-sparkles" class="size-4" />
@@ -149,18 +156,6 @@
       {{ $t("discord.reconnect") }}
     </button>
   </PageBar>
-  <PageBar v-if="latestNews" class="bg-muted" @close="seenNews = latestNews.id">
-    <span>{{ latestNews.message }}</span>
-    <a
-      v-if="latestNews.link"
-      :href="latestNews.link"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="font-semibold underline underline-offset-4"
-    >
-      {{ $t("news.more") }}
-    </a>
-  </PageBar>
   <div class="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
     <slot />
   </div>
@@ -176,12 +171,7 @@ const { t } = useI18n();
 const route = useRoute();
 const connect = useDiscordConnect();
 const isLater = useSessionStorage("naotimesui.reconnect-later", false);
-const { news, load: loadNews } = useNews();
-const seenNews = useLocalStorage("naotimesui.news-seen", "");
-/** The newest one, until it is closed. Newer IDs sort after older ones. */
-const latestNews = computed(() =>
-  news.value?.[0] && news.value[0].id > seenNews.value ? news.value[0] : undefined,
-);
+const news = useNews();
 const tabs = computed(() => {
   const settings = `/dashboard/servers/${servers.active?.id}`;
 
@@ -230,6 +220,6 @@ function toProjects() {
 onMounted(() => {
   servers.load().catch(fail);
   // Nobody misses them if they cannot be loaded
-  loadNews().catch(() => undefined);
+  news.load().catch(() => undefined);
 });
 </script>

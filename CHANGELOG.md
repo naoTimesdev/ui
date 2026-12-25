@@ -15,6 +15,7 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 🤝 Undang peladen lain untuk kolaborasi dengan mencari namanya, tanpa kode
 - 📰 Pratinjau umpan RSS sebelum ditambahkan, seperti yang akan tampil di Discord
 - 🔐 Hak akses untuk setiap anggota, dan kunci API untuk program lain
+- 📢 Berita naoTimes langsung di dasbor
 - 🌏 Tampilan baru dalam tujuh bahasa, dengan mode terang dan gelap
 
 ## 1.4.1

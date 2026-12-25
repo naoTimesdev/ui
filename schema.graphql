@@ -1547,16 +1547,12 @@ type MutationRoot {
 	"""
 	createNews(
 		"""
-		What happened
+		The news
 		"""
-		message: String!,
-		"""
-		Where to read more
-		"""
-		link: String
+		input: NewsInputGQL!
 	): NewsGQL!
 	"""
-	Replace the message and the link of news, without a link it has none afterwards
+	Replace news, without a link it has none afterwards. The date stays if there is no new one.
 	"""
 	updateNews(
 		"""
@@ -1564,13 +1560,9 @@ type MutationRoot {
 		"""
 		id: UlidGQL!,
 		"""
-		What happened
+		The news
 		"""
-		message: String!,
-		"""
-		Where to read more
-		"""
-		link: String
+		input: NewsInputGQL!
 	): NewsGQL!
 	"""
 	Delete news
@@ -1619,17 +1611,25 @@ Something that everyone who uses the dashboard should know
 """
 type NewsGQL {
 	"""
-	The ID, newer ones sort after older ones
+	The ID
 	"""
 	id: UlidGQL!
 	"""
-	What happened
+	The title
 	"""
-	message: String!
+	title: String!
+	"""
+	The text, in Markdown. It can be empty.
+	"""
+	body: String!
 	"""
 	Where to read more
 	"""
 	link: String
+	"""
+	The release date, only admins can see it before this
+	"""
+	publishedAt: DateTimeGQL!
 	"""
 	When it was written
 	"""
@@ -1638,6 +1638,28 @@ type NewsGQL {
 	When it was changed last
 	"""
 	updated: DateTimeGQL!
+}
+
+"""
+The content of news
+"""
+input NewsInputGQL {
+	"""
+	The title
+	"""
+	title: String!
+	"""
+	The text, in Markdown
+	"""
+	body: String! = ""
+	"""
+	Where to read more
+	"""
+	link: String
+	"""
+	The release date, now if there is none. Nobody but admins can see it before this.
+	"""
+	publishedAt: DateTimeGQL
 }
 
 """
@@ -2853,7 +2875,11 @@ type QueryRoot {
 		"""
 		The number of news to return
 		"""
-		limit: Int! = 20
+		limit: Int! = 20,
+		"""
+		Also those that are not released yet, this only works if you're an Admin
+		"""
+		upcoming: Boolean! = false
 	): [NewsGQL!]!
 	"""
 	Do a external searvice metadata search

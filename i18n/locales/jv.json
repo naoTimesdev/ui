@@ -348,7 +348,7 @@
     "7024": "Wates umpan aktif wis tekan, patenana liyane dhisik",
     "132": "Kunci API ora ditemokake",
     "8001": "Warta iki wis ora ana",
-    "8003": "Wartane isih kosong"
+    "8003": "Judhule isih kosong"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -528,13 +528,18 @@
   },
   "news": {
     "header": "Warta",
+    "unread": "Ana warta anyar",
+    "all": "Kabeh warta",
+    "read": "Waca",
     "add": "Tambah warta",
     "edit": "Owahi warta",
-    "text": "Katon ing ndhuwur dasbor kabeh wong nganti ditutup",
-    "message": "Isi",
+    "date": "Tanggal rilis",
+    "dateHint": "Kosongna kanggo saiki, utawa pilih mengko kanggo njadwalake",
+    "body": "Isi (Markdown)",
     "link": "Tautan (opsional)",
-    "more": "Sabanjure",
+    "more": "Sabanjure ing {site}",
     "publish": "Terbitake",
+    "upcoming": "Kajadwal",
     "none": "Durung ana warta",
     "deleteTitle": "Busak warta iki?"
   },

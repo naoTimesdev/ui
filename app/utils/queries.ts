@@ -1138,35 +1138,48 @@ export const StatusQuery = graphql(`
 `);
 export type StatusProject = ResultOf<typeof StatusQuery>["projects"]["nodes"][number];
 
-const News = graphql(`
-  fragment News on NewsGQL {
+const NewsTitle = graphql(`
+  fragment NewsTitle on NewsGQL {
     id
-    message
-    link
-    created
+    title
+    publishedAt
   }
 `);
-export type News = ResultOf<typeof News>;
-export const NewsQuery = graphql(
+export type NewsTitle = ResultOf<typeof NewsTitle>;
+export const LatestNewsQuery = graphql(
   `
-    query News {
-      news(limit: 100) {
-        ...News
+    query LatestNews {
+      news(limit: 5) {
+        ...NewsTitle
       }
     }
   `,
-  [News],
+  [NewsTitle],
 );
+// With those that only admins can see yet
+export const NewsQuery = graphql(
+  `
+    query News {
+      news(limit: 100, upcoming: true) {
+        ...NewsTitle
+        body
+        link
+      }
+    }
+  `,
+  [NewsTitle],
+);
+export type News = ResultOf<typeof NewsQuery>["news"][number];
 export const CreateNewsMutation = graphql(`
-  mutation CreateNews($message: String!, $link: String) {
-    createNews(message: $message, link: $link) {
+  mutation CreateNews($input: NewsInputGQL!) {
+    saved: createNews(input: $input) {
       id
     }
   }
 `);
 export const UpdateNewsMutation = graphql(`
-  mutation UpdateNews($id: UlidGQL!, $message: String!, $link: String) {
-    updateNews(id: $id, message: $message, link: $link) {
+  mutation UpdateNews($id: UlidGQL!, $input: NewsInputGQL!) {
+    saved: updateNews(id: $id, input: $input) {
       id
     }
   }

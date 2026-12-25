@@ -348,7 +348,7 @@
     "7024": "Batas umpan aktif sudah tercapai, matikan yang lain dulu",
     "132": "Kunci API tidak ditemukan",
     "8001": "Berita ini sudah tidak ada",
-    "8003": "Beritanya masih kosong"
+    "8003": "Judulnya masih kosong"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -528,13 +528,18 @@
   },
   "news": {
     "header": "Berita",
+    "unread": "Ada berita baru",
+    "all": "Semua berita",
+    "read": "Baca",
     "add": "Tambah berita",
     "edit": "Ubah berita",
-    "text": "Tampil di atas dasbor semua orang sampai mereka menutupnya",
-    "message": "Isi",
+    "date": "Tanggal rilis",
+    "dateHint": "Kosongkan untuk sekarang, atau pilih nanti untuk menjadwalkan",
+    "body": "Isi (Markdown)",
     "link": "Tautan (opsional)",
-    "more": "Selengkapnya",
+    "more": "Selengkapnya di {site}",
     "publish": "Terbitkan",
+    "upcoming": "Terjadwal",
     "none": "Belum ada berita",
     "deleteTitle": "Hapus berita ini?"
   },

@@ -1,5 +1,6 @@
 <template>
   <h1 class="sr-only">{{ $t("nav.projects") }}</h1>
+  <NewsUnread />
   <CollabInvites @accepted="refresh" />
   <ProjectStats ref="stats" />
   <div class="flex items-center gap-3">
