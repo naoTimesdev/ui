@@ -259,6 +259,17 @@ export const ServersQuery = graphql(`
   }
 `);
 export type UserServer = ResultOf<typeof ServersQuery>["servers"]["nodes"][number];
+export const DiscordGuildsQuery = graphql(`
+  query DiscordGuilds {
+    discordGuilds {
+      id
+      name
+      icon
+      registered
+    }
+  }
+`);
+export type DiscordGuild = ResultOf<typeof DiscordGuildsQuery>["discordGuilds"][number];
 export const CreateServerMutation = graphql(`
   mutation CreateServer($input: ServerCreateInputGQL!) {
     createServer(input: $input) {

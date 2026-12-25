@@ -127,7 +127,8 @@
     "retry": "Coba lagi",
     "remove": "Hapus",
     "language": "Bahasa",
-    "theme": "Ganti tema terang/gelap"
+    "theme": "Ganti tema terang/gelap",
+    "loading": "Memuat"
   },
   "register": {
     "header": "Buat akun",
@@ -182,9 +183,12 @@
   },
   "server": {
     "add": "Tambah peladen",
+    "connect": "Pilih dari Discord",
+    "none": "Tidak ada server Discord milikmu",
+    "registered": "Sudah ditambahkan",
+    "addName": "Tambah {name}",
+    "withoutDiscord": "Tambah tanpa Discord",
     "name": "Nama",
-    "discord": "ID server Discord (opsional)",
-    "discordHint": "Hanya pemilik server Discord yang bisa menghubungkannya",
     "submit": "Tambah"
   },
   "project": {

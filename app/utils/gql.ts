@@ -11,6 +11,7 @@ export const graphql = initGraphQLTada<{
 /** The codes of the server that the UI treats in a special way */
 export const ErrorCode = {
   Unauthorized: 101,
+  DiscordLoginNeeded: 1027,
 } as const;
 
 /** An error from the API, or a server that could not be reached if there is no code */

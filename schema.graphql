@@ -432,6 +432,28 @@ type DefaultRolesGQL {
 }
 
 """
+A Discord server that the user owns
+"""
+type DiscordGuildGQL {
+	"""
+	The ID of the Discord server
+	"""
+	id: String!
+	"""
+	The name of the Discord server
+	"""
+	name: String!
+	"""
+	The address of the icon
+	"""
+	icon: String
+	"""
+	If it has a server here already
+	"""
+	registered: Boolean!
+}
+
+"""
 A Discord user that is connected to an account
 """
 type DiscordUserGQL {
@@ -2474,6 +2496,10 @@ type QueryRoot {
 	Get current authenticated user
 	"""
 	current: UserSessionGQL!
+	"""
+	The Discord servers that the authenticated user owns, these can be added here
+	"""
+	discordGuilds: [DiscordGuildGQL!]!
 	"""
 	Get authenticated user associated servers
 	"""

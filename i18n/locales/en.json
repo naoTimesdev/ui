@@ -127,7 +127,8 @@
     "retry": "Try again",
     "remove": "Remove",
     "language": "Language",
-    "theme": "Switch between light and dark"
+    "theme": "Switch between light and dark",
+    "loading": "Loading"
   },
   "register": {
     "header": "Create account",
@@ -182,9 +183,12 @@
   },
   "server": {
     "add": "Add server",
+    "connect": "Choose from Discord",
+    "none": "You do not own any Discord server",
+    "registered": "Already added",
+    "addName": "Add {name}",
+    "withoutDiscord": "Add without Discord",
     "name": "Name",
-    "discord": "Discord server ID (optional)",
-    "discordHint": "Only the owner of the Discord server can link it",
     "submit": "Add"
   },
   "project": {
