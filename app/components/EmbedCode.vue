@@ -43,7 +43,7 @@
         variant="ghost"
         size="sm"
         as="a"
-        href="https://naoti.me/docs/integrasi/website/#mengatur-ukuran-iframe"
+        href="https://naoti.me/docs/integrasi/website#mengatur-ulang-tanpa-mengubah-url"
         target="_blank"
         icon="book-open"
       >
