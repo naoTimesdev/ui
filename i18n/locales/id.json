@@ -205,7 +205,8 @@
     "unlinkText": "Perintah bot dan pengumuman di sana akan berhenti berfungsi.",
     "delete": "Hapus peladen",
     "deleteTitle": "Hapus {name}?",
-    "deleteText": "Semua proyek, umpan RSS, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan."
+    "deleteText": "Semua proyek, umpan RSS, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan.",
+    "id": "ID naoTimes"
   },
   "project": {
     "search": "Cari judul",
@@ -296,7 +297,12 @@
     "6012": "VNDB tidak menjawab dengan benar, coba lagi nanti",
     "6030": "Jumlah episodenya belum diketahui",
     "6031": "Tanggal tayangnya belum lengkap",
-    "6032": "Tanggal tayangnya belum diketahui"
+    "6032": "Tanggal tayangnya belum diketahui",
+    "4001": "Kolaborasi ini sudah berakhir",
+    "4002": "Peladen ini sudah mengerjakannya dalam kolaborasi",
+    "5001": "Undangan ini sudah tidak ada",
+    "5002": "Peladen ini sudah diundang",
+    "3001": "Proyek tidak ditemukan"
   },
   "embedCode": {
     "header": "Kode sematan",
@@ -375,5 +381,23 @@
     "addRole": "Tambah tugas",
     "key": "Singkatan",
     "keyHint": "Contoh: TL"
+  },
+  "collab": {
+    "header": "Kolaborasi",
+    "waiting": "{server} (menunggu jawaban)",
+    "retract": "Batalkan",
+    "serverId": "ID peladen",
+    "serverIdHint": "ID server Discord-nya, atau ID naoTimes dari halaman pengaturannya",
+    "found": "Undang {server}?",
+    "find": "Cari",
+    "invite": "Undang",
+    "leave": "Keluar dari kolaborasi",
+    "leaveTitle": "Keluar dari kolaborasi?",
+    "leaveText": "Proyek ini tetap ada, tapi progresnya tidak lagi sama dengan peladen lain.",
+    "incoming": "{source} mengajak {target} mengerjakan {title}",
+    "links": "Digabung dengan proyekmu {title}, progresnya menjadi sama",
+    "copies": "Proyeknya akan ditambahkan ke peladenmu",
+    "accept": "Terima",
+    "deny": "Tolak"
   }
 }

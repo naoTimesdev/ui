@@ -555,6 +555,7 @@ const ProjectDetail = graphql(
         ...Episode
       }
       collaboration {
+        id
         servers {
           id
           name
@@ -693,6 +694,85 @@ export const UpdateProgressMutation = graphql(
   `,
   [Episode],
 );
+
+// Collaborations
+export const InvitesQuery = graphql(`
+  query Invites($ids: [UlidGQL!]!) {
+    servers(ids: $ids, perPage: 100) {
+      nodes {
+        id
+        collaborationInvites {
+          id
+          source {
+            server {
+              id
+              name
+            }
+            project {
+              id
+              title
+            }
+          }
+          target {
+            server {
+              id
+              name
+            }
+            project {
+              title
+            }
+          }
+        }
+      }
+    }
+  }
+`);
+export type Invite = ResultOf<
+  typeof InvitesQuery
+>["servers"]["nodes"][number]["collaborationInvites"][number];
+export const FindServerQuery = graphql(`
+  query FindServer($id: String!) {
+    findServer(id: $id) {
+      id
+      name
+    }
+  }
+`);
+export const InviteMutation = graphql(`
+  mutation Invite($input: CollaborationRequestInputGQL!) {
+    collaborateProjects(input: $input) {
+      id
+    }
+  }
+`);
+export const RetractInviteMutation = graphql(`
+  mutation RetractInvite($id: UlidGQL!) {
+    collaborateRetract(id: $id) {
+      success
+    }
+  }
+`);
+export const AcceptInviteMutation = graphql(`
+  mutation AcceptInvite($id: UlidGQL!) {
+    collaborateAccept(id: $id) {
+      id
+    }
+  }
+`);
+export const DenyInviteMutation = graphql(`
+  mutation DenyInvite($id: UlidGQL!) {
+    collaborateDeny(id: $id) {
+      success
+    }
+  }
+`);
+export const LeaveCollabMutation = graphql(`
+  mutation LeaveCollab($id: UlidGQL!, $project: UlidGQL!) {
+    collaborateDelete(id: $id, target: $project) {
+      success
+    }
+  }
+`);
 
 // Embed
 export const EmbedServerQuery = graphql(`

@@ -23,7 +23,7 @@
           </template>
         </p>
         <p v-if="partners.length" class="text-sm text-muted-foreground">
-          {{ $t("embed.card.collabWith", [partners.join(", ")]) }}
+          {{ $t("embed.card.collabWith", [partners.map(({ name }) => name).join(", ")]) }}
         </p>
         <div v-if="servers.canChangeStatus(project)" class="mt-2 flex flex-wrap gap-2">
           <UISelect
@@ -43,6 +43,17 @@
           >
             <UIButton size="sm" variant="outline">{{ $t("common.edit") }}</UIButton>
           </ProjectEditDialog>
+          <CollabDialog
+            v-if="
+              servers.canManage(project) &&
+              servers.isAtLeast(project.creator.id, 'MANAGER')
+            "
+            :project
+            :partners
+            @change="load"
+          >
+            <UIButton size="sm" variant="outline">{{ $t("collab.header") }}</UIButton>
+          </CollabDialog>
           <ConfirmDialog
             v-if="servers.isAtLeast(project.creator.id, 'MANAGER')"
             :title="$t('project.deleteTitle', { title: project.title })"
@@ -152,9 +163,9 @@ const open = computed(() => project.value?.progress.filter((e) => !e.finished) ?
 const released = computed(() => project.value?.progress.filter((e) => e.finished) ?? []);
 const partners = computed(
   () =>
-    project.value?.collaboration?.servers
-      .filter((server) => server.id !== project.value?.creator.id)
-      .map((server) => server.name) ?? [],
+    project.value?.collaboration?.servers.filter(
+      ({ id: server }) => server !== project.value?.creator.id,
+    ) ?? [],
 );
 
 async function load() {

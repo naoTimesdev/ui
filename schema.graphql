@@ -368,8 +368,8 @@ input CollaborationRequestInputGQL {
 	"""
 	The target project request
 	
-	If not provided, this will duplicate the original
-	project information into this server
+	If not provided, this is the one for the same series. Without any, accepting
+	this will duplicate the original project information into the target server
 	"""
 	targetProject: UlidGQL
 	"""
@@ -2520,6 +2520,10 @@ type QueryRoot {
 	"""
 	discordGuilds: [DiscordGuildGQL!]!
 	"""
+	Find any server by its ID, or by the ID of its Discord server
+	"""
+	findServer(id: String!): ServerPreviewGQL
+	"""
 	Get authenticated user associated servers
 	"""
 	servers(
@@ -3369,6 +3373,24 @@ type ServerPremiumGQL {
 	The server premium updated at
 	"""
 	updated: DateTimeGQL!
+}
+
+"""
+What everyone may know about a server, to invite it
+"""
+type ServerPreviewGQL {
+	"""
+	The server's ID
+	"""
+	id: UlidGQL!
+	"""
+	The server's name
+	"""
+	name: String!
+	"""
+	The server's avatar
+	"""
+	avatar: ImageMetadataGQL
 }
 
 """

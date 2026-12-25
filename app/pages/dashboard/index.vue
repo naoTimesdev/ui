@@ -1,4 +1,5 @@
 <template>
+  <CollabInvites @accepted="load()" />
   <div class="flex items-center gap-3">
     <UIInput
       v-model="search"

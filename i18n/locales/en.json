@@ -205,7 +205,8 @@
     "unlinkText": "Commands of the bot and announcements will stop working there.",
     "delete": "Delete server",
     "deleteTitle": "Delete {name}?",
-    "deleteText": "All of its projects, RSS feeds and collaborations are deleted too. This cannot be undone."
+    "deleteText": "All of its projects, RSS feeds and collaborations are deleted too. This cannot be undone.",
+    "id": "naoTimes ID"
   },
   "project": {
     "search": "Search titles",
@@ -296,7 +297,12 @@
     "6012": "VNDB did not answer properly, try again later",
     "6030": "The number of episodes is not known yet",
     "6031": "The date is not complete yet",
-    "6032": "The date is not known yet"
+    "6032": "The date is not known yet",
+    "4001": "This collaboration has ended",
+    "4002": "This server already works on it in a collaboration",
+    "5001": "This invite is gone",
+    "5002": "This server is invited already",
+    "3001": "Project not found"
   },
   "embedCode": {
     "header": "Embed code",
@@ -375,5 +381,23 @@
     "addRole": "Add a role",
     "key": "Abbreviation",
     "keyHint": "For example: TL"
+  },
+  "collab": {
+    "header": "Collaboration",
+    "waiting": "{server} (waiting for an answer)",
+    "retract": "Retract",
+    "serverId": "Server ID",
+    "serverIdHint": "The ID of their Discord server, or their naoTimes ID from the settings page",
+    "found": "Invite {server}?",
+    "find": "Find",
+    "invite": "Invite",
+    "leave": "Leave the collaboration",
+    "leaveTitle": "Leave the collaboration?",
+    "leaveText": "This project stays, but its progress is no longer shared with the other servers.",
+    "incoming": "{source} invites {target} to work on {title}",
+    "links": "Joined with your project {title}, their progress will be shared",
+    "copies": "The project will be added to your server",
+    "accept": "Accept",
+    "deny": "Decline"
   }
 }

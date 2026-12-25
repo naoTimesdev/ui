@@ -1,6 +1,11 @@
 <template>
   <template v-if="server">
-    <h1 class="text-xl font-semibold wrap-anywhere">{{ server.name }}</h1>
+    <div>
+      <h1 class="text-xl font-semibold wrap-anywhere">{{ server.name }}</h1>
+      <p class="text-xs text-muted-foreground">
+        {{ $t("server.id") }}: <span class="select-all">{{ server.id }}</span>
+      </p>
+    </div>
 
     <div class="grid gap-x-12 gap-y-10 lg:grid-cols-2">
       <div v-if="canEdit" class="flex flex-col gap-10">
