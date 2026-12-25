@@ -8,7 +8,7 @@
       <p class="relative text-sm text-muted-foreground">
         © {{ romanizeNumber(new Date().getFullYear()) }} naoTimes ·
         <a
-          href="https://github.com/naoTimesdev/ui"
+          href="https://github.com/naoTimesdev"
           class="underline-offset-4 hover:underline"
           >{{ $t("app.source") }}</a
         >

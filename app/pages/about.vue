@@ -55,7 +55,7 @@ const { t } = useI18n();
 const links = computed(() => [
   {
     name: t("app.source"),
-    url: "https://github.com/naoTimesdev/ui",
+    url: "https://github.com/naoTimesdev",
     icon: "i-lucide-code-xml",
   },
   { name: t("about.docs"), url: "https://naoti.me/docs", icon: "i-lucide-book-open" },
