@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2 rounded-md border p-4 text-sm wrap-anywhere">
-    <p v-if="message.trim()" class="whitespace-pre-wrap">{{ message }}</p>
+    <DiscordText v-if="message.trim()" :text="message.slice(0, 2000)" />
     <div
       v-if="embed"
       class="flex max-w-lg flex-col gap-2 rounded-sm border border-l-4 bg-muted p-3"
@@ -18,19 +18,18 @@
             />
             {{ embed.author }}
           </p>
-          <p
+          <div
             v-if="embed.title"
             class="font-semibold"
             :class="{ 'text-blue-700 dark:text-blue-400': embed.url }"
           >
-            {{ embed.title }}
-          </p>
-          <p
+            <DiscordText :text="embed.title.slice(0, 256)" />
+          </div>
+          <DiscordText
             v-if="embed.description"
-            class="max-h-72 overflow-y-auto whitespace-pre-wrap"
-          >
-            {{ embed.description }}
-          </p>
+            class="max-h-72 overflow-y-auto"
+            :text="embed.description.slice(0, 4096)"
+          />
         </div>
         <img
           v-if="isWeb(embed.thumbnail)"
@@ -65,6 +64,7 @@
 </template>
 
 <script setup lang="ts">
+// Cut where the bot cuts it, Discord refuses anything longer
 const { color, time } = defineProps<{
   message: string;
   embed?: FeedEmbedText;
