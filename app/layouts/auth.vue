@@ -19,6 +19,13 @@
         <slot />
       </div>
       <div class="mt-8 flex items-center gap-4">
+        <NuxtLink
+          v-if="$route.path !== '/about'"
+          to="/about"
+          class="text-sm underline-offset-4 hover:underline"
+        >
+          {{ $t("about.header") }}
+        </NuxtLink>
         <LangSelect />
         <DarkToggle />
       </div>

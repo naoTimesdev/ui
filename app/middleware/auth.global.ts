@@ -1,9 +1,16 @@
 // Pages for people without a session. Everyone can open the ones with a link from an email
 const GUEST = ["/", "/register", "/forgot-password"];
-const ANYONE = ["/embed", "/callback/discord", "/reset-password", "/verify-email"];
+const ANYONE = [
+  "/about",
+  "/embed",
+  "/callback/discord",
+  "/reset-password",
+  "/verify-email",
+];
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  if (import.meta.server || ANYONE.includes(to.path)) {
+  // Without a match there is no such page, that is not a reason to log in
+  if (import.meta.server || to.matched.length === 0 || ANYONE.includes(to.path)) {
     return;
   }
 
