@@ -35,7 +35,9 @@ export function useProgress(
     last = last.then(() => send({ number, statuses: [{ role, finished }] }));
   }
 
-  async function release(number: number, finished: boolean) {
+  async function release(episode: Episode, finished: boolean) {
+    const { number } = episode;
+
     if (pending.value) {
       return;
     }
@@ -49,10 +51,11 @@ export function useProgress(
 
     if (done) {
       const text = finished ? "progress.released" : "progress.unreleased";
+      const title = isSingle(project.value)
+        ? project.value.title
+        : `${project.value.title} ${entryName(episode)}`;
 
-      tell(t(text, { title: project.value.title, n: number }), () =>
-        send({ number, finished: !finished }),
-      );
+      tell(t(text, { title }), () => send({ number, finished: !finished }));
     }
   }
 

@@ -16,9 +16,7 @@
           required
         />
       </div>
-      <UIField :label="$t('project.aliases')" :hint="$t('project.aliasesHint')">
-        <UITextarea v-model="aliases" rows="4" />
-      </UIField>
+      <AliasInputs v-model="aliases" />
       <FormError :text="error" />
       <DialogActions :pending @cancel="open = false" />
     </form>
@@ -32,7 +30,7 @@ const emit = defineEmits<{ change: [project: ProjectDetail] }>();
 const auth = useAuth();
 const open = ref(false);
 const title = ref("");
-const aliases = ref("");
+const aliases = ref<{ id: number; name: string }[]>([]);
 const poster = shallowRef<File>();
 
 const { pending, error, submit } = useSubmit(async () => {
@@ -40,10 +38,7 @@ const { pending, error, submit } = useSubmit(async () => {
     id: project.id,
     input: {
       title: title.value.trim(),
-      aliases: aliases.value
-        .split("\n")
-        .map((alias) => alias.trim())
-        .filter(Boolean),
+      aliases: [...new Set(aliases.value.map(({ name }) => name.trim()))],
       poster: poster.value,
     },
   });
@@ -55,7 +50,7 @@ const { pending, error, submit } = useSubmit(async () => {
 watch(open, () => {
   error.value = undefined;
   title.value = project.title;
-  aliases.value = project.aliases.join("\n");
+  aliases.value = project.aliases.map((name, id) => ({ id, name }));
   poster.value = undefined;
 });
 </script>

@@ -1,7 +1,7 @@
 <template>
   <UIDialog v-model:open="open" :title="$t('collab.header')">
     <template #trigger><slot /></template>
-    <ul v-if="partners.length || sent.length" class="flex flex-col text-sm">
+    <ul v-if="partners.length || sent.length" class="flex flex-col border-b text-sm">
       <li v-for="partner in partners" :key="partner.id" class="border-t py-3">
         {{ partner.name }}
       </li>
@@ -16,48 +16,69 @@
         <UIButton
           size="sm"
           variant="ghost"
-          :disabled="retract.pending.value"
-          @click="retractInvite(invite.id)"
+          :disabled="pending"
+          @click="run(RetractInviteMutation, { id: invite.id })"
         >
           {{ $t("collab.retract") }}
         </UIButton>
       </li>
     </ul>
-    <FormError :text="retract.error.value" />
 
-    <form class="flex flex-col gap-4" @submit.prevent="invite.submit">
-      <UIField
-        v-model="serverId"
-        :label="$t('collab.serverId')"
-        :hint="$t('collab.serverIdHint')"
+    <UIField :label="$t('collab.inviteServer')">
+      <UIInput
+        v-model="search"
+        type="search"
         autocomplete="off"
-        required
+        :placeholder="$t('collab.search')"
       />
-      <p v-if="found" class="text-sm" role="status">
-        {{ $t("collab.found", { server: found.name }) }}
-      </p>
-      <FormError :text="invite.error.value" />
-      <DialogActions
-        :pending="invite.pending.value"
-        :action="$t(found ? 'collab.invite' : 'collab.find')"
-        @cancel="open = false"
+    </UIField>
+    <ul v-if="found" class="flex flex-col" :aria-busy="isSearching">
+      <li
+        v-for="server in found"
+        :key="server.id"
+        class="flex items-center gap-3 border-t py-2 text-sm"
       >
-        <ConfirmDialog
-          v-if="project.collaboration"
-          :title="$t('collab.leaveTitle')"
-          :text="$t('collab.leaveText')"
-          :action="$t('collab.leave')"
-          :run="leave"
+        <UIAvatar class="size-8 rounded-md">
+          <UIAvatarImage v-if="server.avatar" :src="imageUrl(server.avatar.url)" alt="" />
+          <UIAvatarFallback>{{ initials(server.name) }}</UIAvatarFallback>
+        </UIAvatar>
+        <span class="min-w-0 grow wrap-anywhere">{{ server.name }}</span>
+        <UIButton
+          size="sm"
+          variant="outline"
+          :disabled="pending"
+          :aria-label="$t('collab.inviteName', { name: server.name })"
+          @click="
+            run(InviteMutation, {
+              input: { project: project.id, targetServer: server.id },
+            })
+          "
         >
-          <UIButton variant="ghost" class="mr-auto">{{ $t("collab.leave") }}</UIButton>
-        </ConfirmDialog>
-      </DialogActions>
-    </form>
+          {{ $t("collab.invite") }}
+        </UIButton>
+      </li>
+      <li v-if="found.length === 0" class="py-2 text-sm">
+        {{ $t("project.nothingFound") }}
+      </li>
+    </ul>
+    <FormError :text="error" />
+
+    <ConfirmDialog
+      v-if="project.collaboration"
+      :title="$t('collab.leaveTitle')"
+      :text="$t('collab.leaveText')"
+      :action="$t('collab.leave')"
+      :run="leave"
+    >
+      <UIButton variant="ghost" class="self-start">{{ $t("collab.leave") }}</UIButton>
+    </ConfirmDialog>
   </UIDialog>
 </template>
 
 <script setup lang="ts">
-const { project } = defineProps<{
+import type { TadaDocumentNode } from "gql.tada";
+
+const { project, partners } = defineProps<{
   project: ProjectDetail;
   /** The other servers in it */
   partners: { id: string; name: string }[];
@@ -66,11 +87,26 @@ const emit = defineEmits<{ change: [] }>();
 
 const { t } = useI18n();
 const auth = useAuth();
-const { tell, fail } = useNotice();
+const { tell, errorText } = useNotice();
 const open = ref(false);
 const sent = shallowRef<Invite[]>([]);
-const serverId = ref("");
-const found = shallowRef<{ id: string; name: string }>();
+const search = ref("");
+const results = shallowRef<ServerPreview[]>();
+const isSearching = ref(false);
+const pending = ref(false);
+const error = ref<string>();
+let latest = 0;
+
+/** Without the ones that take part or are invited already */
+const found = computed(() => {
+  const known = new Set([
+    project.creator.id,
+    ...partners.map(({ id }) => id),
+    ...sent.value.map(({ target }) => target.server.id),
+  ]);
+
+  return results.value?.filter(({ id }) => !known.has(id));
+});
 
 async function load() {
   const { servers } = await auth.request(InvitesQuery, { ids: [project.creator.id] });
@@ -79,36 +115,49 @@ async function load() {
   sent.value = invites.filter(({ source }) => source.project.id === project.id);
 }
 
-// First show who it is, so that nobody invites a stranger because of a typo
-const invite = useSubmit(async () => {
-  if (!found.value) {
-    const { findServer } = await auth.request(FindServerQuery, { id: serverId.value });
+async function find() {
+  const query = search.value.trim();
+  const current = ++latest;
 
-    if (!findServer) {
-      throw new Error(t("errors.2001"));
-    }
+  error.value = undefined;
 
-    found.value = findServer;
+  if (!query) {
+    results.value = undefined;
 
     return;
   }
 
-  await auth.request(InviteMutation, {
-    input: { project: project.id, targetServer: found.value.id },
-  });
-  serverId.value = "";
-  await load();
-});
+  isSearching.value = true;
 
-const retract = useSubmit(async () => {
-  await auth.request(RetractInviteMutation, { id: retracting });
-  await load();
-});
-let retracting = "";
+  try {
+    const { searchServers } = await auth.request(SearchServersQuery, { query });
 
-function retractInvite(id: string) {
-  retracting = id;
-  void retract.submit();
+    // Typing on makes older answers useless
+    if (current === latest) {
+      results.value = searchServers;
+    }
+  } catch (cause) {
+    error.value = errorText(cause);
+  } finally {
+    if (current === latest) {
+      isSearching.value = false;
+    }
+  }
+}
+
+/** Send or retract an invite */
+async function run<R, V>(document: TadaDocumentNode<R, V>, variables: V) {
+  pending.value = true;
+  error.value = undefined;
+
+  try {
+    await auth.request(document, variables);
+    await load();
+  } catch (cause) {
+    error.value = errorText(cause);
+  } finally {
+    pending.value = false;
+  }
 }
 
 async function leave() {
@@ -123,16 +172,14 @@ async function leave() {
   }
 }
 
-watch(serverId, () => {
-  found.value = undefined;
-});
-watch(open, (isOpen) => {
-  invite.error.value = undefined;
-  retract.error.value = undefined;
-  serverId.value = "";
+watchDebounced(search, find, { debounce: 250 });
+watch(open, async (isOpen) => {
+  search.value = "";
+  results.value = undefined;
+  error.value = undefined;
 
   if (isOpen) {
-    load().catch(fail);
+    await load().catch((cause) => (error.value = errorText(cause)));
   }
 });
 </script>

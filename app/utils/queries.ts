@@ -453,6 +453,7 @@ export const ProjectNamesQuery = graphql(`
 const Episode = graphql(`
   fragment Episode on ProjectProgressGQL {
     number
+    title
     finished
     airDate
     delayReason
@@ -730,14 +731,18 @@ export const InvitesQuery = graphql(`
 export type Invite = ResultOf<
   typeof InvitesQuery
 >["servers"]["nodes"][number]["collaborationInvites"][number];
-export const FindServerQuery = graphql(`
-  query FindServer($id: String!) {
-    findServer(id: $id) {
+export const SearchServersQuery = graphql(`
+  query SearchServers($query: String!) {
+    searchServers(query: $query) {
       id
       name
+      avatar {
+        url
+      }
     }
   }
 `);
+export type ServerPreview = ResultOf<typeof SearchServersQuery>["searchServers"][number];
 export const InviteMutation = graphql(`
   mutation Invite($input: CollaborationRequestInputGQL!) {
     collaborateProjects(input: $input) {

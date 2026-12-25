@@ -19,10 +19,20 @@
           <template v-if="showServer">{{ project.creator.name }} · </template>
           <template v-if="!episode">{{ $t("project.noEpisodes") }}</template>
           <template v-else-if="episode.finished">{{
-            $t("project.allReleased")
+            $t(isSingle(project) ? "project.isReleased" : "project.allReleased")
           }}</template>
           <template v-else>
-            {{ $t("project.episode", { n: episode.number, count: project.count }) }}
+            <template v-if="isSingle(project)">
+              {{ episode.title ?? $t(`project.types.${project.kind}`) }}
+            </template>
+            <template v-else-if="episode.title">
+              {{ episode.title }} ({{ episode.number }}/{{ project.count }})
+            </template>
+            <template v-else>
+              {{
+                $t("project.episode", { unit, n: episode.number, count: project.count })
+              }}
+            </template>
             <template v-if="episode.airDate"> · <EpisodeWhen :episode /></template>
           </template>
         </p>
@@ -59,6 +69,7 @@ const props = defineProps<{ project: ProjectWithCurrent; showServer: boolean }>(
 const emit = defineEmits<{ change: [project: ProjectWithCurrent] }>();
 
 const servers = useServers();
+const { unit } = useUnit(() => props.project);
 const link = computed(() => `/dashboard/projects/${props.project.id}`);
 const episode = computed(() => props.project.progress[0]);
 const ready = computed(() => episode.value?.statuses.every(({ finished }) => finished));
@@ -66,7 +77,7 @@ const ready = computed(() => episode.value?.statuses.every(({ finished }) => fin
 // The next episode takes the place of this one, a double click must not release that too
 function releaseOnce(event: MouseEvent) {
   if (episode.value && event.detail < 2) {
-    release(episode.value.number, true);
+    release(episode.value, true);
   }
 }
 

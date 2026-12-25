@@ -1,10 +1,10 @@
 <template>
-  <UIDialog v-model:open="open" :title="$t('episode.add')">
+  <UIDialog v-model:open="open" :title="$t('episode.add', { unit: unitInText })">
     <template #trigger><slot /></template>
     <form class="flex flex-col gap-4" @submit.prevent="submit">
       <UIField
         v-model="count"
-        :label="$t('episode.count')"
+        :label="$t('episode.count', { unit: unitInText })"
         type="number"
         min="1"
         max="100"
@@ -21,6 +21,7 @@ const { project } = defineProps<{ project: ProjectDetail }>();
 const emit = defineEmits<{ change: [project: ProjectDetail] }>();
 
 const auth = useAuth();
+const { unitInText } = useUnit(() => project);
 const open = ref(false);
 const count = ref("1");
 

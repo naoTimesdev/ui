@@ -9,13 +9,18 @@
       <div class="flex min-w-0 flex-col gap-1">
         <h1 class="text-xl font-semibold wrap-break-word">{{ project.title }}</h1>
         <p class="text-sm text-muted-foreground">
-          {{ project.creator.name }} ·
-          {{
-            $t("project.releasedCount", {
-              n: project.progress.length - open.length,
-              count: project.progress.length,
-            })
-          }}
+          {{ project.creator.name }} · {{ $t(`project.types.${project.kind}`) }} ·
+          <template v-if="single">
+            {{ $t(single.finished ? "project.isReleased" : "project.notReleased") }}
+          </template>
+          <template v-else>
+            {{
+              $t("project.releasedCount", {
+                n: project.progress.length - open.length,
+                count: project.progress.length,
+              })
+            }}
+          </template>
           <template
             v-if="project.status !== 'ACTIVE' && !servers.canChangeStatus(project)"
           >
@@ -67,10 +72,15 @@
       </div>
     </header>
 
-    <div class="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_auto]">
+    <div
+      class="grid gap-x-12 gap-y-8"
+      :class="single ? 'max-w-2xl' : 'lg:grid-cols-[1fr_auto]'"
+    >
       <section class="flex flex-col gap-2">
         <div class="flex min-h-9 flex-wrap items-center justify-end gap-2">
-          <h2 class="mr-auto font-semibold">{{ $t("project.episodes") }}</h2>
+          <h2 class="mr-auto font-semibold">
+            {{ single ? $t("project.progress") : unit }}
+          </h2>
           <template v-if="servers.canManage(project)">
             <UIButton
               v-if="provider"
@@ -82,41 +92,59 @@
               {{ $t("episode.sync", { source: provider }) }}
             </UIButton>
             <AddEpisodesDialog :project @change="project = $event">
-              <UIButton size="sm" variant="outline">{{ $t("episode.add") }}</UIButton>
+              <UIButton size="sm" :variant="single ? 'ghost' : 'outline'">
+                {{ $t("episode.add", { unit: unitInText }) }}
+              </UIButton>
             </AddEpisodesDialog>
+            <StaffDialog v-if="single" :project @change="project = $event">
+              <UIButton size="sm" variant="outline">{{ $t("staff.edit") }}</UIButton>
+            </StaffDialog>
           </template>
         </div>
-        <p v-if="open.length === 0" class="text-sm text-muted-foreground">
-          {{ $t(project.progress.length ? "project.allReleased" : "project.noEpisodes") }}
-        </p>
-        <EpisodeRow
-          v-for="episode in open"
-          :key="episode.number"
+        <SingleProgress
+          v-if="single"
           :project
-          :episode
+          :episode="single"
           :pending
-          @mark="(role, done) => mark(episode.number, role, done)"
-          @release="release(episode.number, true)"
-          @edit="edit(episode)"
+          @mark="(role, done) => mark(single!.number, role, done)"
+          @release="release(single, !single.finished)"
+          @edit="edit(single)"
         />
-        <details v-if="open.length < project.progress.length">
-          <summary class="cursor-pointer py-2 text-sm">
-            {{ $t("project.released", { n: project.progress.length - open.length }) }}
-          </summary>
+        <template v-else>
+          <p v-if="open.length === 0" class="text-sm text-muted-foreground">
+            {{
+              $t(project.progress.length ? "project.allReleased" : "project.noEpisodes")
+            }}
+          </p>
           <EpisodeRow
-            v-for="episode in released"
+            v-for="episode in open"
             :key="episode.number"
             :project
             :episode
             :pending
             @mark="(role, done) => mark(episode.number, role, done)"
-            @release="release(episode.number, false)"
+            @release="release(episode, true)"
             @edit="edit(episode)"
           />
-        </details>
+          <details v-if="open.length < project.progress.length">
+            <summary class="cursor-pointer py-2 text-sm">
+              {{ $t("project.released", { n: project.progress.length - open.length }) }}
+            </summary>
+            <EpisodeRow
+              v-for="episode in released"
+              :key="episode.number"
+              :project
+              :episode
+              :pending
+              @mark="(role, done) => mark(episode.number, role, done)"
+              @release="release(episode, false)"
+              @edit="edit(episode)"
+            />
+          </details>
+        </template>
       </section>
 
-      <section class="flex flex-col gap-2">
+      <section v-if="!single" class="flex flex-col gap-2">
         <div class="flex min-h-9 items-center justify-between gap-2">
           <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
           <StaffDialog
@@ -161,6 +189,11 @@ const project = shallowRef<ProjectDetail>();
 const missing = ref(false);
 const open = computed(() => project.value?.progress.filter((e) => !e.finished) ?? []);
 const released = computed(() => project.value?.progress.filter((e) => e.finished) ?? []);
+// Without episodes there is only one thing to show, together with who does it
+const single = computed(() =>
+  project.value && isSingle(project.value) ? project.value.progress[0] : undefined,
+);
+const { unit, unitInText } = useUnit(() => project.value ?? { kind: "SERIES" });
 const partners = computed(
   () =>
     project.value?.collaboration?.servers.filter(

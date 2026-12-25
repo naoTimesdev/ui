@@ -532,6 +532,24 @@ type EpisodeRemovedGQL {
 }
 
 """
+An episode has another title, or only its number again
+"""
+type EpisodeRenamedGQL {
+	"""
+	The episode number
+	"""
+	episode: Int!
+	"""
+	The title before, `null` if it only had its number
+	"""
+	oldTitle: String
+	"""
+	The title now, `null` if it only has its number
+	"""
+	newTitle: String
+}
+
+"""
 An episode airs at another time
 """
 type EpisodeRescheduledGQL {
@@ -1612,7 +1630,7 @@ input ProjectAssigneeUpdateInputGQL {
 """
 What changed in a project
 """
-union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | EpisodeAddedGQL | EpisodeRemovedGQL | EpisodeRescheduledGQL | EpisodeDelayChangedGQL | EpisodeRoleChangedGQL | EpisodeReleaseChangedGQL
+union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | EpisodeAddedGQL | EpisodeRemovedGQL | EpisodeRescheduledGQL | EpisodeDelayChangedGQL | EpisodeRenamedGQL | EpisodeRoleChangedGQL | EpisodeReleaseChangedGQL
 
 type ProjectChangedEventDataGQL {
 	"""
@@ -1996,6 +2014,10 @@ type ProjectProgressGQL {
 	The delay reason for this episode.
 	"""
 	delayReason: String
+	"""
+	Another name for the episode or chapter, show the number if there is none.
+	"""
+	title: String
 }
 
 """
@@ -2043,6 +2065,10 @@ input ProjectProgressUpdateInputGQL {
 	precedence over `delayReason`
 	"""
 	unsetDelay: Boolean
+	"""
+	Another name for the episode/chapter, an empty one goes back to only the number
+	"""
+	title: String
 	"""
 	The status of each role in the episode
 	
@@ -2520,9 +2546,14 @@ type QueryRoot {
 	"""
 	discordGuilds: [DiscordGuildGQL!]!
 	"""
-	Find any server by its ID, or by the ID of its Discord server
+	Find any server, to invite it to a collaboration. At most 10, sorted by name.
 	"""
-	findServer(id: String!): ServerPreviewGQL
+	searchServers(
+		"""
+		A part of the name, or a whole ID of the server or its Discord server
+		"""
+		query: String!
+	): [ServerPreviewGQL!]!
 	"""
 	Get authenticated user associated servers
 	"""

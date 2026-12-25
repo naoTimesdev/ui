@@ -17,7 +17,10 @@
           {{ progress.delayReason }}
         </EmbedDelayReason>
         <span class="font-variable variation-weight-semibold">
-          {{ localizeEpisodeNumber(progress.number, unfinishedStatus.length) }}
+          {{
+            progress.title ??
+            localizeEpisodeNumber(progress.number, unfinishedStatus.length)
+          }}
         </span>
       </div>
 

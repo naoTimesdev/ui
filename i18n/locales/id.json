@@ -220,10 +220,9 @@
     "failed": "Gagal memuat proyek",
     "missing": "Proyek tidak ditemukan",
     "more": "Muat lagi ({n})",
-    "episode": "Episode {n} dari {count}",
-    "episodes": "Episode",
-    "noEpisodes": "Belum ada episode",
-    "allReleased": "Semua episode sudah dirilis",
+    "episode": "{unit} {n} dari {count}",
+    "noEpisodes": "Belum ada isinya",
+    "allReleased": "Semuanya sudah dirilis",
     "released": "Sudah dirilis ({n})",
     "releasedCount": "{n}/{count} dirilis",
     "delay": "Ditunda: {reason}",
@@ -234,7 +233,6 @@
     "title": "Judul",
     "poster": "Poster",
     "aliases": "Alias",
-    "aliasesHint": "Satu per baris",
     "delete": "Hapus proyek",
     "deleteTitle": "Hapus {title}?",
     "deleteText": "Episode, staf, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan.",
@@ -242,7 +240,6 @@
     "searchIn": "Cari di {source}",
     "nothingFound": "Tidak ditemukan",
     "startDate": "Mulai tayang",
-    "episodeNumber": "Episode {n}",
     "types": {
       "MOVIES": "Film",
       "SERIES": "Serial",
@@ -253,15 +250,33 @@
       "GAMES": "Gim",
       "VISUAL_NOVEL": "Novel visual",
       "UNKNOWN": "Lainnya"
-    }
+    },
+    "units": {
+      "SERIES": "Episode",
+      "OVA": "Episode",
+      "UNKNOWN": "Episode",
+      "MANGA": "Bab",
+      "LIGHT_NOVEL": "Volume",
+      "BOOKS": "Volume",
+      "MOVIES": "Bagian",
+      "GAMES": "Bagian",
+      "VISUAL_NOVEL": "Bagian"
+    },
+    "progress": "Progres",
+    "isReleased": "Sudah dirilis",
+    "notReleased": "Belum dirilis",
+    "aliasNumber": "Alias {n}",
+    "aliasEmpty": "Alias tidak boleh kosong",
+    "addAlias": "Tambah alias",
+    "removeAlias": "Hapus alias {name}"
   },
   "progress": {
     "done": "selesai",
     "notDone": "belum selesai",
     "release": "Rilis",
     "unrelease": "Batal rilis",
-    "released": "{title} #{n} dirilis",
-    "unreleased": "Rilis {title} #{n} dibatalkan"
+    "released": "{title} dirilis",
+    "unreleased": "Rilis {title} dibatalkan"
   },
   "errors": {
     "offline": "Server tidak dapat dihubungi, coba lagi",
@@ -288,7 +303,7 @@
     "102": "Isian ini tidak bisa diterima, periksa lagi",
     "1001": "Pengguna tidak ditemukan",
     "1029": "Akun ini masih memiliki peladen. Pilih pemilik lain atau hapus peladennya dulu",
-    "3006": "Proyek ini belum punya episode",
+    "3006": "Proyek ini masih kosong",
     "3007": "Tugas ini sudah ada",
     "6001": "Sumber ini tidak didukung",
     "6003": "Gagal mengambil posternya",
@@ -365,14 +380,15 @@
     "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan."
   },
   "episode": {
-    "add": "Tambah episode",
-    "count": "Jumlah episode",
-    "edit": "Ubah episode {n}",
+    "add": "Tambah {unit}",
+    "count": "Jumlah {unit}",
+    "edit": "Ubah {name}",
     "airs": "Tayang",
     "delay": "Alasan ditunda",
     "delayHint": "Kosongkan kalau tidak ditunda",
     "removeSure": "Yakin hapus?",
-    "sync": "Perbarui dari {source}"
+    "sync": "Perbarui dari {source}",
+    "editSingle": "Ubah detail"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -386,10 +402,6 @@
     "header": "Kolaborasi",
     "waiting": "{server} (menunggu jawaban)",
     "retract": "Batalkan",
-    "serverId": "ID peladen",
-    "serverIdHint": "ID server Discord-nya, atau ID naoTimes dari halaman pengaturannya",
-    "found": "Undang {server}?",
-    "find": "Cari",
     "invite": "Undang",
     "leave": "Keluar dari kolaborasi",
     "leaveTitle": "Keluar dari kolaborasi?",
@@ -398,6 +410,9 @@
     "links": "Digabung dengan proyekmu {title}, progresnya menjadi sama",
     "copies": "Proyeknya akan ditambahkan ke peladenmu",
     "accept": "Terima",
-    "deny": "Tolak"
+    "deny": "Tolak",
+    "inviteServer": "Undang peladen",
+    "search": "Cari nama peladen",
+    "inviteName": "Undang {name}"
   }
 }

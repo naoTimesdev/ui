@@ -220,10 +220,9 @@
     "failed": "Could not load the projects",
     "missing": "Project not found",
     "more": "Load more ({n})",
-    "episode": "Episode {n} of {count}",
-    "episodes": "Episodes",
-    "noEpisodes": "No episodes yet",
-    "allReleased": "Every episode is released",
+    "episode": "{unit} {n} of {count}",
+    "noEpisodes": "Nothing in here yet",
+    "allReleased": "Everything is released",
     "released": "Released ({n})",
     "releasedCount": "{n}/{count} released",
     "delay": "Delayed: {reason}",
@@ -234,7 +233,6 @@
     "title": "Title",
     "poster": "Poster",
     "aliases": "Aliases",
-    "aliasesHint": "One per line",
     "delete": "Delete project",
     "deleteTitle": "Delete {title}?",
     "deleteText": "Its episodes, staff and collaboration are deleted too. This cannot be undone.",
@@ -242,7 +240,6 @@
     "searchIn": "Search on {source}",
     "nothingFound": "Nothing found",
     "startDate": "First aired",
-    "episodeNumber": "Episode {n}",
     "types": {
       "MOVIES": "Movie",
       "SERIES": "Series",
@@ -253,15 +250,33 @@
       "GAMES": "Game",
       "VISUAL_NOVEL": "Visual novel",
       "UNKNOWN": "Other"
-    }
+    },
+    "units": {
+      "SERIES": "Episode",
+      "OVA": "Episode",
+      "UNKNOWN": "Episode",
+      "MANGA": "Chapter",
+      "LIGHT_NOVEL": "Volume",
+      "BOOKS": "Volume",
+      "MOVIES": "Part",
+      "GAMES": "Part",
+      "VISUAL_NOVEL": "Part"
+    },
+    "progress": "Progress",
+    "isReleased": "Released",
+    "notReleased": "Not released yet",
+    "aliasNumber": "Alias {n}",
+    "aliasEmpty": "An alias cannot be empty",
+    "addAlias": "Add alias",
+    "removeAlias": "Remove the alias {name}"
   },
   "progress": {
     "done": "done",
     "notDone": "not done",
     "release": "Release",
     "unrelease": "Undo release",
-    "released": "{title} #{n} released",
-    "unreleased": "Release of {title} #{n} undone"
+    "released": "{title} released",
+    "unreleased": "Release of {title} undone"
   },
   "errors": {
     "offline": "The server cannot be reached, try again",
@@ -288,7 +303,7 @@
     "102": "This was not accepted, check what you filled in",
     "1001": "User not found",
     "1029": "This account still owns a server. Choose another owner or delete the server first",
-    "3006": "This project has no episodes yet",
+    "3006": "This project is still empty",
     "3007": "This role exists already",
     "6001": "This source is not supported",
     "6003": "The poster could not be downloaded",
@@ -365,14 +380,15 @@
     "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone."
   },
   "episode": {
-    "add": "Add episodes",
-    "count": "Number of episodes",
-    "edit": "Edit episode {n}",
+    "add": "Add {unit}",
+    "count": "Number of {unit}s",
+    "edit": "Edit {name}",
     "airs": "Airs",
     "delay": "Reason for the delay",
     "delayHint": "Leave empty if there is no delay",
     "removeSure": "Really remove?",
-    "sync": "Update from {source}"
+    "sync": "Update from {source}",
+    "editSingle": "Edit details"
   },
   "staff": {
     "edit": "Edit staff",
@@ -386,10 +402,6 @@
     "header": "Collaboration",
     "waiting": "{server} (waiting for an answer)",
     "retract": "Retract",
-    "serverId": "Server ID",
-    "serverIdHint": "The ID of their Discord server, or their naoTimes ID from the settings page",
-    "found": "Invite {server}?",
-    "find": "Find",
     "invite": "Invite",
     "leave": "Leave the collaboration",
     "leaveTitle": "Leave the collaboration?",
@@ -398,6 +410,9 @@
     "links": "Joined with your project {title}, their progress will be shared",
     "copies": "The project will be added to your server",
     "accept": "Accept",
-    "deny": "Decline"
+    "deny": "Decline",
+    "inviteServer": "Invite a server",
+    "search": "Search by name",
+    "inviteName": "Invite {name}"
   }
 }

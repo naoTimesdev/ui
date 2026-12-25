@@ -68,7 +68,7 @@
       <UIField
         v-if="needsCount"
         v-model="count"
-        :label="$t('episode.count')"
+        :label="$t('episode.count', { unit: unitInText })"
         type="number"
         min="1"
         max="2000"
@@ -120,6 +120,7 @@ let latest = 0;
 
 const isOpen = ref(false);
 const chosen = shallowRef<FoundMedia>();
+const { unitInText } = useUnit(() => ({ kind: chosen.value?.format ?? "SERIES" }));
 const count = ref("");
 const date = ref("");
 // The server only fills in what Anilist knows, the others always have one episode
