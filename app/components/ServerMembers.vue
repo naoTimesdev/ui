@@ -1,31 +1,26 @@
 <template>
-  <section class="flex flex-col gap-3">
-    <div class="flex items-center justify-between gap-3">
-      <h2 class="font-semibold">{{ $t("member.header") }}</h2>
+  <UIPanel :title="$t('member.header')" flush>
+    <template #actions>
       <MemberDialog
         v-if="servers.isAtLeast(server.id, 'ADMIN')"
         :server
         :privileges="grantable"
         @saved="$emit('change')"
       >
-        <UIButton size="sm" variant="outline">{{ $t("member.add") }}</UIButton>
+        <UIButton size="sm" variant="outline">
+          <Icon name="i-lucide-user-plus" class="size-4" />
+          {{ $t("member.add") }}
+        </UIButton>
       </MemberDialog>
-    </div>
-    <ul class="flex flex-col">
+    </template>
+    <ul class="divide-y">
       <li
         v-for="member in members"
         :key="member.user.id"
-        class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t py-3"
+        class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5"
       >
-        <UIAvatar class="size-9">
-          <UIAvatarImage
-            v-if="member.user.avatar"
-            :src="imageUrl(member.user.avatar.url)"
-            alt=""
-          />
-          <UIAvatarFallback>{{ initials(member.user.username) }}</UIAvatarFallback>
-        </UIAvatar>
-        <div class="min-w-0 grow basis-28 text-sm">
+        <NameAvatar :name="member.user.username" :image="member.user.avatar" />
+        <div class="min-w-0 grow basis-24 text-sm">
           <p class="font-semibold wrap-anywhere">{{ member.user.username }}</p>
           <p class="text-xs text-muted-foreground">
             {{ $t(`member.privileges.${member.privilege}`) }}
@@ -34,7 +29,7 @@
             </template>
           </p>
         </div>
-        <template v-if="canChange(member)">
+        <div v-if="canChange(member)" class="ms-auto flex gap-1">
           <MemberDialog
             :server
             :member
@@ -63,7 +58,7 @@
               {{ $t("member.remove") }}
             </UIButton>
           </ConfirmDialog>
-        </template>
+        </div>
         <ConfirmDialog
           v-else-if="member.user.id === auth.user?.id && member.privilege !== 'OWNER'"
           :title="$t('member.leaveTitle', { name: server.name })"
@@ -75,7 +70,7 @@
         </ConfirmDialog>
       </li>
     </ul>
-  </section>
+  </UIPanel>
 </template>
 
 <script setup lang="ts">

@@ -279,6 +279,14 @@
     "createRole": "چيڤتا ڤرانن Discord اونتوق ڤروجيک اين",
     "roleFailed": "ڤروجيک سوده دتمبه، تتاڤي ڤرانن Discord تيدق داڤت دچيڤتا"
   },
+  "bulk": {
+    "header": "اوبه باڽق",
+    "selected": "{n} دڤيليه",
+    "all": "ڤيليه سموا",
+    "select": "ڤيليه {name}",
+    "changes": "{n} ڤروبهن",
+    "sure": "سيمڤن {n} ڤروبهن؟"
+  },
   "progress": {
     "done": "سلساي",
     "notDone": "بلوم سلساي",
@@ -438,6 +446,7 @@
     "inviteName": "جمڤوت {name}"
   },
   "rss": {
+    "none": "بلوم اد سواڤن RSS",
     "header": "سواڤن RSS",
     "address": "علامت سواڤن",
     "premium": "ڤريميوم سهيڠݢ {date}",

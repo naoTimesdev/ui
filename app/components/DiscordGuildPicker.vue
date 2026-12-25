@@ -2,6 +2,7 @@
   <UIButton
     v-if="needsDiscord"
     size="lg"
+    variant="discord"
     class="self-start"
     :disabled="connect.pending.value"
     @click="connect.submit"
@@ -20,16 +21,14 @@
     <li
       v-for="guild in guilds"
       :key="guild.id"
-      class="flex items-center gap-3 rounded-md border p-3"
+      class="flex items-center gap-3 rounded-lg border bg-card p-3"
     >
       <UIAvatar class="size-10">
         <UIAvatarImage v-if="guild.icon" :src="guild.icon" alt="" />
         <UIAvatarFallback>{{ initials(guild.name) }}</UIAvatarFallback>
       </UIAvatar>
       <span class="min-w-0 grow font-semibold wrap-anywhere">{{ guild.name }}</span>
-      <span v-if="guild.registered" class="shrink-0 text-sm text-muted-foreground">
-        {{ $t("server.registered") }}
-      </span>
+      <UIBadge v-if="guild.registered">{{ $t("server.registered") }}</UIBadge>
       <UIButton
         v-else
         size="sm"

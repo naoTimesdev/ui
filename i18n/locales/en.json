@@ -279,6 +279,14 @@
     "createRole": "Create a Discord role for this project",
     "roleFailed": "The project was added, but the Discord role could not be created"
   },
+  "bulk": {
+    "header": "Edit several",
+    "selected": "{n} selected",
+    "all": "Select all",
+    "select": "Select {name}",
+    "changes": "Changes: {n}",
+    "sure": "Save all changes ({n})?"
+  },
   "progress": {
     "done": "done",
     "notDone": "not done",
@@ -438,6 +446,7 @@
     "inviteName": "Invite {name}"
   },
   "rss": {
+    "none": "No RSS feeds yet",
     "header": "RSS feeds",
     "address": "Feed address",
     "premium": "Premium until {date}",

@@ -6,13 +6,18 @@
   >
     <div
       v-if="notice"
-      class="pointer-events-auto flex max-w-lg items-center gap-3 rounded-md border bg-popover px-4 py-3 text-sm shadow-lg"
+      class="pointer-events-auto flex max-w-lg items-center gap-3 rounded-lg border bg-popover px-4 py-3 text-sm shadow-xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2"
       :class="{ 'border-red-500 dark:border-red-400': notice.error }"
       @mouseenter="stop"
       @mouseleave="start()"
       @focusin="stop"
       @focusout="start()"
     >
+      <Icon
+        :name="notice.error ? 'i-lucide-triangle-alert' : 'i-lucide-circle-check'"
+        class="size-5 shrink-0"
+        :class="notice.error ? 'text-red-600 dark:text-red-400' : 'text-primary'"
+      />
       <span>{{ notice.text }}</span>
       <button
         v-if="notice.undo"

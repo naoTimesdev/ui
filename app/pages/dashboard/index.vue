@@ -1,13 +1,8 @@
 <template>
+  <h1 class="sr-only">{{ $t("nav.projects") }}</h1>
   <CollabInvites @accepted="load()" />
   <div class="flex items-center gap-3">
-    <UIInput
-      v-model="search"
-      type="search"
-      class="max-w-sm min-w-0"
-      :placeholder="$t('project.search')"
-      :aria-label="$t('project.search')"
-    />
+    <SearchInput v-model="search" :label="$t('project.search')" />
     <UISelect v-model="status" :aria-label="$t('project.status')">
       <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
         {{ $t(`project.statuses.${item}`) }}
@@ -24,7 +19,13 @@
       <span class="hidden sm:inline">{{ $t("project.add") }}</span>
     </UIButton>
   </div>
-  <div class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
+  <LoadingBlocks
+    v-if="pending && projects.length === 0"
+    class="xl:grid-cols-2"
+    :count="6"
+    block="h-44"
+  />
+  <div v-else class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
     <ProjectCard
       v-for="project in projects"
       :key="project.id"
@@ -33,11 +34,11 @@
       @change="replace"
     />
   </div>
-  <div
+  <EmptyState
     v-if="!pending && projects.length === 0"
-    class="flex flex-col items-center gap-4 py-16 text-sm"
+    :icon="failed ? 'i-lucide-triangle-alert' : 'i-lucide-clapperboard'"
+    :text="$t(failed ? 'project.failed' : 'project.none')"
   >
-    <p>{{ $t(failed ? "project.failed" : "project.none") }}</p>
     <UIButton v-if="failed" variant="outline" @click="load()">
       {{ $t("common.retry") }}
     </UIButton>
@@ -48,7 +49,7 @@
     >
       {{ $t("server.add") }}
     </UIButton>
-  </div>
+  </EmptyState>
   <UIButton
     v-if="cursor"
     variant="outline"

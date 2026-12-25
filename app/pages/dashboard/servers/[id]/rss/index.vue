@@ -7,44 +7,55 @@
       </p>
     </div>
 
-    <form class="flex max-w-4xl flex-col gap-3" @submit.prevent="add.submit">
-      <div class="flex flex-wrap items-end gap-3">
-        <UIField
-          v-model="url"
-          class="min-w-60 grow"
-          :label="$t('rss.address')"
-          type="url"
-          placeholder="https://"
-          required
-        />
-        <ChannelPicker v-model="channel" :label="$t('rss.channel')" :channels required />
-        <UIButton type="submit" :disabled="add.pending.value">
-          {{ $t("common.add") }}
-        </UIButton>
-      </div>
-      <FormError :text="add.error.value" />
-    </form>
+    <UIPanel>
+      <form class="flex flex-col gap-3" @submit.prevent="add.submit">
+        <div class="flex flex-wrap items-start gap-3">
+          <UIField
+            v-model="url"
+            class="min-w-60 grow"
+            :label="$t('rss.address')"
+            type="url"
+            placeholder="https://"
+            required
+          />
+          <ChannelPicker
+            v-model="channel"
+            :label="$t('rss.channel')"
+            :channels
+            required
+          />
+          <UIButton type="submit" class="sm:mt-6.5" :disabled="add.pending.value">
+            {{ $t("common.add") }}
+          </UIButton>
+        </div>
+        <FormError :text="add.error.value" />
+      </form>
+    </UIPanel>
 
-    <ul v-if="feeds.length" class="flex max-w-4xl flex-col border-b text-sm">
+    <ul v-if="feeds.length" class="divide-y rounded-lg border bg-card text-sm">
       <li
         v-for="feed in feeds"
         :key="feed.id"
-        class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t py-3"
+        class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5"
       >
-        <NuxtLink
-          :to="`/dashboard/servers/${id}/rss/${feed.id}`"
-          class="min-w-48 flex-1 font-medium wrap-anywhere underline-offset-4 hover:underline"
-        >
-          {{ feed.url }}
-          <span v-if="channelName(feed)" class="block text-xs text-muted-foreground">
+        <!-- Only the text opens it, not the space next to it -->
+        <div class="min-w-48 flex-1">
+          <NuxtLink
+            :to="`/dashboard/servers/${id}/rss/${feed.id}`"
+            class="font-medium wrap-anywhere underline-offset-4 hover:underline"
+          >
+            {{ feed.url }}
+          </NuxtLink>
+          <p v-if="channelName(feed)" class="text-xs text-muted-foreground">
             #{{ channelName(feed) }}
-          </span>
-        </NuxtLink>
+          </p>
+        </div>
         <label class="flex items-center gap-2">
           <!-- It only changes once the server has saved it -->
           <input
             type="checkbox"
-            class="size-4 accent-primary"
+            role="switch"
+            class="switch"
             :checked="feed.enabled"
             :disabled="pending"
             @click.prevent="toggle(feed)"
@@ -61,7 +72,9 @@
         </ConfirmDialog>
       </li>
     </ul>
+    <EmptyState v-else icon="i-lucide-rss" :text="$t('rss.none')" />
   </template>
+  <LoadingBlocks v-else :count="3" />
 </template>
 
 <script setup lang="ts">

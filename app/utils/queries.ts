@@ -268,6 +268,9 @@ const UserServer = graphql(`
   fragment UserServer on ServerGQL @_unmask {
     id
     name
+    avatar {
+      url
+    }
     integrations {
       kind
     }
@@ -678,6 +681,7 @@ const Project = graphql(`
       image {
         url
       }
+      color
     }
     creator {
       id

@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="divide-y">
     <div
       v-if="episode.title || episode.airDate || episode.delayReason || episode.releaseUrl"
-      class="text-sm"
+      class="px-4 py-3 text-sm sm:px-5"
     >
       <p class="text-muted-foreground">
         {{ episode.title }}
@@ -14,9 +14,11 @@
       </p>
       <p v-if="episode.releaseUrl"><ReleaseLink :url="episode.releaseUrl" /></p>
     </div>
-    <ul class="flex flex-col border-b text-sm">
-      <li v-for="{ role, finished } in episode.statuses" :key="role.key" class="border-t">
-        <label class="flex items-center gap-3 py-2.5">
+    <ul class="divide-y text-sm">
+      <li v-for="{ role, finished } in episode.statuses" :key="role.key">
+        <label
+          class="flex items-center gap-3 px-4 py-3 transition-colors has-enabled:cursor-pointer has-enabled:hover:bg-accent/50 sm:px-5"
+        >
           <!-- It only changes once the server has saved it -->
           <input
             type="checkbox"
@@ -34,7 +36,7 @@
         </label>
       </li>
     </ul>
-    <div v-if="servers.canRelease(project)" class="flex gap-2">
+    <div v-if="servers.canRelease(project)" class="flex gap-2 px-4 py-3 sm:px-5">
       <UIButton
         :variant="ready && !episode.finished ? 'default' : 'outline'"
         :disabled="pending"

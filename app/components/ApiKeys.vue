@@ -1,11 +1,15 @@
 <template>
-  <section class="flex flex-col gap-3">
-    <h2 class="font-semibold">{{ $t("apiKey.header") }}</h2>
-    <ul v-if="keys.length" class="flex flex-col gap-3 text-sm">
+  <UIPanel :title="$t('apiKey.header')" flush>
+    <template #actions>
+      <UIButton variant="outline" size="sm" @click="start">
+        {{ $t("apiKey.add") }}
+      </UIButton>
+    </template>
+    <ul v-if="keys.length" class="divide-y text-sm">
       <li
         v-for="key in keys"
         :key="key.id"
-        class="flex items-center justify-between gap-2"
+        class="flex items-center justify-between gap-2 px-4 py-3 sm:px-5"
       >
         <span class="min-w-0 wrap-anywhere">
           {{ key.name }}
@@ -30,10 +34,6 @@
         </ConfirmDialog>
       </li>
     </ul>
-    <UIButton variant="outline" class="self-start" @click="start">
-      {{ $t("apiKey.add") }}
-    </UIButton>
-
     <UIDialog v-model:open="isOpen" :title="$t('apiKey.add')">
       <template v-if="secret">
         <p class="text-sm">{{ $t("apiKey.once") }}</p>
@@ -75,7 +75,7 @@
         />
       </form>
     </UIDialog>
-  </section>
+  </UIPanel>
 </template>
 
 <script setup lang="ts">

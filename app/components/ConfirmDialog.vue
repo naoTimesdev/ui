@@ -2,9 +2,9 @@
   <AlertDialogRoot v-model:open="open">
     <AlertDialogTrigger as-child><slot /></AlertDialogTrigger>
     <AlertDialogPortal>
-      <AlertDialogOverlay class="fixed inset-0 z-40 bg-black/50" />
+      <AlertDialogOverlay class="fixed inset-0 z-40 bg-black/60" />
       <AlertDialogContent
-        class="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-md border bg-popover p-6 text-popover-foreground shadow-lg"
+        class="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-popover p-6 text-popover-foreground shadow-xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95"
       >
         <form class="flex flex-col gap-4" @submit.prevent="submit">
           <AlertDialogTitle class="font-semibold wrap-anywhere">

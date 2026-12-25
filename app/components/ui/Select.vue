@@ -3,7 +3,7 @@
     v-model="model"
     :class="
       cn(
-        'h-10 rounded-md border border-input bg-background px-3 text-sm font-normal focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
+        'h-10 rounded-md border border-input bg-card ps-3 pe-9 text-sm font-normal transition-colors hover:border-muted-foreground/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
         $props.class,
       )
     "

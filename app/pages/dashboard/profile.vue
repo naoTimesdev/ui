@@ -2,38 +2,39 @@
   <template v-if="user">
     <h1 class="text-xl font-semibold">{{ $t("nav.account") }}</h1>
 
-    <div class="grid items-start gap-x-16 gap-y-8 lg:grid-cols-2">
-      <div class="flex flex-col gap-8">
-        <form class="flex flex-col gap-4" @submit.prevent="profile.submit">
-          <div class="flex items-start gap-4">
-            <ImagePicker
-              v-model="avatar"
-              :label="$t('common.picture')"
-              :current="user.avatar ? imageUrl(user.avatar.url) : undefined"
-            />
-            <UIField
-              v-model="username"
-              class="min-w-0 grow"
-              :label="$t('account.username')"
-              autocomplete="nickname"
-              minlength="3"
-              maxlength="128"
-              required
-            />
-          </div>
-          <FormError :text="profile.error.value" />
-          <UIButton
-            type="submit"
-            variant="outline"
-            class="self-start"
-            :disabled="profile.pending.value || (!avatar && username === user.username)"
-          >
-            {{ $t("common.save") }}
-          </UIButton>
-        </form>
+    <div class="grid items-start gap-6 lg:grid-cols-2">
+      <div class="flex min-w-0 flex-col gap-6">
+        <UIPanel>
+          <form class="flex flex-col gap-4" @submit.prevent="profile.submit">
+            <div class="flex items-start gap-4">
+              <ImagePicker
+                v-model="avatar"
+                :label="$t('common.picture')"
+                :current="avatarUrl(user.avatar)"
+              />
+              <UIField
+                v-model="username"
+                class="min-w-0 grow"
+                :label="$t('account.username')"
+                autocomplete="nickname"
+                minlength="3"
+                maxlength="128"
+                required
+              />
+            </div>
+            <FormError :text="profile.error.value" />
+            <UIButton
+              type="submit"
+              variant="outline"
+              class="self-start"
+              :disabled="profile.pending.value || (!avatar && username === user.username)"
+            >
+              {{ $t("common.save") }}
+            </UIButton>
+          </form>
+        </UIPanel>
 
-        <section class="flex flex-col gap-4">
-          <h2 class="font-semibold">{{ $t("account.login") }}</h2>
+        <UIPanel :title="$t('account.login')">
           <p v-if="user.email && !user.emailVerified" class="text-sm">
             {{ $t("account.unverified") }}
             <button
@@ -83,11 +84,10 @@
               {{ $t("common.save") }}
             </UIButton>
           </form>
-        </section>
+        </UIPanel>
       </div>
-      <div class="flex flex-col gap-8">
-        <section class="flex flex-col gap-3">
-          <h2 class="font-semibold">Discord</h2>
+      <div class="flex min-w-0 flex-col gap-6">
+        <UIPanel title="Discord">
           <div class="flex flex-wrap items-center gap-2 text-sm">
             <span class="me-auto">{{
               user.discord?.username ?? $t("discord.none")
@@ -112,11 +112,10 @@
             </UIButton>
           </div>
           <FormError :text="connect.error.value ?? disconnect.error.value" />
-        </section>
+        </UIPanel>
 
-        <section v-if="hasPasskeys" class="flex flex-col gap-3">
-          <h2 class="font-semibold">{{ $t("passkey.header") }}</h2>
-          <ul class="flex flex-col gap-2 text-sm">
+        <UIPanel v-if="hasPasskeys" :title="$t('passkey.header')">
+          <ul v-if="user.passkeys?.length" class="flex flex-col gap-2 text-sm">
             <li
               v-for="item in user.passkeys"
               :key="item.id"
@@ -167,11 +166,13 @@
               {{ $t("passkey.add") }}
             </UIButton>
           </form>
-        </section>
+        </UIPanel>
 
         <ApiKeys />
 
-        <label class="flex items-center justify-between text-sm">
+        <label
+          class="flex items-center justify-between rounded-lg border bg-card px-4 py-3 text-sm sm:px-5"
+        >
           <span class="font-semibold">{{ $t("common.language") }}</span>
           <LangSelect />
         </label>
@@ -183,7 +184,8 @@
           :action="$t('user.delete')"
           :run="deleteAccount"
         >
-          <UIButton variant="destructive" class="self-start">
+          <UIButton variant="danger" class="self-start">
+            <Icon name="i-lucide-trash-2" class="size-4" />
             {{ $t("user.delete") }}
           </UIButton>
           <template v-if="user.hasPassword" #fields>

@@ -20,6 +20,9 @@ commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typ
   `ms-`, `pe-` and `text-start`, not `ml-`, `pr-` and `text-left`.
 - Errors of the API are shown by their code, `errors.<code>` in the texts.
 - Only `/embed` is rendered on the server, and only it may use `apiPrivateKey`. Never put a secret in `runtimeConfig.public`.
+- Sections go in `UIPanel`, rows of it with `flush`. Use `EmptyState`, `LoadingBlocks`, `SearchInput` and `NameAvatar`
+  instead of new markup. The pink (`primary`) is only for the main button, where someone is, and progress.
+- A link is only as wide as its text: in a flex column it needs `self-start` or `self-center`.
 - Do the most important thing in the most direct way. No taglines or explanations nobody asked for.
 
 ## Git

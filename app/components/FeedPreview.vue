@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-2 rounded-md border p-4 text-sm wrap-anywhere">
+  <div class="flex flex-col gap-2 text-sm wrap-anywhere">
     <DiscordText v-if="message.trim()" :text="message.slice(0, 2000)" />
     <div
       v-if="embed"
@@ -73,9 +73,7 @@ const { color, time } = defineProps<{
 }>();
 
 const { locale } = useI18n();
-const border = computed(() =>
-  color === undefined ? undefined : `#${color.toString(16).padStart(6, "0")}`,
-);
+const border = computed(() => (color === undefined ? undefined : hexColor(color)));
 const date = computed(() => {
   const parsed = new Date(time ?? "");
 

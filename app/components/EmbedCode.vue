@@ -1,6 +1,5 @@
 <template>
-  <section class="flex flex-col gap-4">
-    <h2 class="font-semibold">{{ $t("embedCode.header") }}</h2>
+  <UIPanel :title="$t('embedCode.header')">
     <div class="flex flex-wrap items-end gap-3">
       <UIField :label="$t('common.language')">
         <UISelect v-model="lang">
@@ -28,13 +27,15 @@
     ><code>{{ code }}</code></pre>
     <div class="flex gap-2">
       <UIButton variant="outline" size="sm" @click="copy(code)">
+        <Icon name="i-lucide-copy" class="size-4" />
         {{ $t("common.copy") }}
       </UIButton>
       <UIButton variant="ghost" size="sm" as="a" :href="url" target="_blank">
+        <Icon name="i-lucide-external-link" class="size-4" />
         {{ $t("embedCode.open") }}
       </UIButton>
     </div>
-  </section>
+  </UIPanel>
 </template>
 
 <script setup lang="ts">

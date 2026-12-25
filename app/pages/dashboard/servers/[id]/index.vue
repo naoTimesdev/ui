@@ -8,37 +8,38 @@
       </p>
     </div>
 
-    <div class="grid gap-x-12 gap-y-10 lg:grid-cols-2">
-      <div v-if="canEdit" class="flex flex-col gap-10">
-        <form class="flex flex-col gap-4" @submit.prevent="general.submit">
-          <div class="flex items-start gap-4">
-            <ImagePicker
-              v-model="avatar"
-              :label="$t('common.picture')"
-              :current="server.avatar ? imageUrl(server.avatar.url) : undefined"
-            />
-            <UIField
-              v-model="name"
-              class="min-w-0 grow"
-              :label="$t('server.name')"
-              minlength="2"
-              maxlength="128"
-              required
-            />
-          </div>
-          <FormError :text="general.error.value" />
-          <UIButton
-            type="submit"
-            variant="outline"
-            class="self-start"
-            :disabled="general.pending.value || (!avatar && name === server.name)"
-          >
-            {{ $t("common.save") }}
-          </UIButton>
-        </form>
+    <div class="grid items-start gap-6 lg:grid-cols-2">
+      <div v-if="canEdit" class="flex min-w-0 flex-col gap-6">
+        <UIPanel>
+          <form class="flex flex-col gap-4" @submit.prevent="general.submit">
+            <div class="flex items-start gap-4">
+              <ImagePicker
+                v-model="avatar"
+                :label="$t('common.picture')"
+                :current="avatarUrl(server.avatar)"
+              />
+              <UIField
+                v-model="name"
+                class="min-w-0 grow"
+                :label="$t('server.name')"
+                minlength="2"
+                maxlength="128"
+                required
+              />
+            </div>
+            <FormError :text="general.error.value" />
+            <UIButton
+              type="submit"
+              variant="outline"
+              class="self-start"
+              :disabled="general.pending.value || (!avatar && name === server.name)"
+            >
+              {{ $t("common.save") }}
+            </UIButton>
+          </form>
+        </UIPanel>
 
-        <section class="flex flex-col gap-4">
-          <h2 class="font-semibold">Discord</h2>
+        <UIPanel title="Discord">
           <form
             v-if="guild"
             class="flex flex-col gap-4"
@@ -77,10 +78,10 @@
           <UIButton v-else variant="outline" class="self-start" @click="isLinking = true">
             {{ $t("discord.connect") }}
           </UIButton>
-        </section>
+        </UIPanel>
       </div>
 
-      <div class="flex min-w-0 flex-col gap-10">
+      <div class="flex min-w-0 flex-col gap-6">
         <ServerMembers :server @change="refresh" />
         <EmbedCode :server-id="server.id" />
         <ConfirmDialog
@@ -91,14 +92,16 @@
           :action="$t('server.delete')"
           :run="remove"
         >
-          <UIButton variant="destructive" class="self-start">
+          <UIButton variant="danger" class="self-start">
+            <Icon name="i-lucide-trash-2" class="size-4" />
             {{ $t("server.delete") }}
           </UIButton>
         </ConfirmDialog>
       </div>
     </div>
   </template>
-  <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("server.missing") }}</p>
+  <EmptyState v-else-if="missing" icon="i-lucide-server" :text="$t('server.missing')" />
+  <LoadingBlocks v-else class="lg:grid-cols-2" :count="4" block="h-56" />
 </template>
 
 <script setup lang="ts">

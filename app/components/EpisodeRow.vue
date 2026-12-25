@@ -1,6 +1,7 @@
 <template>
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t py-3">
-    <div class="w-full sm:w-48">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
+    <slot />
+    <div class="grow basis-2/3 sm:grow-0 sm:basis-48">
       <p class="text-sm font-semibold wrap-anywhere">{{ entryName(episode) }}</p>
       <p class="text-xs text-muted-foreground"><EpisodeWhen :episode /></p>
       <p v-if="episode.releaseUrl" class="text-xs">
@@ -18,6 +19,7 @@
     />
     <div v-if="servers.canRelease(project)" class="ms-auto flex items-center gap-2">
       <UIButton
+        v-if="!isBulk"
         size="icon"
         variant="ghost"
         class="size-8"
@@ -44,6 +46,8 @@ const { episode } = defineProps<{
   project: Project;
   episode: Episode;
   pending: boolean;
+  /** Nothing is saved yet, so there is nothing else to open */
+  isBulk: boolean;
 }>();
 
 defineEmits<{ mark: [role: string, finished: boolean]; release: []; edit: [] }>();

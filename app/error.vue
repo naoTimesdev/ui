@@ -2,7 +2,8 @@
   <main
     class="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center"
   >
-    <h1 class="text-3xl font-semibold">{{ error.status }}</h1>
+    <AppLogo class="mb-4 text-2xl" />
+    <h1 class="text-6xl font-semibold text-primary">{{ error.status }}</h1>
     <p class="text-sm">
       {{ $t(error.status === 404 ? "app.notFound" : "app.failed") }}
     </p>

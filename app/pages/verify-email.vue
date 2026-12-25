@@ -2,7 +2,7 @@
   <h1 class="text-center text-xl font-semibold">{{ $t("verify.header") }}</h1>
   <p v-if="done" role="status" class="text-center text-sm">{{ $t("verify.done") }}</p>
   <FormError class="text-center" :text="error" />
-  <NuxtLink to="/dashboard" class="text-center text-sm underline underline-offset-4">
+  <NuxtLink to="/dashboard" class="self-center text-sm underline underline-offset-4">
     {{ $t("common.continue") }}
   </NuxtLink>
 </template>

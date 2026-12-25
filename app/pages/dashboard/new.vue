@@ -9,7 +9,7 @@
   <FormError :text="add.error.value" />
 
   <details>
-    <summary class="cursor-pointer text-sm">{{ $t("server.withoutDiscord") }}</summary>
+    <summary>{{ $t("server.withoutDiscord") }}</summary>
     <form class="mt-4 flex max-w-lg items-end gap-2" @submit.prevent="add.submit">
       <UIField
         v-model="name"

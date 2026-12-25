@@ -3,9 +3,10 @@
     <li
       v-for="invite in invites"
       :key="invite.id"
-      class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border p-4 text-sm"
+      class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-card p-4 text-sm"
     >
-      <p class="min-w-0 grow basis-64 wrap-anywhere">
+      <Icon name="i-lucide-handshake" class="size-5 shrink-0 text-primary" />
+      <p class="min-w-0 grow basis-52 wrap-anywhere">
         {{
           $t("collab.incoming", {
             source: invite.source.server.name,

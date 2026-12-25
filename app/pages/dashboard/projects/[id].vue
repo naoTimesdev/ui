@@ -1,13 +1,26 @@
 <template>
   <template v-if="project">
-    <header class="flex gap-4">
+    <header
+      class="relative grid grid-cols-[auto_minmax(0,1fr)] gap-4 overflow-hidden rounded-lg border bg-card p-4 sm:grid-rows-[1fr_auto] sm:gap-x-6 sm:p-6"
+    >
       <img
         :src="imageUrl(project.poster.image.url)"
         alt=""
-        class="h-36 w-26 shrink-0 rounded-md bg-muted object-cover"
+        class="pointer-events-none absolute inset-0 size-full scale-110 object-cover opacity-20 blur-2xl"
       />
-      <div class="flex min-w-0 flex-col gap-1">
-        <h1 class="text-xl font-semibold wrap-break-word">{{ project.title }}</h1>
+      <img
+        :src="imageUrl(project.poster.image.url)"
+        alt=""
+        class="relative h-36 w-26 shrink-0 rounded-md bg-muted object-cover outline-3 outline-offset-2 sm:row-span-2 sm:h-48 sm:w-34"
+        :style="{
+          outlineColor: hexColor(project.poster.color ?? 0),
+          outlineStyle: project.poster.color === null ? 'none' : 'solid',
+        }"
+      />
+      <div class="relative flex min-w-0 flex-col gap-1">
+        <h1 class="text-xl font-semibold wrap-break-word sm:text-2xl">
+          {{ project.title }}
+        </h1>
         <p class="text-sm text-muted-foreground">
           {{ project.creator.name }} · {{ $t(`project.types.${project.kind}`) }} ·
           <template v-if="single">
@@ -30,62 +43,86 @@
         <p v-if="partners.length" class="text-sm text-muted-foreground">
           {{ $t("embed.card.collabWith", [partners.map(({ name }) => name).join(", ")]) }}
         </p>
-        <div v-if="servers.canChangeStatus(project)" class="mt-2 flex flex-wrap gap-2">
-          <UISelect
-            v-model="status"
-            class="h-9"
-            :disabled="isBusy"
-            :aria-label="$t('project.status')"
-          >
-            <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
-              {{ $t(`project.statuses.${item}`) }}
-            </option>
-          </UISelect>
-          <ProjectEditDialog
-            v-if="servers.canManage(project)"
-            :project
-            @change="project = $event"
-          >
-            <UIButton size="sm" variant="outline">{{ $t("common.edit") }}</UIButton>
-          </ProjectEditDialog>
-          <CollabDialog
-            v-if="
-              servers.canManage(project) &&
-              servers.isAtLeast(project.creator.id, 'MANAGER')
-            "
-            :project
-            :partners
-            @change="load"
-          >
-            <UIButton size="sm" variant="outline">{{ $t("collab.header") }}</UIButton>
-          </CollabDialog>
-          <ConfirmDialog
-            v-if="servers.isAtLeast(project.creator.id, 'MANAGER')"
-            :title="$t('project.deleteTitle', { title: project.title })"
-            :text="$t('project.deleteText')"
-            :action="$t('project.delete')"
-            :run="remove"
-          >
-            <UIButton size="sm" variant="ghost">{{ $t("common.remove") }}</UIButton>
-          </ConfirmDialog>
-        </div>
+        <ProgressBar
+          v-if="project.progress.length"
+          class="my-2 max-w-xl bg-foreground/15"
+          v-bind="share"
+        />
+      </div>
+      <div
+        v-if="servers.canChangeStatus(project)"
+        class="relative col-span-2 flex flex-wrap gap-2 sm:col-span-1"
+      >
+        <UISelect
+          v-model="status"
+          class="h-9"
+          :disabled="isBusy"
+          :aria-label="$t('project.status')"
+        >
+          <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
+            {{ $t(`project.statuses.${item}`) }}
+          </option>
+        </UISelect>
+        <ProjectEditDialog
+          v-if="servers.canManage(project)"
+          :project
+          @change="project = $event"
+        >
+          <UIButton size="sm" variant="outline">
+            <Icon name="i-lucide-pencil" class="size-4" />
+            {{ $t("common.edit") }}
+          </UIButton>
+        </ProjectEditDialog>
+        <CollabDialog
+          v-if="
+            servers.canManage(project) && servers.isAtLeast(project.creator.id, 'MANAGER')
+          "
+          :project
+          :partners
+          @change="load"
+        >
+          <UIButton size="sm" variant="outline">
+            <Icon name="i-lucide-handshake" class="size-4" />
+            {{ $t("collab.header") }}
+          </UIButton>
+        </CollabDialog>
+        <ConfirmDialog
+          v-if="servers.isAtLeast(project.creator.id, 'MANAGER')"
+          :title="$t('project.deleteTitle', { title: project.title })"
+          :text="$t('project.deleteText')"
+          :action="$t('project.delete')"
+          :run="remove"
+        >
+          <UIButton size="sm" variant="danger">
+            <Icon name="i-lucide-trash-2" class="size-4" />
+            {{ $t("common.remove") }}
+          </UIButton>
+        </ConfirmDialog>
       </div>
     </header>
 
     <div
-      class="grid gap-x-12 gap-y-8"
-      :class="single ? 'max-w-2xl' : 'lg:grid-cols-[1fr_auto]'"
+      class="grid items-start gap-6"
+      :class="{ 'lg:grid-cols-[minmax(0,1fr)_20rem]': !single }"
     >
-      <section class="flex flex-col gap-2">
-        <div class="flex min-h-9 flex-wrap items-center justify-end gap-2">
-          <h2 class="me-auto font-semibold">
-            {{ single ? $t("project.progress") : unit }}
-          </h2>
+      <UIPanel :title="single ? $t('project.progress') : unit" flush>
+        <template #actions>
           <label v-if="canChange" class="flex items-center gap-2 text-sm">
             <input v-model="silent" type="checkbox" class="size-4 accent-primary" />
             {{ $t("progress.silent") }}
           </label>
-          <template v-if="servers.canManage(project)">
+          <UIButton
+            v-if="
+              canChange && !single && !bulk.isActive.value && project.progress.length > 1
+            "
+            size="sm"
+            variant="outline"
+            @click="bulk.isActive.value = true"
+          >
+            <Icon name="i-lucide-list-checks" class="size-4" />
+            {{ $t("bulk.header") }}
+          </UIButton>
+          <template v-if="servers.canManage(project) && !bulk.isActive.value">
             <UIButton
               v-if="provider"
               size="sm"
@@ -109,7 +146,7 @@
               <UIButton size="sm" variant="outline">{{ $t("staff.edit") }}</UIButton>
             </StaffDialog>
           </template>
-        </div>
+        </template>
         <SingleProgress
           v-if="single"
           :project
@@ -120,7 +157,16 @@
           @edit="edit(single)"
         />
         <template v-else>
-          <p v-if="open.length === 0" class="text-sm text-muted-foreground">
+          <BulkBar
+            v-if="bulk.isActive.value"
+            :project
+            :bulk
+            :numbers="(open.length ? open : released).map(({ number }) => number)"
+          />
+          <p
+            v-if="open.length === 0"
+            class="px-4 py-6 text-center text-sm text-muted-foreground sm:px-5"
+          >
             {{
               $t(project.progress.length ? "project.allReleased" : "project.noEpisodes")
             }}
@@ -129,33 +175,55 @@
             v-for="episode in open"
             :key="episode.number"
             :project
-            :episode
+            :episode="bulk.shown(episode)"
             :pending
-            @mark="(role, done) => mark(episode.number, role, done)"
-            @release="ask(episode)"
+            :is-bulk="bulk.isActive.value"
+            :class="{ 'bg-primary/5': bulk.isChanged(episode.number) }"
+            @mark="(role, done) => markOne(episode, role, done)"
+            @release="releaseOne(episode)"
             @edit="edit(episode)"
-          />
+          >
+            <input
+              v-if="bulk.isActive.value"
+              v-model="bulk.selected.value"
+              type="checkbox"
+              class="size-4 accent-primary"
+              :value="episode.number"
+              :aria-label="$t('bulk.select', { name: entryName(episode) })"
+            />
+          </EpisodeRow>
           <details v-if="open.length < project.progress.length">
-            <summary class="cursor-pointer py-2 text-sm">
+            <summary class="mx-4 my-3 sm:mx-5">
               {{ $t("project.released", { n: project.progress.length - open.length }) }}
             </summary>
             <EpisodeRow
               v-for="episode in released"
               :key="episode.number"
               :project
-              :episode
+              :episode="bulk.shown(episode)"
               :pending
-              @mark="(role, done) => mark(episode.number, role, done)"
-              @release="release(episode, false)"
+              :is-bulk="bulk.isActive.value"
+              class="border-t"
+              :class="{ 'bg-primary/5': bulk.isChanged(episode.number) }"
+              @mark="(role, done) => markOne(episode, role, done)"
+              @release="releaseOne(episode)"
               @edit="edit(episode)"
-            />
+            >
+              <input
+                v-if="bulk.isActive.value"
+                v-model="bulk.selected.value"
+                type="checkbox"
+                class="size-4 accent-primary"
+                :value="episode.number"
+                :aria-label="$t('bulk.select', { name: entryName(episode) })"
+              />
+            </EpisodeRow>
           </details>
         </template>
-      </section>
+      </UIPanel>
 
-      <section v-if="!single" class="flex flex-col gap-2">
-        <div class="flex min-h-9 items-center justify-between gap-2">
-          <h2 class="font-semibold">{{ $t("project.staff") }}</h2>
+      <UIPanel v-if="!single" :title="$t('project.staff')" flush>
+        <template #actions>
           <StaffDialog
             v-if="servers.canManage(project)"
             v-model:open="isStaffing"
@@ -166,14 +234,20 @@
               {{ $t("common.edit") }}
             </UIButton>
           </StaffDialog>
-        </div>
-        <dl class="grid max-w-96 grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
-          <template v-for="{ role, user } in project.assignees" :key="role.key">
+        </template>
+        <dl class="divide-y text-sm">
+          <div
+            v-for="{ role, user } in project.assignees"
+            :key="role.key"
+            class="flex items-baseline justify-between gap-4 px-4 py-2.5 sm:px-5"
+          >
             <dt class="text-muted-foreground">{{ roleName(role) }}</dt>
-            <dd class="wrap-anywhere">{{ user?.username ?? "-" }}</dd>
-          </template>
+            <dd class="text-end font-medium wrap-anywhere">
+              {{ user?.username ?? "-" }}
+            </dd>
+          </div>
         </dl>
-      </section>
+      </UIPanel>
     </div>
     <EpisodeDialog
       v-model:open="isEditing"
@@ -189,7 +263,12 @@
       :release
     />
   </template>
-  <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("project.missing") }}</p>
+  <EmptyState
+    v-else-if="missing"
+    icon="i-lucide-clapperboard"
+    :text="$t('project.missing')"
+  />
+  <LoadingBlocks v-else :count="2" block="first:h-60 h-96" />
 </template>
 
 <script setup lang="ts">
@@ -211,6 +290,15 @@ const released = computed(() => project.value?.progress.filter((e) => e.finished
 const single = computed(() =>
   project.value && isSingle(project.value) ? project.value.progress[0] : undefined,
 );
+const share = computed(() => {
+  const items =
+    single.value?.finished === false ? single.value.statuses : project.value?.progress;
+
+  return {
+    done: items?.filter(({ finished }) => finished).length ?? 0,
+    total: items?.length ?? 0,
+  };
+});
 const { unit, unitInText } = useUnit(() => project.value ?? { kind: "SERIES" });
 const partners = computed(
   () =>
@@ -260,6 +348,30 @@ const canChange = computed(
         servers.canMark(project.value!, role.key),
       )),
 );
+
+const bulk = useBulk(project, silent, (progress, updated) => {
+  if (project.value) {
+    project.value = { ...project.value, progress, updated };
+  }
+});
+
+function markOne({ number }: Episode, role: string, finished: boolean) {
+  if (bulk.isActive.value) {
+    bulk.mark([number], role, finished);
+  } else {
+    mark(number, role, finished);
+  }
+}
+
+function releaseOne(episode: Episode) {
+  if (bulk.isActive.value) {
+    bulk.release([episode.number], !bulk.shown(episode).finished);
+  } else if (episode.finished) {
+    void release(episode, false);
+  } else {
+    ask(episode);
+  }
+}
 
 const isEditing = ref(false);
 const isStaffing = ref(false);

@@ -1,8 +1,9 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("about.header") }}</h1>
   <p class="text-sm">{{ $t("about.text") }}</p>
-  <ul class="flex flex-col gap-2 text-sm">
-    <li v-for="{ name, url } in links" :key="url">
+  <ul class="flex flex-col gap-3 text-sm">
+    <li v-for="{ name, url, icon } in links" :key="url" class="flex items-center gap-2.5">
+      <Icon :name="icon" class="size-4 text-muted-foreground" />
       <a
         :href="url"
         target="_blank"
@@ -28,7 +29,7 @@
       </li>
     </ul>
   </section>
-  <NuxtLink to="/" class="text-sm underline underline-offset-4">
+  <NuxtLink to="/" class="self-start text-sm underline underline-offset-4">
     {{ $t("common.back") }}
   </NuxtLink>
 </template>
@@ -52,9 +53,17 @@ const CREDITS = [
 
 const { t } = useI18n();
 const links = computed(() => [
-  { name: t("app.source"), url: "https://github.com/naoTimesdev/ui" },
-  { name: t("about.docs"), url: "https://naoti.me/docs" },
-  { name: t("about.support"), url: "https://trakteer.id/noaione" },
+  {
+    name: t("app.source"),
+    url: "https://github.com/naoTimesdev/ui",
+    icon: "i-lucide-code-xml",
+  },
+  { name: t("about.docs"), url: "https://naoti.me/docs", icon: "i-lucide-book-open" },
+  {
+    name: t("about.support"),
+    url: "https://trakteer.id/noaione",
+    icon: "i-lucide-heart",
+  },
 ]);
 
 useHead({ title: () => t("about.header") });

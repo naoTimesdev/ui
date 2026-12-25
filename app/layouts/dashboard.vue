@@ -1,10 +1,24 @@
 <template>
-  <header class="border-b">
-    <nav class="mx-auto flex h-14 max-w-screen-2xl items-center gap-3 px-4 sm:px-8">
-      <NuxtLink to="/dashboard" class="shrink-0"><AppLogo /></NuxtLink>
+  <header class="sticky top-0 z-30 border-b bg-card">
+    <nav
+      class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-3 px-4 sm:px-8"
+    >
+      <NuxtLink to="/dashboard" class="flex h-14 shrink-0 items-center">
+        <AppLogo />
+      </NuxtLink>
       <UIDropdownMenu v-if="servers.servers.length > 0">
         <UIDropdownMenuTrigger as-child>
-          <UIButton variant="ghost" size="sm" class="min-w-0 shrink">
+          <UIButton
+            variant="ghost"
+            size="sm"
+            class="max-w-60 min-w-0 flex-1 justify-start sm:flex-none"
+          >
+            <NameAvatar
+              v-if="servers.active"
+              :name="servers.active.name"
+              :image="servers.active.avatar"
+              class="size-6 rounded-sm text-[0.625rem]"
+            />
             <span class="truncate">{{
               servers.active?.name ?? $t("nav.allServers")
             }}</span>
@@ -22,29 +36,51 @@
               :value="server.id"
               @select="toProjects"
             >
+              <NameAvatar
+                :name="server.name"
+                :image="server.avatar"
+                class="size-6 rounded-sm text-[0.625rem]"
+              />
               {{ server.name }}
             </UIDropdownMenuRadioItem>
           </UIDropdownMenuRadioGroup>
           <UIDropdownMenuSeparator />
           <UIDropdownMenuItem @select="navigateTo('/dashboard/new')">
-            <Icon name="i-lucide-plus" class="me-2 size-4" />
+            <Icon name="i-lucide-plus" class="size-4" />
             {{ $t("server.add") }}
           </UIDropdownMenuItem>
         </UIDropdownMenuContent>
       </UIDropdownMenu>
-      <div class="ms-auto flex items-center gap-3">
+      <!-- Under the rest if there is no space next to it -->
+      <div
+        v-if="servers.active"
+        class="order-last flex w-full gap-6 overflow-x-auto text-sm lg:order-none lg:ms-4 lg:w-auto"
+      >
+        <NuxtLink
+          v-for="tab in tabs"
+          :key="tab.to"
+          :to="tab.to"
+          class="flex shrink-0 items-center gap-2 border-b-2 pt-1 pb-2.5 transition-colors lg:h-14 lg:pt-0.5 lg:pb-0"
+          :class="
+            tab.active
+              ? 'border-primary font-semibold text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
+          "
+        >
+          <Icon :name="tab.icon" class="size-4" />
+          {{ tab.name }}
+        </NuxtLink>
+      </div>
+      <div class="ms-auto flex items-center gap-2">
         <DarkToggle />
         <UIDropdownMenu v-if="auth.user">
           <UIDropdownMenuTrigger as-child>
-            <button type="button" class="rounded-full" :aria-label="$t('nav.account')">
-              <UIAvatar class="size-9">
-                <UIAvatarImage
-                  v-if="auth.user.avatar"
-                  :src="imageUrl(auth.user.avatar.url)"
-                  alt=""
-                />
-                <UIAvatarFallback>{{ initials(auth.user.username) }}</UIAvatarFallback>
-              </UIAvatar>
+            <button
+              type="button"
+              class="rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden"
+              :aria-label="$t('nav.account')"
+            >
+              <NameAvatar :name="auth.user.username" :image="auth.user.avatar" />
             </button>
           </UIDropdownMenuTrigger>
           <UIDropdownMenuContent align="end" class="w-52">
@@ -53,49 +89,39 @@
             }}</UIDropdownMenuLabel>
             <UIDropdownMenuSeparator />
             <UIDropdownMenuItem @select="navigateTo('/dashboard/profile')">
+              <Icon name="i-lucide-user" class="size-4" />
               {{ $t("nav.account") }}
             </UIDropdownMenuItem>
             <UIDropdownMenuItem
               v-if="auth.user.kind !== 'USER'"
               @select="navigateTo('/dashboard/servers')"
             >
+              <Icon name="i-lucide-server" class="size-4" />
               {{ $t("nav.allServers") }}
             </UIDropdownMenuItem>
             <UIDropdownMenuItem
               v-if="auth.user.kind !== 'USER'"
               @select="navigateTo('/dashboard/users')"
             >
+              <Icon name="i-lucide-users" class="size-4" />
               {{ $t("nav.users") }}
             </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="navigateTo('/about')">
+              <Icon name="i-lucide-info" class="size-4" />
               {{ $t("about.header") }}
             </UIDropdownMenuItem>
             <UIDropdownMenuItem @select="auth.logout().catch(fail)">
+              <Icon name="i-lucide-log-out" class="size-4" />
               {{ $t("nav.logout") }}
             </UIDropdownMenuItem>
           </UIDropdownMenuContent>
         </UIDropdownMenu>
       </div>
     </nav>
-    <nav
-      v-if="servers.active"
-      class="mx-auto flex max-w-screen-2xl gap-6 overflow-x-auto px-4 text-sm sm:px-8"
-      :aria-label="servers.active.name"
-    >
-      <NuxtLink
-        v-for="tab in tabs"
-        :key="tab.to"
-        :to="tab.to"
-        class="shrink-0 border-b-2 border-transparent pb-2.5 text-muted-foreground hover:text-foreground"
-        exact-active-class="border-foreground! font-semibold text-foreground!"
-      >
-        {{ tab.name }}
-      </NuxtLink>
-    </nav>
   </header>
   <div
     v-if="auth.user?.discord?.reconnect && !isLater"
-    class="border-b bg-muted px-4 py-2 text-sm sm:px-8"
+    class="border-b bg-primary/10 px-4 py-2 text-sm sm:px-8"
   >
     <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-4 gap-y-2">
       <span>{{ connect.error.value ?? $t("discord.reconnectText") }}</span>
@@ -130,13 +156,34 @@ const { t } = useI18n();
 const route = useRoute();
 const connect = useDiscordConnect();
 const isLater = useSessionStorage("naotimesui.reconnect-later", false);
-const tabs = computed(() => [
-  { to: "/dashboard", name: t("nav.projects") },
-  ...(servers.active && servers.isAtLeast(servers.active.id, "ADMIN")
-    ? [{ to: `/dashboard/servers/${servers.active.id}/rss`, name: "RSS" }]
-    : []),
-  { to: `/dashboard/servers/${servers.active?.id}`, name: t("nav.settings") },
-]);
+const tabs = computed(() => {
+  const settings = `/dashboard/servers/${servers.active?.id}`;
+
+  return [
+    {
+      to: "/dashboard",
+      name: t("nav.projects"),
+      icon: "i-lucide-clapperboard",
+      active: /^\/dashboard(\/projects|\/?$)/.test(route.path),
+    },
+    ...(servers.active && servers.isAtLeast(servers.active.id, "ADMIN")
+      ? [
+          {
+            to: `${settings}/rss`,
+            name: "RSS",
+            icon: "i-lucide-rss",
+            active: route.path.startsWith(`${settings}/rss`),
+          },
+        ]
+      : []),
+    {
+      to: settings,
+      name: t("nav.settings"),
+      icon: "i-lucide-settings",
+      active: route.path === settings,
+    },
+  ];
+});
 
 function toProjects() {
   if (route.path !== "/dashboard") {

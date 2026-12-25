@@ -34,11 +34,11 @@
 
 @layer base {
   :root {
-    --background: hsl(0 0% 100%);
+    --background: hsl(240 20% 98%);
     --foreground: hsl(240 10% 3.9%);
 
     --muted: hsl(240 4.8% 95.9%);
-    --muted-foreground: hsl(240 3.8% 46.1%);
+    --muted-foreground: hsl(240 4% 42%);
 
     --popover: hsl(0 0% 100%);
     --popover-foreground: hsl(240 10% 3.9%);
@@ -47,10 +47,10 @@
     --card-foreground: hsl(240 10% 3.9%);
 
     --border: hsl(240 5.9% 90%);
-    --input: hsl(240 5.9% 90%);
+    --input: hsl(240 6% 84%);
 
-    --primary: hsl(240 5.9% 10%);
-    --primary-foreground: hsl(0 0% 98%);
+    --primary: hsl(338 72% 42%);
+    --primary-foreground: hsl(0 0% 100%);
 
     --secondary: hsl(240 4.8% 95.9%);
     --secondary-foreground: hsl(240 5.9% 10%);
@@ -61,8 +61,9 @@
     --destructive: hsl(0 84.2% 60.2%);
     --destructive-foreground: hsl(0 0% 98%);
 
-    --ring: hsl(240 10% 3.9%);
+    --ring: hsl(338 72% 42%);
 
+    /* The pink of the logo is for what matters: the main button, where you are, and progress */
     --radius: 0.5rem;
   }
 
@@ -70,31 +71,36 @@
     --background: hsl(240 10% 3.9%);
     --foreground: hsl(0 0% 98%);
 
-    --muted: hsl(240 3.7% 15.9%);
+    --muted: hsl(240 4% 15%);
     --muted-foreground: hsl(240 5% 64.9%);
 
-    --popover: hsl(240 10% 3.9%);
+    --popover: hsl(240 7% 9%);
     --popover-foreground: hsl(0 0% 98%);
 
-    --card: hsl(240 10% 3.9%);
+    --card: hsl(240 7% 7.5%);
     --card-foreground: hsl(0 0% 98%);
 
-    --border: hsl(240 3.7% 15.9%);
-    --input: hsl(240 3.7% 15.9%);
+    --border: hsl(240 5% 17%);
+    --input: hsl(240 5% 24%);
 
-    --primary: hsl(0 0% 98%);
-    --primary-foreground: hsl(240 5.9% 10%);
+    --primary: hsl(340 85% 76%);
+    --primary-foreground: hsl(340 60% 12%);
 
-    --secondary: hsl(240 3.7% 15.9%);
+    --secondary: hsl(240 4% 15%);
     --secondary-foreground: hsl(0 0% 98%);
 
-    --accent: hsl(240 3.7% 15.9%);
+    --accent: hsl(240 4% 17%);
     --accent-foreground: hsl(0 0% 98%);
 
-    --destructive: hsl(0 62.8% 30.6%);
+    --destructive: hsl(0 65% 42%);
     --destructive-foreground: hsl(0 0% 98%);
 
-    --ring: hsl(240 4.9% 83.9%);
+    --ring: hsl(340 85% 76%);
+  }
+
+  /* For scroll bars and date pickers. Not in the embed: a dark page inside of a light one is not transparent */
+  .dark:not(:has(body.bg-transparent)) {
+    color-scheme: dark;
   }
 
   * {
@@ -106,8 +112,47 @@
   }
 
   button:not(:disabled),
+  summary,
   select:not(:disabled) {
     cursor: pointer;
+  }
+
+  /* The arrow of the browser looks different everywhere, and sticks to the edge */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.625rem center;
+    background-size: 1rem;
+    background-repeat: no-repeat;
+  }
+
+  select:dir(rtl) {
+    background-position-x: 0.625rem;
+  }
+
+  /* Not wider than its text, a click next to it should do nothing */
+  summary {
+    @apply flex w-fit items-center gap-1.5 text-sm font-medium;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      @apply size-1.5 border-e-2 border-b-2 border-current transition-transform;
+
+      content: "";
+      margin-inline: 0.25rem;
+      rotate: -45deg;
+    }
+
+    &:dir(rtl)::before {
+      rotate: 45deg;
+    }
+
+    details[open] > &::before {
+      rotate: 45deg;
+    }
   }
 }
 
@@ -127,6 +172,21 @@
 
 @utility variation-slant-* {
   --font-variable-slnt: --value([number]);
+}
+
+/* A checkbox for what is on or off right away, without saving a form */
+@utility switch {
+  @apply relative h-5 w-9 shrink-0 appearance-none rounded-full bg-input transition-colors checked:bg-primary disabled:opacity-50;
+
+  &::before {
+    @apply absolute inset-y-0.5 inset-s-0.5 aspect-square rounded-full bg-white shadow-sm transition-[inset-inline-start];
+
+    content: "";
+  }
+
+  &:checked::before {
+    inset-inline-start: 1.125rem;
+  }
 }
 
 @layer components {

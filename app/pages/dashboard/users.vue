@@ -1,28 +1,20 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("nav.users") }}</h1>
-  <UIInput
-    v-model="search"
-    type="search"
-    class="max-w-sm"
-    :placeholder="$t('user.search')"
-    :aria-label="$t('user.search')"
-  />
-  <ul class="flex flex-col" :aria-busy="pending">
+  <SearchInput v-model="search" :label="$t('user.search')" />
+  <LoadingBlocks v-if="pending && users.length === 0" :count="6" block="h-16" />
+  <ul v-if="users.length" class="divide-y rounded-lg border bg-card" :aria-busy="pending">
     <li
       v-for="user in users"
       :key="user.id"
-      class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t py-3"
+      class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5"
     >
-      <UIAvatar class="size-9">
-        <UIAvatarImage v-if="user.avatar" :src="imageUrl(user.avatar.url)" alt="" />
-        <UIAvatarFallback>{{ initials(user.username) }}</UIAvatarFallback>
-      </UIAvatar>
+      <NameAvatar :name="user.username" :image="user.avatar" />
       <div class="min-w-0 grow basis-28 text-sm">
         <p class="font-semibold wrap-anywhere">
           {{ user.username }}
-          <span v-if="user.kind !== 'USER'" class="font-normal text-muted-foreground">
-            · {{ $t("user.admin") }}
-          </span>
+          <UIBadge v-if="user.kind !== 'USER'" accent class="ms-1">
+            {{ $t("user.admin") }}
+          </UIBadge>
         </p>
         <p class="text-xs wrap-anywhere text-muted-foreground">
           <template v-if="user.discord">{{ user.discord.id }} · </template>
@@ -33,35 +25,39 @@
           }}
         </p>
       </div>
-      <UIButton
-        size="sm"
-        variant="outline"
-        :aria-label="$t('member.editName', { name: user.username })"
-        @click="edit(user)"
-      >
-        {{ $t("common.edit") }}
-      </UIButton>
-      <ConfirmDialog
-        v-if="user.kind === 'USER'"
-        :title="$t('user.deleteTitle', { name: user.username })"
-        :text="$t('user.deleteText')"
-        :typed="user.username"
-        :action="$t('user.delete')"
-        :run="() => remove(user.id)"
-      >
+      <div class="ms-auto flex gap-1">
         <UIButton
           size="sm"
-          variant="ghost"
-          :aria-label="$t('user.deleteName', { name: user.username })"
+          variant="outline"
+          :aria-label="$t('member.editName', { name: user.username })"
+          @click="edit(user)"
         >
-          {{ $t("common.remove") }}
+          {{ $t("common.edit") }}
         </UIButton>
-      </ConfirmDialog>
+        <ConfirmDialog
+          v-if="user.kind === 'USER'"
+          :title="$t('user.deleteTitle', { name: user.username })"
+          :text="$t('user.deleteText')"
+          :typed="user.username"
+          :action="$t('user.delete')"
+          :run="() => remove(user.id)"
+        >
+          <UIButton
+            size="sm"
+            variant="ghost"
+            :aria-label="$t('user.deleteName', { name: user.username })"
+          >
+            {{ $t("common.remove") }}
+          </UIButton>
+        </ConfirmDialog>
+      </div>
     </li>
   </ul>
-  <p v-if="!pending && users.length === 0" class="py-16 text-center text-sm">
-    {{ $t("user.none") }}
-  </p>
+  <EmptyState
+    v-if="!pending && users.length === 0"
+    icon="i-lucide-users"
+    :text="$t('user.none')"
+  />
   <UIButton
     v-if="cursor"
     variant="outline"

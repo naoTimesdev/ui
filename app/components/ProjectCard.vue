@@ -1,21 +1,28 @@
 <template>
-  <article class="flex gap-4 rounded-md border p-4">
-    <NuxtLink :to="link" class="shrink-0" tabindex="-1" aria-hidden="true">
+  <article
+    class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-lg border bg-card p-4 transition-colors hover:border-muted-foreground/40"
+  >
+    <NuxtLink
+      :to="link"
+      class="self-start sm:row-span-2"
+      tabindex="-1"
+      aria-hidden="true"
+    >
       <img
         :src="imageUrl(project.poster.image.url)"
         alt=""
         loading="lazy"
-        class="h-24 w-17 rounded-sm bg-muted object-cover"
+        class="h-28 w-20 rounded-md bg-muted object-cover sm:h-36 sm:w-26"
       />
     </NuxtLink>
-    <div class="flex min-w-0 grow flex-col gap-2">
+    <div class="flex min-w-0 flex-col gap-3">
       <div>
         <h2 class="font-semibold wrap-break-word">
           <NuxtLink :to="link" class="underline-offset-4 hover:underline">
             {{ project.title }}
           </NuxtLink>
         </h2>
-        <p class="text-xs text-muted-foreground">
+        <p class="mt-0.5 text-xs text-muted-foreground">
           <template v-if="showServer">{{ project.creator.name }} · </template>
           <template v-if="!episode">{{ $t("project.noEpisodes") }}</template>
           <template v-else-if="episode.finished">{{
@@ -38,36 +45,42 @@
         </p>
         <p
           v-if="episode?.delayReason && !episode.finished"
-          class="mt-1 text-xs text-yellow-700 dark:text-yellow-400"
+          class="mt-1 flex gap-1.5 text-xs text-yellow-700 dark:text-yellow-400"
         >
+          <Icon name="i-lucide-clock-alert" class="mt-0.5 size-3 shrink-0" />
           {{ $t("project.delay", { reason: episode.delayReason }) }}
         </p>
       </div>
-      <div v-if="episode && !episode.finished" class="flex flex-wrap items-center gap-3">
-        <EpisodeRoles
-          :project
-          :episode
-          @mark="(role, done) => mark(episode!.number, role, done)"
-        />
-        <UIButton
-          v-if="servers.canRelease(project)"
-          size="sm"
-          class="h-8"
-          :variant="ready ? 'default' : 'outline'"
-          :disabled="pending"
-          @click="ask"
-        >
-          {{ $t("progress.release") }}
-        </UIButton>
-      </div>
-      <ReleaseDialog
-        v-model:open="isReleasing"
-        :project
-        :episode="releasing"
-        :pending
-        :release
-      />
+      <ProgressBar v-if="episode" :done="progress.done" :total="progress.total" />
     </div>
+    <div
+      v-if="episode && !episode.finished"
+      class="col-span-2 flex flex-wrap items-end justify-end gap-3 sm:col-span-1 sm:self-end"
+    >
+      <EpisodeRoles
+        class="flex-1 basis-40"
+        :project
+        :episode
+        @mark="(role, done) => mark(episode!.number, role, done)"
+      />
+      <UIButton
+        v-if="servers.canRelease(project)"
+        size="sm"
+        class="h-8"
+        :variant="ready ? 'default' : 'outline'"
+        :disabled="pending"
+        @click="ask"
+      >
+        {{ $t("progress.release") }}
+      </UIButton>
+    </div>
+    <ReleaseDialog
+      v-model:open="isReleasing"
+      :project
+      :episode="releasing"
+      :pending
+      :release
+    />
   </article>
 </template>
 
@@ -80,6 +93,23 @@ const { unit } = useUnit(() => props.project);
 const link = computed(() => `/dashboard/projects/${props.project.id}`);
 const episode = computed(() => props.project.progress[0]);
 const ready = computed(() => episode.value?.statuses.every(({ finished }) => finished));
+
+// The episodes before this one, as in the text above it. Without episodes it is what the staff has done
+const progress = computed(() => {
+  const { count } = props.project;
+  const { number = 1, finished = false, statuses = [] } = episode.value ?? {};
+
+  if (finished) {
+    return { done: 1, total: 1 };
+  }
+
+  return isSingle(props.project)
+    ? {
+        done: statuses.filter((status) => status.finished).length,
+        total: statuses.length,
+      }
+    : { done: number - 1, total: count };
+});
 
 const isReleasing = ref(false);
 // The next episode takes the place of this one, while the dialog still closes

@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-1.5">
     <label
-      class="relative block size-24 cursor-pointer overflow-hidden rounded-md border bg-muted focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 hover:brightness-90"
+      class="relative block size-24 cursor-pointer overflow-hidden rounded-lg border bg-muted focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 hover:brightness-90"
       :class="$props.class"
     >
       <span class="sr-only">{{ label }}</span>

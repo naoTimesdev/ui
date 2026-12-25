@@ -1,6 +1,6 @@
 <template>
   <h1 class="text-center text-xl font-semibold">{{ $t("login.header") }}</h1>
-  <UIButton size="lg" :disabled="pending" @click="discord">
+  <UIButton size="lg" variant="discord" :disabled="pending" @click="discord">
     <Icon name="i-simple-icons-discord" class="size-5" />
     {{ $t("login.discord") }}
   </UIButton>

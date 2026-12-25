@@ -279,6 +279,14 @@
     "createRole": "このプロジェクトの Discord ロールを作成",
     "roleFailed": "プロジェクトは追加されましたが、Discord ロールを作成できませんでした"
   },
+  "bulk": {
+    "header": "まとめて編集",
+    "selected": "{n}件を選択中",
+    "all": "すべて選択",
+    "select": "{name} を選択",
+    "changes": "{n}件の変更",
+    "sure": "{n}件の変更を保存しますか？"
+  },
   "progress": {
     "done": "完了",
     "notDone": "未完了",
@@ -438,6 +446,7 @@
     "inviteName": "{name} を招待"
   },
   "rss": {
+    "none": "RSS フィードはまだありません",
     "header": "RSS フィード",
     "address": "フィードのアドレス",
     "premium": "プレミアムは {date} まで",

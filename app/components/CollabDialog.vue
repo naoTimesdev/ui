@@ -38,10 +38,7 @@
         :key="server.id"
         class="flex items-center gap-3 border-t py-2 text-sm"
       >
-        <UIAvatar class="size-8 rounded-md">
-          <UIAvatarImage v-if="server.avatar" :src="imageUrl(server.avatar.url)" alt="" />
-          <UIAvatarFallback>{{ initials(server.name) }}</UIAvatarFallback>
-        </UIAvatar>
+        <NameAvatar :name="server.name" :image="server.avatar" class="rounded-md" />
         <span class="min-w-0 grow wrap-anywhere">{{ server.name }}</span>
         <UIButton
           size="sm"

@@ -1,22 +1,14 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("nav.allServers") }}</h1>
-  <UIInput
-    v-model="search"
-    type="search"
-    class="max-w-sm"
-    :placeholder="$t('server.search')"
-    :aria-label="$t('server.search')"
-  />
-  <ul class="flex flex-col" :aria-busy="pending">
+  <SearchInput v-model="search" :label="$t('server.search')" />
+  <LoadingBlocks v-if="pending && found.length === 0" :count="6" block="h-16" />
+  <ul v-if="found.length" class="divide-y rounded-lg border bg-card" :aria-busy="pending">
     <li
       v-for="server in found"
       :key="server.id"
-      class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t py-3"
+      class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5"
     >
-      <UIAvatar class="size-9 rounded-md">
-        <UIAvatarImage v-if="server.avatar" :src="imageUrl(server.avatar.url)" alt="" />
-        <UIAvatarFallback>{{ initials(server.name) }}</UIAvatarFallback>
-      </UIAvatar>
+      <NameAvatar :name="server.name" :image="server.avatar" class="rounded-md" />
       <div class="min-w-0 grow basis-28 text-sm">
         <NuxtLink
           :to="`/dashboard/servers/${server.id}`"
@@ -26,11 +18,11 @@
         </NuxtLink>
         <p class="text-xs text-muted-foreground">
           {{ $t("server.projects", { n: server.projects.pageInfo.total }) }}
-          <template v-if="server.premiums[0]">
-            · {{ $t("rss.premium", { date: day(server.premiums[0].endsAt) }) }}
-          </template>
         </p>
       </div>
+      <UIBadge v-if="server.premiums[0]" accent>
+        {{ $t("rss.premium", { date: day(server.premiums[0].endsAt) }) }}
+      </UIBadge>
       <UIButton
         size="sm"
         variant="outline"
@@ -41,9 +33,11 @@
       </UIButton>
     </li>
   </ul>
-  <p v-if="!pending && found.length === 0" class="py-16 text-center text-sm">
-    {{ $t("project.nothingFound") }}
-  </p>
+  <EmptyState
+    v-if="!pending && found.length === 0"
+    icon="i-lucide-search"
+    :text="$t('project.nothingFound')"
+  />
   <UIButton
     v-if="cursor"
     variant="outline"

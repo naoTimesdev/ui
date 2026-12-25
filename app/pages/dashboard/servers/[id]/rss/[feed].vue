@@ -1,14 +1,15 @@
 <template>
   <NuxtLink
     :to="list"
-    class="self-start text-sm text-muted-foreground underline-offset-4 hover:underline"
+    class="flex items-center gap-1.5 self-start text-sm text-muted-foreground underline-offset-4 hover:underline"
   >
-    ← {{ $t("rss.header") }}
+    <Icon name="i-lucide-arrow-left" class="size-4 rtl:rotate-180" />
+    {{ $t("rss.header") }}
   </NuxtLink>
-  <div v-if="feed" class="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+  <div v-if="feed" class="grid items-start gap-6 lg:grid-cols-2">
     <form
       ref="form"
-      class="flex min-w-0 flex-col gap-4"
+      class="flex min-w-0 flex-col gap-4 rounded-lg border bg-card p-4 sm:p-5"
       @submit.prevent="save.submit"
       @focusin="remember"
     >
@@ -60,10 +61,9 @@
       </UIButton>
     </form>
 
-    <div class="flex min-w-0 flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
+    <div class="flex min-w-0 flex-col gap-6 lg:sticky lg:top-20 lg:self-start">
       <template v-if="values">
-        <section class="flex flex-col gap-3">
-          <h2 class="font-semibold">{{ $t("rss.insert") }}</h2>
+        <UIPanel :title="$t('rss.insert')">
           <ul class="flex flex-wrap gap-2">
             <li v-for="[key, value] in values" :key>
               <UIButton size="sm" variant="outline" :title="value" @click="insert(key)">
@@ -71,9 +71,8 @@
               </UIButton>
             </li>
           </ul>
-        </section>
-        <section class="flex flex-col gap-3">
-          <h2 class="font-semibold">{{ $t("rss.preview") }}</h2>
+        </UIPanel>
+        <UIPanel :title="$t('rss.preview')">
           <FeedPreview
             :message="fill(message)"
             :embed="hasEmbed ? filledEmbed : undefined"
@@ -82,14 +81,15 @@
               timestamped ? (values.get('published') ?? values.get('updated')) : undefined
             "
           />
-        </section>
+        </UIPanel>
       </template>
       <p v-else class="text-sm text-muted-foreground">
         {{ previewError ?? $t(isLoading ? "common.loading" : "rss.empty") }}
       </p>
     </div>
   </div>
-  <p v-else-if="missing" class="py-16 text-center text-sm">{{ $t("errors.7001") }}</p>
+  <EmptyState v-else-if="missing" icon="i-lucide-rss" :text="$t('errors.7001')" />
+  <LoadingBlocks v-else class="lg:grid-cols-2" :count="2" block="h-96" />
 </template>
 
 <script setup lang="ts">

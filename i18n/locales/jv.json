@@ -279,6 +279,14 @@
     "createRole": "Gawe role Discord kanggo proyek iki",
     "roleFailed": "Proyek wis ditambahake, nanging role Discord ora bisa digawe"
   },
+  "bulk": {
+    "header": "Owahi akeh",
+    "selected": "{n} dipilih",
+    "all": "Pilih kabeh",
+    "select": "Pilih {name}",
+    "changes": "{n} owah-owahan",
+    "sure": "Simpen {n} owah-owahan?"
+  },
   "progress": {
     "done": "rampung",
     "notDone": "durung rampung",
@@ -438,6 +446,7 @@
     "inviteName": "Ulemi {name}"
   },
   "rss": {
+    "none": "Durung ana umpan RSS",
     "header": "Umpan RSS",
     "address": "Alamat umpan",
     "premium": "Premium nganti {date}",

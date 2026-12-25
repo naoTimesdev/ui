@@ -20,13 +20,11 @@
         {{ SOURCES[item] }}
       </option>
     </UISelect>
-    <UIInput
+    <SearchInput
       v-model="search"
-      type="search"
-      class="max-w-sm min-w-0"
+      class="max-w-xl"
       autofocus
-      :placeholder="$t('project.searchIn', { source: SOURCES[source] })"
-      :aria-label="$t('project.searchIn', { source: SOURCES[source] })"
+      :label="$t('project.searchIn', { source: SOURCES[source] })"
     />
   </div>
 
@@ -34,7 +32,7 @@
     <li v-for="item in results" :key="item.id">
       <button
         type="button"
-        class="flex size-full gap-3 rounded-md border p-3 text-start text-sm hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        class="flex size-full gap-3 rounded-lg border bg-card p-3 text-start text-sm transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
         @click="choose(item)"
       >
         <img
@@ -59,9 +57,11 @@
       </button>
     </li>
   </ul>
-  <p v-if="results?.length === 0 && !pending" class="py-16 text-center text-sm">
-    {{ $t("project.nothingFound") }}
-  </p>
+  <EmptyState
+    v-if="results?.length === 0 && !pending"
+    icon="i-lucide-search"
+    :text="$t('project.nothingFound')"
+  />
 
   <UIDialog v-model:open="isOpen" :title="chosen?.title ?? ''">
     <form v-if="chosen" class="flex flex-col gap-4" @submit.prevent="create.submit">

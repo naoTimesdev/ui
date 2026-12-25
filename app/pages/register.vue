@@ -34,7 +34,7 @@
   </form>
   <NuxtLink
     :to="{ path: '/', query: route.query }"
-    class="text-center text-sm underline-offset-4 hover:underline"
+    class="self-center text-sm underline-offset-4 hover:underline"
   >
     {{ $t("register.login") }}
   </NuxtLink>

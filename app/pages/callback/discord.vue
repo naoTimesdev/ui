@@ -30,7 +30,7 @@
     <NuxtLink
       v-if="error"
       to="/"
-      class="text-center text-sm underline underline-offset-4"
+      class="self-center text-sm underline underline-offset-4"
     >
       {{ $t("common.back") }}
     </NuxtLink>

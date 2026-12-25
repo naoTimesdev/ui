@@ -279,6 +279,14 @@
     "createRole": "Cipta peranan Discord untuk projek ini",
     "roleFailed": "Projek sudah ditambah, tetapi peranan Discord tidak dapat dicipta"
   },
+  "bulk": {
+    "header": "Ubah banyak",
+    "selected": "{n} dipilih",
+    "all": "Pilih semua",
+    "select": "Pilih {name}",
+    "changes": "{n} perubahan",
+    "sure": "Simpan {n} perubahan?"
+  },
   "progress": {
     "done": "selesai",
     "notDone": "belum selesai",
@@ -438,6 +446,7 @@
     "inviteName": "Jemput {name}"
   },
   "rss": {
+    "none": "Belum ada suapan RSS",
     "header": "Suapan RSS",
     "address": "Alamat suapan",
     "premium": "Premium sehingga {date}",

@@ -16,7 +16,7 @@
       {{ $t("forgot.submit") }}
     </UIButton>
   </form>
-  <NuxtLink to="/" class="text-center text-sm underline-offset-4 hover:underline">
+  <NuxtLink to="/" class="self-center text-sm underline-offset-4 hover:underline">
     {{ $t("common.back") }}
   </NuxtLink>
 </template>

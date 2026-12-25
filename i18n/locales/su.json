@@ -279,6 +279,14 @@
     "createRole": "Jieun role Discord pikeun proyék ieu",
     "roleFailed": "Proyék geus ditambahkeun, tapi role Discord teu bisa dijieun"
   },
+  "bulk": {
+    "header": "Robah loba",
+    "selected": "{n} dipilih",
+    "all": "Pilih sadayana",
+    "select": "Pilih {name}",
+    "changes": "{n} parobahan",
+    "sure": "Simpen {n} parobahan?"
+  },
   "progress": {
     "done": "réngsé",
     "notDone": "can réngsé",
@@ -438,6 +446,7 @@
     "inviteName": "Ulem {name}"
   },
   "rss": {
+    "none": "Can aya eupan RSS",
     "header": "Eupan RSS",
     "address": "Alamat eupan",
     "premium": "Premium nepi ka {date}",
