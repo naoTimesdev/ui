@@ -219,6 +219,7 @@
     "search": "Cari tajuk",
     "status": "Status",
     "statuses": {
+      "ALL": "Semua",
       "ACTIVE": "Berjalan",
       "PAUSED": "Dijeda",
       "ARCHIVED": "Diarkibkan"

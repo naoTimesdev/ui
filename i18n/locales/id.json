@@ -219,6 +219,7 @@
     "search": "Cari judul",
     "status": "Status",
     "statuses": {
+      "ALL": "Semua",
       "ACTIVE": "Berjalan",
       "PAUSED": "Ditunda",
       "ARCHIVED": "Diarsipkan"

@@ -219,6 +219,7 @@
     "search": "Goleki judhul",
     "status": "Status",
     "statuses": {
+      "ALL": "Kabeh",
       "ACTIVE": "Mlaku",
       "PAUSED": "Dileren",
       "ARCHIVED": "Diarsipake"

@@ -3,13 +3,29 @@
   <NewsUnread />
   <CollabInvites @accepted="refresh" />
   <ProjectStats ref="stats" />
-  <div class="flex items-center gap-3">
+  <div class="flex flex-wrap items-center gap-3">
     <SearchInput v-model="search" :loading="pending" :label="$t('project.search')" />
-    <UISelect v-model="status" :aria-label="$t('project.status')">
-      <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
+    <div
+      role="group"
+      :aria-label="$t('project.status')"
+      class="inline-flex rounded-md border bg-muted/60 p-0.5 text-sm"
+    >
+      <button
+        v-for="item in STATUS_FILTERS"
+        :key="item"
+        type="button"
+        :aria-pressed="status === item"
+        class="rounded-sm px-3 py-1.5 font-medium transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        :class="
+          status === item
+            ? 'bg-card text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'
+        "
+        @click="status = item"
+      >
         {{ $t(`project.statuses.${item}`) }}
-      </option>
-    </UISelect>
+      </button>
+    </div>
     <UIButton
       v-if="canAdd"
       :as="NuxtLink"
@@ -28,7 +44,29 @@
     block="h-44"
   />
   <div
-    v-else
+    v-else-if="status === 'ALL' && groups.length"
+    class="flex flex-col gap-6 transition-opacity"
+    :class="{ 'opacity-60': pending }"
+    :aria-busy="pending"
+  >
+    <section v-for="group in groups" :key="group.status" class="flex flex-col gap-3">
+      <h2 class="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+        {{ $t(`project.statuses.${group.status}`) }}
+        <UIBadge>{{ group.items.length }}</UIBadge>
+      </h2>
+      <div class="grid gap-4 xl:grid-cols-2">
+        <ProjectCard
+          v-for="project in group.items"
+          :key="project.id"
+          :project
+          :show-server="!servers.active && servers.servers.length !== 1"
+          @change="replace"
+        />
+      </div>
+    </section>
+  </div>
+  <div
+    v-else-if="projects.length"
     class="grid gap-4 transition-opacity xl:grid-cols-2"
     :class="{ 'opacity-60': pending }"
     :aria-busy="pending"
@@ -76,6 +114,9 @@ import { NuxtLink } from "#components";
 
 definePageMeta({ layout: "dashboard" });
 
+type StatusFilter = ProjectStatus | "ALL";
+const STATUS_FILTERS: StatusFilter[] = ["ALL", ...PROJECT_STATUSES];
+
 const { t } = useI18n();
 const auth = useAuth();
 const servers = useServers();
@@ -88,7 +129,7 @@ const canAdd = computed(() =>
 );
 
 const search = ref("");
-const status = ref<ProjectStatus>("ACTIVE");
+const status = ref<StatusFilter>("ALL");
 const projects = shallowRef<ProjectWithCurrent[]>([]);
 const total = ref(0);
 const cursor = ref<string | null>(null);
@@ -96,6 +137,13 @@ const pending = ref(true);
 const failed = ref(false);
 const stats = useTemplateRef<{ load: () => Promise<void> }>("stats");
 let latest = 0;
+
+const groups = computed(() =>
+  PROJECT_STATUSES.map((state) => ({
+    status: state,
+    items: projects.value.filter((project) => project.status === state),
+  })).filter((group) => group.items.length > 0),
+);
 
 /** Load the first page, or the one after `after` */
 async function load(after?: string) {
@@ -107,7 +155,7 @@ async function load(after?: string) {
     const { projects: page } = await auth.request(ProjectsQuery, {
       serverIds: servers.activeId ? [servers.activeId] : null,
       search: search.value.trim() || null,
-      status: status.value,
+      status: status.value === "ALL" ? null : status.value,
       cursor: after,
     });
 

@@ -219,6 +219,7 @@
     "search": "چاري تاجوق",
     "status": "ستاتوس",
     "statuses": {
+      "ALL": "سموا",
       "ACTIVE": "برجالن",
       "PAUSED": "دجيدا",
       "ARCHIVED": "دارکيبکن"

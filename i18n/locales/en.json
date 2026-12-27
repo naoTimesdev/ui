@@ -219,6 +219,7 @@
     "search": "Search titles",
     "status": "Status",
     "statuses": {
+      "ALL": "All",
       "ACTIVE": "Active",
       "PAUSED": "Paused",
       "ARCHIVED": "Archived"

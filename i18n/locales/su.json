@@ -219,6 +219,7 @@
     "search": "Téangan judul",
     "status": "Status",
     "statuses": {
+      "ALL": "Sadayana",
       "ACTIVE": "Lumangsung",
       "PAUSED": "Direureuhkeun",
       "ARCHIVED": "Diarsipkeun"

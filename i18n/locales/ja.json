@@ -219,6 +219,7 @@
     "search": "タイトルを検索",
     "status": "状態",
     "statuses": {
+      "ALL": "すべて",
       "ACTIVE": "進行中",
       "PAUSED": "一時停止",
       "ARCHIVED": "アーカイブ済み"
