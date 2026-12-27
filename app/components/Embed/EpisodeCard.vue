@@ -114,7 +114,7 @@ const formattedAirDate = computed(() => {
 });
 
 function localizeRole(role: { key: string; name: string }) {
-  return role.name === defaultRoleName(role.key)
+  return isDefaultRoleName(role.key, role.name)
     ? t(`embed.card.roles.${role.key}`, [], { locale: props.language })
     : role.name;
 }

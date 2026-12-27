@@ -2945,9 +2945,14 @@ type QuerySearchRoot {
 		preferTitle: ExternalSearchTitlePrefer
 	): [ExternalSearch!]!
 	"""
-	Get all the default roles list that can be used
+	Get all the default roles list that can be used (Indonesian by default)
 	"""
-	defaultRoles: [DefaultRolesGQL!]!
+	defaultRoles(
+		"""
+		Locale for role names (defaults to `id`, supports `id` and `en`)
+		"""
+		locale: String
+	): [DefaultRolesGQL!]!
 }
 
 """

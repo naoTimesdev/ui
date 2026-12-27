@@ -1,12 +1,12 @@
-/** What the API calls the roles that every project starts with */
-const DEFAULT_NAMES: Record<string, string> = {
-  TL: "Translator",
-  TLC: "Translation Checker",
-  ENC: "Encoder",
-  ED: "Editor",
-  TM: "Timer",
-  TS: "Typesetter",
-  QC: "Quality Checker",
+/** What the API calls the roles that every project starts with (Indonesian by default) */
+const DEFAULT_NAMES: Record<string, readonly string[]> = {
+  TL: ["Penerjemah", "Translator"],
+  TLC: ["Pemeriksa Terjemahan", "Translation Checker"],
+  ENC: ["Pengolah Video", "Encoder"],
+  ED: ["Penggubah Skrip", "Editor"],
+  TM: ["Penata Waktu", "Timer"],
+  TS: ["Penata Rias", "Typesetter"],
+  QC: ["Pemeriksa Akhir", "Quality Checker"],
 };
 
 interface NamedRole {
@@ -19,7 +19,12 @@ export function useRoleName() {
   const { t } = useI18n();
 
   return (role: NamedRole) =>
-    role.name === DEFAULT_NAMES[role.key] ? t(`embed.card.roles.${role.key}`) : role.name;
+    isDefaultRoleName(role.key, role.name)
+      ? t(`embed.card.roles.${role.key}`)
+      : role.name;
 }
 
-export const defaultRoleName = (key: string) => DEFAULT_NAMES[key];
+export const isDefaultRoleName = (key: string, name: string) =>
+  DEFAULT_NAMES[key]?.includes(name) ?? false;
+
+export const defaultRoleName = (key: string) => DEFAULT_NAMES[key]?.[0];
