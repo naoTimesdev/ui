@@ -141,7 +141,13 @@
   "register": {
     "header": "چيڤتا اکاءون",
     "submit": "چيڤتا اکاءون",
-    "login": "سوده اد اکاءون؟ لوݢ ماسوق"
+    "login": "سوده اد اکاءون؟ لوݢ ماسوق",
+    "method": "قاعده ڤندفترن",
+    "modes": {
+      "password": "کات لالوان",
+      "passkey": "کونچي لالوان"
+    },
+    "submitPasskey": "چيڤتا دڠن کونچي لالوان"
   },
   "forgot": {
     "header": "لوڤا کات لالوان",
@@ -170,7 +176,9 @@
     "login": "اي-ميل دان کات لالوان",
     "unverified": "اي-ميل بلوم دصحکن.",
     "sendVerification": "هنتر ڤاوتن ڤڠصحن",
-    "verificationSent": "ڤاوتن ڤڠصحن سوده دهنتر"
+    "verificationSent": "ڤاوتن ڤڠصحن سوده دهنتر",
+    "emailOptional": "ايميل (ڤيليهن)",
+    "emailOptionalHint": "اونتوق ڤموليهن اکاءون دان ڤمبريتاهوان"
   },
   "discord": {
     "none": "بلوم دسمبوڠکن",
@@ -184,7 +192,8 @@
     "name": "نام کونچي لالوان",
     "add": "تمبه کونچي لالوان",
     "added": "دتمبه {date}",
-    "removeName": "ڤادم کونچي لالوان {name}"
+    "removeName": "ڤادم کونچي لالوان {name}",
+    "defaultName": "کونچي لالوان"
   },
   "nav": {
     "allServers": "سموا ڤلاين",
@@ -193,7 +202,8 @@
     "logout": "لوݢ کلوار",
     "settings": "تتڤن",
     "users": "ڤڠݢونا",
-    "server": "ڤلاين"
+    "server": "ڤلاين",
+    "status": "ستاتوس ڤلاين"
   },
   "server": {
     "add": "تمبه ڤلاين",
@@ -279,7 +289,15 @@
     "addAlias": "تمبه الياس",
     "removeAlias": "ڤادم الياس {name}",
     "createRole": "چيڤتا ڤرانن Discord اونتوق ڤروجيک اين",
-    "roleFailed": "ڤروجيک سوده دتمبه، تتاڤي ڤرانن Discord تيدق داڤت دچيڤتا"
+    "roleFailed": "ڤروجيک سوده دتمبه، تتاڤي ڤرانن Discord تيدق داڤت دچيڤتا",
+    "quickFilter": "تاڤيس",
+    "quickFilters": {
+      "ALL": "سموا",
+      "MINE": "توݢس ساي",
+      "READY": "سديا سيار"
+    },
+    "startParts": "بيلڠن ڤرمولاءن {unit}",
+    "copySummary": "سالين ريڠکسن"
   },
   "bulk": {
     "done": "سموا سلساي",
@@ -300,7 +318,9 @@
     "silent": "تنڤا ڤڠومومن",
     "releaseSure": "کلوارکن {title}؟",
     "releaseUrl": "ڤاوتن کلوارن",
-    "releaseUrlHint": "بوليه دبيارکن کوسوڠ"
+    "releaseUrlHint": "بوليه دبيارکن کوسوڠ",
+    "roleDone": "{role} دتندا سلساي",
+    "roleUndone": "{role} دتندا بلوم سلساي"
   },
   "errors": {
     "offline": "ڤلاين تيدق داڤت دهوبوڠي، چوبا لاݢي",
@@ -433,7 +453,8 @@
     "listLabel": "ساتو تاجوق ستياڤ باريس",
     "listPlaceholder": "ڤرولوݢ\nباب 1\nباب 2",
     "listCount": "{count} اءيتم اکن دتمبه (مکس 100)",
-    "firstTitle": "تاجوق اونتوق اءيتم #{n} (ڤيليهن)"
+    "firstTitle": "تاجوق اونتوق اءيتم #{n} (ڤيليهن)",
+    "delayCleared": "سبب کليواتن دڤادم"
   },
   "staff": {
     "edit": "اوبه ستاف",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "يڠ بهارو"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "اڠݢرن درڤد {source}",
+    "source": {
+      "project": "سجاره ڤروجيک اين",
+      "server": "سجاره ڤلاين اين",
+      "kind": "جنيس ميديا سروڤا",
+      "global": "ڤوراتا ݢلوبل",
+      "fallback": "ڤرانن برکاءيتن"
+    }
+  },
+  "status": {
+    "header": "ستاتوس ڤلاين",
+    "refresh": "موات سمولا",
+    "failed": "ݢاݢل ممواتکن ستاتوس ڤلاين",
+    "projectsHeader": "ڤروجيک ݢلوبل",
+    "directoryHeader": "ديريکتوري",
+    "totalProjects": "جومله ڤروجيک",
+    "predictor": {
+      "header": "ڤرامل سيارن",
+      "loaded": "اکتيف",
+      "notLoaded": "بلوم دمواتکن",
+      "loadedHint": "موديل راملن اکتيف دان مپدياکن اڠݢرن ETA.",
+      "notLoadedHint": "تياد موديل راملن دمواتکن بوات ماس اين.",
+      "samples": "سمڤل لاتيهن",
+      "projects": "ڤروجيک درڠکومي"
+    }
   }
 }

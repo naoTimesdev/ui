@@ -141,7 +141,13 @@
   "register": {
     "header": "Buat akun",
     "submit": "Buat akun",
-    "login": "Sudah punya akun? Masuk"
+    "login": "Sudah punya akun? Masuk",
+    "method": "Metode pendaftaran",
+    "modes": {
+      "password": "Kata sandi",
+      "passkey": "Kunci sandi"
+    },
+    "submitPasskey": "Buat dengan kunci sandi"
   },
   "forgot": {
     "header": "Lupa kata sandi",
@@ -170,7 +176,9 @@
     "login": "Email dan kata sandi",
     "unverified": "Email belum terverifikasi.",
     "sendVerification": "Kirim tautan verifikasi",
-    "verificationSent": "Tautan verifikasi sudah dikirim"
+    "verificationSent": "Tautan verifikasi sudah dikirim",
+    "emailOptional": "Email (opsional)",
+    "emailOptionalHint": "Untuk pemulihan akun dan notifikasi"
   },
   "discord": {
     "none": "Belum terhubung",
@@ -184,7 +192,8 @@
     "name": "Nama passkey",
     "add": "Tambah passkey",
     "added": "Ditambahkan {date}",
-    "removeName": "Hapus passkey {name}"
+    "removeName": "Hapus passkey {name}",
+    "defaultName": "Kunci sandi"
   },
   "nav": {
     "allServers": "Semua peladen",
@@ -193,7 +202,8 @@
     "logout": "Keluar",
     "settings": "Pengaturan",
     "users": "Pengguna",
-    "server": "Peladen"
+    "server": "Peladen",
+    "status": "Status server"
   },
   "server": {
     "add": "Tambah peladen",
@@ -279,7 +289,15 @@
     "addAlias": "Tambah alias",
     "removeAlias": "Hapus alias {name}",
     "createRole": "Buat role Discord untuk proyek ini",
-    "roleFailed": "Proyek ditambahkan, tetapi role Discord tidak bisa dibuat"
+    "roleFailed": "Proyek ditambahkan, tetapi role Discord tidak bisa dibuat",
+    "quickFilter": "Filter",
+    "quickFilters": {
+      "ALL": "Semua",
+      "MINE": "Tugasku",
+      "READY": "Siap rilis"
+    },
+    "startParts": "Jumlah awal {unit}",
+    "copySummary": "Salin ringkasan"
   },
   "bulk": {
     "done": "Semua selesai",
@@ -300,7 +318,9 @@
     "silent": "Tanpa pengumuman",
     "releaseSure": "Rilis {title}?",
     "releaseUrl": "Tautan rilis",
-    "releaseUrlHint": "Boleh dikosongkan"
+    "releaseUrlHint": "Boleh dikosongkan",
+    "roleDone": "{role} ditandai selesai",
+    "roleUndone": "{role} ditandai belum selesai"
   },
   "errors": {
     "offline": "Server tidak dapat dihubungi, coba lagi",
@@ -433,7 +453,8 @@
     "listLabel": "Satu judul per baris",
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item akan ditambahkan (maks 100)",
-    "firstTitle": "Judul untuk item #{n} (opsional)"
+    "firstTitle": "Judul untuk item #{n} (opsional)",
+    "delayCleared": "Alasan penundaan dihapus"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "Yang baru"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "Perkiraan dari {source}",
+    "source": {
+      "project": "riwayat garapan ini",
+      "server": "riwayat server ini",
+      "kind": "jenis media serupa",
+      "global": "rata-rata global",
+      "fallback": "peran terkait"
+    }
+  },
+  "status": {
+    "header": "Status server",
+    "refresh": "Segarkan",
+    "failed": "Gagal memuat status server",
+    "projectsHeader": "Garapan global",
+    "directoryHeader": "Direktori",
+    "totalProjects": "Total garapan",
+    "predictor": {
+      "header": "Prediktor rilis",
+      "loaded": "Aktif",
+      "notLoaded": "Belum dimuat",
+      "loadedHint": "Model prediksi aktif dan menyediakan perkiraan ETA.",
+      "notLoadedHint": "Belum ada model prediksi yang dimuat.",
+      "samples": "Sampel pelatihan",
+      "projects": "Garapan tercakup"
+    }
   }
 }

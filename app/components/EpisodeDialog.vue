@@ -61,6 +61,8 @@ const emit = defineEmits<{ change: [project: ProjectDetail] }>();
 
 const auth = useAuth();
 const servers = useServers();
+const { t } = useI18n();
+const { tell, fail } = useNotice();
 const open = defineModel<boolean>("open", { required: true });
 const { unit } = useUnit(() => project);
 const title = ref("");
@@ -90,12 +92,31 @@ const save = useSubmit(async () => {
   };
 
   if (Object.keys(change).length > 1) {
+    const clearedDelay = Boolean(episode.delayReason && !reason);
+    const previousDelay = episode.delayReason;
+    const projectId = project.id;
+    const epNumber = episode.number;
     const { updateProject } = await auth.request(UpdateProjectMutation, {
       id: project.id,
       input: { progress: [change] },
     });
 
     emit("change", updateProject);
+
+    if (clearedDelay && previousDelay) {
+      tell(t("episode.delayCleared"), async () => {
+        try {
+          const { updateProject: restored } = await auth.request(UpdateProjectMutation, {
+            id: projectId,
+            input: { progress: [{ number: epNumber, delayReason: previousDelay }] },
+          });
+
+          emit("change", restored);
+        } catch (error) {
+          fail(error);
+        }
+      });
+    }
   }
 
   open.value = false;

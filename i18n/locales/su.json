@@ -141,7 +141,13 @@
   "register": {
     "header": "Jieun akun",
     "submit": "Jieun akun",
-    "login": "Geus boga akun? Asup"
+    "login": "Geus boga akun? Asup",
+    "method": "Cara daptar",
+    "modes": {
+      "password": "Sandi",
+      "passkey": "Konci sandi"
+    },
+    "submitPasskey": "Jieun ku konci sandi"
   },
   "forgot": {
     "header": "Poho kecap sandi",
@@ -170,7 +176,9 @@
     "login": "Surélék jeung kecap sandi",
     "unverified": "Surélék can diverifikasi.",
     "sendVerification": "Kirim tutumbu vérifikasi",
-    "verificationSent": "Tutumbu vérifikasi geus dikirim"
+    "verificationSent": "Tutumbu vérifikasi geus dikirim",
+    "emailOptional": "Email (opsional)",
+    "emailOptionalHint": "Pikeun mulangkeun akun jeung bewara"
   },
   "discord": {
     "none": "Can disambungkeun",
@@ -184,7 +192,8 @@
     "name": "Ngaran passkey",
     "add": "Tambah passkey",
     "added": "Ditambahkeun {date}",
-    "removeName": "Hapus passkey {name}"
+    "removeName": "Hapus passkey {name}",
+    "defaultName": "Konci sandi"
   },
   "nav": {
     "allServers": "Sadaya peladén",
@@ -193,7 +202,8 @@
     "logout": "Kaluar",
     "settings": "Setélan",
     "users": "Pamaké",
-    "server": "Peladén"
+    "server": "Peladén",
+    "status": "Status server"
   },
   "server": {
     "add": "Tambah peladén",
@@ -279,7 +289,15 @@
     "addAlias": "Tambah alias",
     "removeAlias": "Hapus alias {name}",
     "createRole": "Jieun role Discord pikeun proyék ieu",
-    "roleFailed": "Proyék geus ditambahkeun, tapi role Discord teu bisa dijieun"
+    "roleFailed": "Proyék geus ditambahkeun, tapi role Discord teu bisa dijieun",
+    "quickFilter": "Saringan",
+    "quickFilters": {
+      "ALL": "Kabeh",
+      "MINE": "Tugas kuring",
+      "READY": "Siap rilis"
+    },
+    "startParts": "Jumlah awal {unit}",
+    "copySummary": "Salin ringkesan"
   },
   "bulk": {
     "done": "Sadayana réngsé",
@@ -300,7 +318,9 @@
     "silent": "Tanpa bewara",
     "releaseSure": "Rilis {title}?",
     "releaseUrl": "Tutumbu rilis",
-    "releaseUrlHint": "Meunang dikosongkeun"
+    "releaseUrlHint": "Meunang dikosongkeun",
+    "roleDone": "{role} ditandaan rengse",
+    "roleUndone": "{role} ditandaan acan rengse"
   },
   "errors": {
     "offline": "Server teu bisa dihubungi, cobian deui",
@@ -433,7 +453,8 @@
     "listLabel": "Hiji judul unggal baris",
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item bakal ditambahkeun (maks 100)",
-    "firstTitle": "Judul pikeun item #{n} (opsional)"
+    "firstTitle": "Judul pikeun item #{n} (opsional)",
+    "delayCleared": "Alesan telat dihapus"
   },
   "staff": {
     "edit": "Robah staf",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "Nu anyar"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "Perkiraan tina {source}",
+    "source": {
+      "project": "riwayat garapan ieu",
+      "server": "riwayat server ieu",
+      "kind": "jenis media sarua",
+      "global": "rata-rata global",
+      "fallback": "peran patali"
+    }
+  },
+  "status": {
+    "header": "Status server",
+    "refresh": "Segarkeun",
+    "failed": "Gagal ngamuat status server",
+    "projectsHeader": "Garapan global",
+    "directoryHeader": "Direktori",
+    "totalProjects": "Total garapan",
+    "predictor": {
+      "header": "Prediktor rilis",
+      "loaded": "Aktip",
+      "notLoaded": "Acan dimuat",
+      "loadedHint": "Model prediksi aktip sareng nyayogikeun ETA.",
+      "notLoadedHint": "Acan aya model prediksi anu dimuat.",
+      "samples": "Sampel latihan",
+      "projects": "Garapan kawengku"
+    }
   }
 }

@@ -40,6 +40,18 @@
         <p v-if="partners.length" class="text-sm text-muted-foreground">
           {{ $t("embed.card.collabWith", [partners.map(({ name }) => name).join(", ")]) }}
         </p>
+        <p
+          v-if="project.predictedRelease && (!single || !single.finished) && open.length"
+          class="flex items-center gap-1.5 text-xs text-muted-foreground"
+          :title="etaSourceTitle"
+        >
+          <Icon name="i-lucide-sparkles" class="size-3.5 shrink-0" />
+          <span>{{
+            $t("predictor.eta", {
+              range: formatEtaRange(project.predictedRelease, locale),
+            })
+          }}</span>
+        </p>
         <ProgressBar
           v-if="project.progress.length"
           class="my-2 max-w-xl bg-foreground/15"
@@ -47,10 +59,20 @@
         />
       </div>
       <div
-        v-if="servers.canChangeStatus(project)"
+        v-if="servers.canChangeStatus(project) || project.progress.length"
         class="relative col-span-2 flex flex-wrap gap-2 sm:col-span-1"
       >
+        <UIButton
+          v-if="project.progress.length"
+          size="sm"
+          variant="outline"
+          icon="copy"
+          @click="copySummary"
+        >
+          {{ $t("project.copySummary") }}
+        </UIButton>
         <UISelect
+          v-if="servers.canChangeStatus(project)"
           v-model="status"
           class="h-9"
           :disabled="isBusy"
@@ -61,7 +83,7 @@
           </option>
         </UISelect>
         <ProjectEditDialog
-          v-if="servers.canManage(project)"
+          v-if="servers.canChangeStatus(project) && servers.canManage(project)"
           :project
           @change="project = $event"
         >
@@ -71,7 +93,9 @@
         </ProjectEditDialog>
         <CollabDialog
           v-if="
-            servers.canManage(project) && servers.isAtLeast(project.creator.id, 'MANAGER')
+            servers.canChangeStatus(project) &&
+            servers.canManage(project) &&
+            servers.isAtLeast(project.creator.id, 'MANAGER')
           "
           :project
           :partners
@@ -82,7 +106,10 @@
           </UIButton>
         </CollabDialog>
         <ConfirmDialog
-          v-if="servers.isAtLeast(project.creator.id, 'MANAGER')"
+          v-if="
+            servers.canChangeStatus(project) &&
+            servers.isAtLeast(project.creator.id, 'MANAGER')
+          "
           :title="$t('project.deleteTitle', { title: project.title })"
           :text="$t('project.deleteText')"
           :action="$t('project.delete')"
@@ -149,6 +176,7 @@
             :episode="bulk.shown(single)"
             :pending
             :is-bulk="bulk.isActive.value"
+            :role-estimates="roleEstimates"
             @mark="(role, done) => markOne(single!, role, done)"
             @release="releaseOne(single)"
             @edit="edit(single)"
@@ -244,7 +272,16 @@
             :key="role.key"
             class="flex items-baseline justify-between gap-4 px-4 py-2.5 sm:px-5"
           >
-            <dt class="text-muted-foreground">{{ roleName(role) }}</dt>
+            <dt class="text-muted-foreground">
+              {{ roleName(role) }}
+              <span
+                v-if="roleEstimates.get(role.key)"
+                class="ms-1.5 text-xs text-muted-foreground/75 tabular-nums"
+                :title="roleEstimateTitle(roleEstimates.get(role.key)!)"
+              >
+                {{ formatRoleEstimate(roleEstimates.get(role.key)!, locale) }}
+              </span>
+            </dt>
             <dd class="text-end font-medium wrap-anywhere">
               {{ user?.username ?? "-" }}
             </dd>
@@ -282,11 +319,103 @@ const id = route.params.id as string;
 const auth = useAuth();
 const servers = useServers();
 const roleName = useRoleName();
-const { t } = useI18n();
+const { t, te, locale } = useI18n();
 const { tell, fail } = useNotice();
 
 const project = shallowRef<ProjectDetail>();
+const roleEstimates = shallowRef<Map<string, RoleDurationEstimate>>(new Map());
 const missing = ref(false);
+const etaSourceTitle = computed(() => {
+  const source = project.value?.predictedRelease?.source;
+
+  if (!source) {
+    return undefined;
+  }
+
+  const key = `predictor.source.${source}`;
+
+  return te(key) ? t("predictor.sourceTooltip", { source: t(key) }) : source;
+});
+
+function roleEstimateTitle(estimate: RoleDurationEstimate) {
+  const key = `predictor.source.${estimate.source}`;
+
+  return te(key) ? t("predictor.sourceTooltip", { source: t(key) }) : estimate.source;
+}
+
+async function loadRoleEstimates(target: ProjectDetail) {
+  const roles = target.assignees.map(({ role }) => role.key);
+
+  if (roles.length === 0) {
+    roleEstimates.value = new Map();
+
+    return;
+  }
+
+  try {
+    const firstKey = roles[0]!;
+    const firstRes = await auth.request(RoleDurationQuery, {
+      id: target.id,
+      role: firstKey,
+    });
+    const firstEst = firstRes.projects.nodes[0]?.estimatedRoleDuration;
+
+    if (!firstEst) {
+      roleEstimates.value = new Map();
+
+      return;
+    }
+
+    const rest = await Promise.all(
+      roles.slice(1).map(async (role) => {
+        const res = await auth.request(RoleDurationQuery, { id: target.id, role });
+
+        return [role, res.projects.nodes[0]?.estimatedRoleDuration] as const;
+      }),
+    );
+
+    const next = new Map<string, RoleDurationEstimate>([[firstKey, firstEst]]);
+
+    for (const [role, est] of rest) {
+      if (est) {
+        next.set(role, est);
+      }
+    }
+
+    roleEstimates.value = next;
+  } catch {
+    roleEstimates.value = new Map();
+  }
+}
+
+async function copySummary() {
+  const current = project.value;
+
+  if (!current) {
+    return;
+  }
+
+  const item = single.value ?? open.value[0] ?? released.value.at(-1);
+
+  if (!item) {
+    return;
+  }
+
+  const heading = isSingle(current)
+    ? current.title
+    : `${current.title} - ${entryName(item)}`;
+  const statuses = item.statuses
+    .map(({ role, finished }) => (finished ? `~~${role.key}~~` : `**${role.key}**`))
+    .join(" ");
+  const text = statuses ? `${heading}: ${statuses}` : heading;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    tell(t("common.copied"));
+  } catch (error) {
+    fail(error);
+  }
+}
 const open = computed(() => project.value?.progress.filter((e) => !e.finished) ?? []);
 const released = computed(() => project.value?.progress.filter((e) => e.finished) ?? []);
 // Without episodes there is only one thing to show, together with who does it
@@ -322,6 +451,10 @@ async function load() {
   try {
     project.value = (await auth.request(ProjectQuery, { id })).projects.nodes[0];
     missing.value = !project.value;
+
+    if (project.value) {
+      void loadRoleEstimates(project.value);
+    }
   } catch (error) {
     missing.value = !project.value;
     fail(error);

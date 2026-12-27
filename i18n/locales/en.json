@@ -141,7 +141,13 @@
   "register": {
     "header": "Create account",
     "submit": "Create account",
-    "login": "Have an account? Log in"
+    "login": "Have an account? Log in",
+    "method": "Sign up method",
+    "modes": {
+      "password": "Password",
+      "passkey": "Passkey"
+    },
+    "submitPasskey": "Create with passkey"
   },
   "forgot": {
     "header": "Forgot password",
@@ -170,7 +176,9 @@
     "login": "Email and password",
     "unverified": "The email is not verified.",
     "sendVerification": "Send verification link",
-    "verificationSent": "Verification link sent"
+    "verificationSent": "Verification link sent",
+    "emailOptional": "Email (optional)",
+    "emailOptionalHint": "Used for account recovery and notifications"
   },
   "discord": {
     "none": "Not connected",
@@ -184,7 +192,8 @@
     "name": "Passkey name",
     "add": "Add passkey",
     "added": "Added {date}",
-    "removeName": "Remove passkey {name}"
+    "removeName": "Remove passkey {name}",
+    "defaultName": "Passkey"
   },
   "nav": {
     "allServers": "All servers",
@@ -193,7 +202,8 @@
     "logout": "Log out",
     "settings": "Settings",
     "users": "Users",
-    "server": "Server"
+    "server": "Server",
+    "status": "Server status"
   },
   "server": {
     "add": "Add server",
@@ -279,7 +289,15 @@
     "addAlias": "Add alias",
     "removeAlias": "Remove the alias {name}",
     "createRole": "Create a Discord role for this project",
-    "roleFailed": "The project was added, but the Discord role could not be created"
+    "roleFailed": "The project was added, but the Discord role could not be created",
+    "quickFilter": "Filter",
+    "quickFilters": {
+      "ALL": "All",
+      "MINE": "My tasks",
+      "READY": "Ready to release"
+    },
+    "startParts": "Starting number of {unit}s",
+    "copySummary": "Copy summary"
   },
   "bulk": {
     "done": "All done",
@@ -300,7 +318,9 @@
     "silent": "Without announcement",
     "releaseSure": "Release {title}?",
     "releaseUrl": "Release link",
-    "releaseUrlHint": "Optional"
+    "releaseUrlHint": "Optional",
+    "roleDone": "{role} marked done",
+    "roleUndone": "{role} marked not done"
   },
   "errors": {
     "offline": "The server cannot be reached, try again",
@@ -433,7 +453,8 @@
     "listLabel": "One title per line",
     "listPlaceholder": "Prologue\nChapter 1\nChapter 2",
     "listCount": "{count} item(s) will be added (max 100)",
-    "firstTitle": "Title for item #{n} (optional)"
+    "firstTitle": "Title for item #{n} (optional)",
+    "delayCleared": "Delay reason cleared"
   },
   "staff": {
     "edit": "Edit staff",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "What's new"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "Estimated from {source}",
+    "source": {
+      "project": "this project's history",
+      "server": "this server's history",
+      "kind": "similar media type",
+      "global": "global average",
+      "fallback": "related roles"
+    }
+  },
+  "status": {
+    "header": "Server status",
+    "refresh": "Refresh",
+    "failed": "Could not load server status",
+    "projectsHeader": "Global projects",
+    "directoryHeader": "Directory",
+    "totalProjects": "Total projects",
+    "predictor": {
+      "header": "Release predictor",
+      "loaded": "Active",
+      "notLoaded": "Not loaded",
+      "loadedHint": "Prediction model is loaded and serving ETA estimates.",
+      "notLoadedHint": "No prediction model is currently loaded.",
+      "samples": "Training samples",
+      "projects": "Projects covered"
+    }
   }
 }

@@ -222,6 +222,24 @@ export const DisconnectDiscordMutation = graphql(
   `,
   [CurrentUser],
 );
+export const StartPasskeySignupMutation = graphql(`
+  mutation StartPasskeySignup($input: PasskeySignupInputGQL!) {
+    challenge: startPasskeySignup(input: $input) {
+      token
+      options
+    }
+  }
+`);
+export const FinishPasskeySignupMutation = graphql(
+  `
+    mutation FinishPasskeySignup($token: String!, $credential: JSON!, $name: String!) {
+      session: finishPasskeySignup(token: $token, credential: $credential, name: $name) {
+        ...Session
+      }
+    }
+  `,
+  [Session],
+);
 export const StartPasskeyLoginMutation = graphql(`
   mutation StartPasskeyLogin {
     challenge: startPasskeyLogin {
@@ -589,6 +607,50 @@ export const FeedFieldsMutation = graphql(`
   }
 `);
 
+export const ServerStatusQuery = graphql(`
+  query ServerStatus {
+    predictorInfo {
+      loaded
+      sampleCount
+      projectCount
+    }
+    projectStats {
+      total
+      finished
+      ongoing
+      releasedItems
+      waitingItems
+    }
+    servers(perPage: 1) {
+      pageInfo {
+        total
+      }
+    }
+    users(perPage: 1) {
+      pageInfo {
+        total
+      }
+    }
+  }
+`);
+export type ServerStatus = ResultOf<typeof ServerStatusQuery>;
+export const RoleDurationQuery = graphql(`
+  query RoleDuration($id: UlidGQL!, $role: String!) {
+    projects(ids: [$id]) {
+      nodes {
+        estimatedRoleDuration(role: $role) {
+          p50Hours
+          p80Hours
+          source
+        }
+      }
+    }
+  }
+`);
+export type RoleDurationEstimate = NonNullable<
+  ResultOf<typeof RoleDurationQuery>["projects"]["nodes"][number]["estimatedRoleDuration"]
+>;
+
 // All servers, only for admins
 export const ListServersQuery = graphql(`
   query ListServers($search: String, $cursor: UlidGQL) {
@@ -746,6 +808,12 @@ const ProjectWithCurrent = graphql(
   `
     fragment ProjectWithCurrent on ProjectGQL {
       ...Project
+      predictedRelease {
+        p25
+        p50
+        p80
+        source
+      }
       progress(limitLatest: 1) {
         ...Episode
       }
@@ -791,6 +859,12 @@ const ProjectDetail = graphql(
     fragment ProjectDetail on ProjectGQL {
       ...Project
       aliases
+      predictedRelease {
+        p25
+        p50
+        p80
+        source
+      }
       integrations {
         id
         kind

@@ -111,6 +111,13 @@
               <Icon name="i-lucide-users" class="size-4" />
               {{ $t("nav.users") }}
             </UIDropdownMenuItem>
+            <UIDropdownMenuItem
+              v-if="auth.user.kind !== 'USER'"
+              @select="navigateTo('/dashboard/status')"
+            >
+              <Icon name="i-lucide-activity" class="size-4" />
+              {{ $t("nav.status") }}
+            </UIDropdownMenuItem>
             <!-- Next to this menu on a wider screen -->
             <UIDropdownMenuItem class="sm:hidden" @select="navigateTo('/dashboard/news')">
               <Icon name="i-lucide-megaphone" class="size-4" />

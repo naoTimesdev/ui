@@ -141,7 +141,13 @@
   "register": {
     "header": "Gawe akun",
     "submit": "Gawe akun",
-    "login": "Wis duwe akun? Mlebu"
+    "login": "Wis duwe akun? Mlebu",
+    "method": "Cara ndaftar",
+    "modes": {
+      "password": "Sandi",
+      "passkey": "Kunci sandi"
+    },
+    "submitPasskey": "Gawe nganggo kunci sandi"
   },
   "forgot": {
     "header": "Lali tembung sandi",
@@ -170,7 +176,9 @@
     "login": "Email lan tembung sandi",
     "unverified": "Email durung diverifikasi.",
     "sendVerification": "Kirim pranala verifikasi",
-    "verificationSent": "Pranala verifikasi wis dikirim"
+    "verificationSent": "Pranala verifikasi wis dikirim",
+    "emailOptional": "Email (opsional)",
+    "emailOptionalHint": "Kanggo mulihake akun lan kabar"
   },
   "discord": {
     "none": "Durung disambungake",
@@ -184,7 +192,8 @@
     "name": "Jeneng passkey",
     "add": "Tambah passkey",
     "added": "Ditambahake {date}",
-    "removeName": "Busak passkey {name}"
+    "removeName": "Busak passkey {name}",
+    "defaultName": "Kunci sandi"
   },
   "nav": {
     "allServers": "Kabeh peladen",
@@ -193,7 +202,8 @@
     "logout": "Metu",
     "settings": "Setelan",
     "users": "Panganggo",
-    "server": "Peladen"
+    "server": "Peladen",
+    "status": "Status server"
   },
   "server": {
     "add": "Tambah peladen",
@@ -279,7 +289,15 @@
     "addAlias": "Tambah alias",
     "removeAlias": "Busak alias {name}",
     "createRole": "Gawe role Discord kanggo proyek iki",
-    "roleFailed": "Proyek wis ditambahake, nanging role Discord ora bisa digawe"
+    "roleFailed": "Proyek wis ditambahake, nanging role Discord ora bisa digawe",
+    "quickFilter": "Saringan",
+    "quickFilters": {
+      "ALL": "Kabeh",
+      "MINE": "Tugasku",
+      "READY": "Siap rilis"
+    },
+    "startParts": "Jumlah wiwitan {unit}",
+    "copySummary": "Salin ringkesan"
   },
   "bulk": {
     "done": "Kabeh rampung",
@@ -300,7 +318,9 @@
     "silent": "Tanpa woro-woro",
     "releaseSure": "Rilis {title}?",
     "releaseUrl": "Pranala rilis",
-    "releaseUrlHint": "Oleh dikosongake"
+    "releaseUrlHint": "Oleh dikosongake",
+    "roleDone": "{role} ditandhani rampung",
+    "roleUndone": "{role} ditandhani durung rampung"
   },
   "errors": {
     "offline": "Server ora bisa dihubungi, cobanen maneh",
@@ -433,7 +453,8 @@
     "listLabel": "Siji judhul saben baris",
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item bakal ditambahake (maks 100)",
-    "firstTitle": "Judhul kanggo item #{n} (opsional)"
+    "firstTitle": "Judhul kanggo item #{n} (opsional)",
+    "delayCleared": "Alasan telat dibusak"
   },
   "staff": {
     "edit": "Owahi staf",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "Sing anyar"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "Prakiraan saka {source}",
+    "source": {
+      "project": "riwayat garapan iki",
+      "server": "riwayat server iki",
+      "kind": "jinis media padha",
+      "global": "rata-rata global",
+      "fallback": "peran gegandhengan"
+    }
+  },
+  "status": {
+    "header": "Status server",
+    "refresh": "Muat maneh",
+    "failed": "Ora bisa ngemot status server",
+    "projectsHeader": "Garapan global",
+    "directoryHeader": "Direktori",
+    "totalProjects": "Total garapan",
+    "predictor": {
+      "header": "Prediktor rilis",
+      "loaded": "Aktif",
+      "notLoaded": "Durung dimuat",
+      "loadedHint": "Model prediksi aktif lan nyedhiyakake ETA.",
+      "notLoadedHint": "Durung ana model prediksi sing dimuat.",
+      "samples": "Sampel latihan",
+      "projects": "Garapan kacangkup"
+    }
   }
 }

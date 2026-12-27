@@ -141,7 +141,13 @@
   "register": {
     "header": "Cipta akaun",
     "submit": "Cipta akaun",
-    "login": "Sudah ada akaun? Log masuk"
+    "login": "Sudah ada akaun? Log masuk",
+    "method": "Kaedah pendaftaran",
+    "modes": {
+      "password": "Kata laluan",
+      "passkey": "Kunci laluan"
+    },
+    "submitPasskey": "Cipta dengan kunci laluan"
   },
   "forgot": {
     "header": "Lupa kata laluan",
@@ -170,7 +176,9 @@
     "login": "E-mel dan kata laluan",
     "unverified": "E-mel belum disahkan.",
     "sendVerification": "Hantar pautan pengesahan",
-    "verificationSent": "Pautan pengesahan sudah dihantar"
+    "verificationSent": "Pautan pengesahan sudah dihantar",
+    "emailOptional": "E-mel (pilihan)",
+    "emailOptionalHint": "Untuk pemulihan akaun dan pemberitahuan"
   },
   "discord": {
     "none": "Belum disambungkan",
@@ -184,7 +192,8 @@
     "name": "Nama kunci laluan",
     "add": "Tambah kunci laluan",
     "added": "Ditambah {date}",
-    "removeName": "Padam kunci laluan {name}"
+    "removeName": "Padam kunci laluan {name}",
+    "defaultName": "Kunci laluan"
   },
   "nav": {
     "allServers": "Semua pelayan",
@@ -193,7 +202,8 @@
     "logout": "Log keluar",
     "settings": "Tetapan",
     "users": "Pengguna",
-    "server": "Pelayan"
+    "server": "Pelayan",
+    "status": "Status pelayan"
   },
   "server": {
     "add": "Tambah pelayan",
@@ -279,7 +289,15 @@
     "addAlias": "Tambah alias",
     "removeAlias": "Padam alias {name}",
     "createRole": "Cipta peranan Discord untuk projek ini",
-    "roleFailed": "Projek sudah ditambah, tetapi peranan Discord tidak dapat dicipta"
+    "roleFailed": "Projek sudah ditambah, tetapi peranan Discord tidak dapat dicipta",
+    "quickFilter": "Tapis",
+    "quickFilters": {
+      "ALL": "Semua",
+      "MINE": "Tugas saya",
+      "READY": "Sedia siar"
+    },
+    "startParts": "Bilangan permulaan {unit}",
+    "copySummary": "Salin ringkasan"
   },
   "bulk": {
     "done": "Semua selesai",
@@ -300,7 +318,9 @@
     "silent": "Tanpa pengumuman",
     "releaseSure": "Keluarkan {title}?",
     "releaseUrl": "Pautan keluaran",
-    "releaseUrlHint": "Boleh dibiarkan kosong"
+    "releaseUrlHint": "Boleh dibiarkan kosong",
+    "roleDone": "{role} ditanda selesai",
+    "roleUndone": "{role} ditanda belum selesai"
   },
   "errors": {
     "offline": "Pelayan tidak dapat dihubungi, cuba lagi",
@@ -433,7 +453,8 @@
     "listLabel": "Satu tajuk setiap baris",
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item akan ditambah (maks 100)",
-    "firstTitle": "Tajuk untuk item #{n} (pilihan)"
+    "firstTitle": "Tajuk untuk item #{n} (pilihan)",
+    "delayCleared": "Sebab kelewatan dipadam"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "Yang baharu"
+  },
+  "predictor": {
+    "eta": "ETA: {range}",
+    "sourceTooltip": "Anggaran daripada {source}",
+    "source": {
+      "project": "sejarah projek ini",
+      "server": "sejarah pelayan ini",
+      "kind": "jenis media serupa",
+      "global": "purata global",
+      "fallback": "peranan berkaitan"
+    }
+  },
+  "status": {
+    "header": "Status pelayan",
+    "refresh": "Muat semula",
+    "failed": "Gagal memuatkan status pelayan",
+    "projectsHeader": "Projek global",
+    "directoryHeader": "Direktori",
+    "totalProjects": "Jumlah projek",
+    "predictor": {
+      "header": "Peramal siaran",
+      "loaded": "Aktif",
+      "notLoaded": "Belum dimuatkan",
+      "loadedHint": "Model ramalan aktif dan menyediakan anggaran ETA.",
+      "notLoadedHint": "Tiada model ramalan dimuatkan buat masa ini.",
+      "samples": "Sampel latihan",
+      "projects": "Projek dirangkumi"
+    }
   }
 }

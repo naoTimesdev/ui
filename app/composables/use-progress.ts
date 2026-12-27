@@ -38,7 +38,17 @@ export function useProgress(
   function mark(number: number, role: string, finished: boolean) {
     const change = { number, statuses: [{ role, finished }], silent: silent.value };
 
-    last = last.then(() => send(change));
+    last = last.then(async () => {
+      const done = await send(change);
+
+      if (done) {
+        tell(t(finished ? "progress.roleDone" : "progress.roleUndone", { role }), () => {
+          last = last.then(() =>
+            send({ ...change, statuses: [{ role, finished: !finished }] }),
+          );
+        });
+      }
+    });
   }
 
   /** Returns if it was saved */

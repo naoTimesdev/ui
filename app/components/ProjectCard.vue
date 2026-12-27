@@ -50,6 +50,18 @@
           <Icon name="i-lucide-clock-alert" class="mt-0.5 size-3 shrink-0" />
           {{ $t("project.delay", { reason: episode.delayReason }) }}
         </p>
+        <p
+          v-if="episode && !episode.finished && project.predictedRelease"
+          class="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"
+          :title="etaSourceTitle"
+        >
+          <Icon name="i-lucide-sparkles" class="size-3 shrink-0" />
+          <span>{{
+            $t("predictor.eta", {
+              range: formatEtaRange(project.predictedRelease, locale),
+            })
+          }}</span>
+        </p>
       </div>
       <ProgressBar v-if="episode" :done="progress.done" :total="progress.total" />
     </div>
@@ -89,8 +101,20 @@
 const props = defineProps<{ project: ProjectWithCurrent; showServer: boolean }>();
 const emit = defineEmits<{ change: [project: ProjectWithCurrent] }>();
 
+const { t, te, locale } = useI18n();
 const servers = useServers();
 const { unit } = useUnit(() => props.project);
+const etaSourceTitle = computed(() => {
+  const source = props.project.predictedRelease?.source;
+
+  if (!source) {
+    return undefined;
+  }
+
+  const key = `predictor.source.${source}`;
+
+  return te(key) ? t("predictor.sourceTooltip", { source: t(key) }) : source;
+});
 const link = computed(() => `/dashboard/projects/${props.project.id}`);
 const episode = computed(() => props.project.progress[0]);
 const ready = computed(() => episode.value?.statuses.every(({ finished }) => finished));

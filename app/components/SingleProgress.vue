@@ -9,14 +9,30 @@
     </div>
     <div
       v-if="
-        episode.title || episode.scheduledAt || episode.delayReason || episode.releaseUrl
+        episode.title ||
+        episode.scheduledAt ||
+        episode.delayReason ||
+        episode.releaseUrl ||
+        (!episode.finished && project.predictedRelease)
       "
       class="px-4 py-3 text-sm sm:px-5"
     >
-      <p class="text-muted-foreground">
+      <p v-if="episode.title || episode.scheduledAt" class="text-muted-foreground">
         {{ episode.title }}
         <template v-if="episode.title && episode.scheduledAt"> · </template>
         <EpisodeWhen :episode />
+      </p>
+      <p
+        v-if="!episode.finished && project.predictedRelease"
+        class="flex items-center gap-1.5 text-xs text-muted-foreground"
+        :title="etaSourceTitle"
+      >
+        <Icon name="i-lucide-sparkles" class="size-3.5 shrink-0" />
+        <span>{{
+          $t("predictor.eta", {
+            range: formatEtaRange(project.predictedRelease, locale),
+          })
+        }}</span>
       </p>
       <p v-if="episode.delayReason" class="text-yellow-700 dark:text-yellow-400">
         {{ $t("project.delay", { reason: episode.delayReason }) }}
@@ -41,6 +57,13 @@
             :class="{ 'text-muted-foreground line-through': finished }"
           >
             {{ roleName(role) }}
+          </span>
+          <span
+            v-if="roleEstimates?.get(role.key)"
+            class="shrink-0 text-xs text-muted-foreground/80 tabular-nums"
+            :title="roleEstimateTitle(roleEstimates.get(role.key)!)"
+          >
+            {{ formatRoleEstimate(roleEstimates.get(role.key)!, locale) }}
           </span>
           <span class="text-end wrap-anywhere text-muted-foreground">
             {{ people.get(role.key) ?? "-" }}
@@ -68,12 +91,13 @@
 </template>
 
 <script setup lang="ts">
-const { project, episode } = defineProps<{
-  project: Project;
+const { project, episode, roleEstimates } = defineProps<{
+  project: ProjectDetail;
   episode: Episode;
   pending: boolean;
   /** The bar of the bulk mode has the buttons then */
   isBulk: boolean;
+  roleEstimates?: Map<string, RoleDurationEstimate>;
 }>();
 
 const emit = defineEmits<{
@@ -82,7 +106,26 @@ const emit = defineEmits<{
   edit: [];
 }>();
 
+const { t, te, locale } = useI18n();
 const servers = useServers();
+
+const etaSourceTitle = computed(() => {
+  const source = project.predictedRelease?.source;
+
+  if (!source) {
+    return undefined;
+  }
+
+  const key = `predictor.source.${source}`;
+
+  return te(key) ? t("predictor.sourceTooltip", { source: t(key) }) : source;
+});
+
+function roleEstimateTitle(estimate: RoleDurationEstimate) {
+  const key = `predictor.source.${estimate.source}`;
+
+  return te(key) ? t("predictor.sourceTooltip", { source: t(key) }) : estimate.source;
+}
 
 function toggle(event: Event, role: string, finished: boolean) {
   // Not with `preventDefault`, that puts it back after Vue has already changed it

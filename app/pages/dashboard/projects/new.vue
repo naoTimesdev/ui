@@ -86,6 +86,23 @@
         max="2000"
         required
       />
+      <template v-else-if="canQuickStartParts">
+        <UIField
+          v-model="startParts"
+          :label="$t('project.startParts', { unit: unitInText })"
+          type="number"
+          min="1"
+          max="100"
+          required
+        />
+        <UIField
+          v-if="Number(startParts) > 1"
+          v-model="partPrefix"
+          :label="$t('episode.titlePrefix')"
+          :hint="partPrefixPreview"
+          maxlength="100"
+        />
+      </template>
       <UIField
         v-if="needsDate"
         v-model="date"
@@ -139,12 +156,42 @@ let latest = 0;
 const isOpen = ref(false);
 const chosen = shallowRef<FoundMedia>();
 const { unitInText } = useUnit(() => ({ kind: chosen.value?.format ?? "SERIES" }));
+const MULTI_PART_OPTIONAL_KINDS = new Set<string>([
+  "GAMES",
+  "VISUAL_NOVEL",
+  "BOOKS",
+  "LIGHT_NOVEL",
+  "OVA",
+  "MOVIES",
+]);
 const count = ref("");
 const date = ref("");
+const startParts = ref("1");
+const partPrefix = ref("");
 // The server only fills in what Anilist knows, the others always have one episode
 const needsCount = computed(
   () => source.value === "ANILIST" && chosen.value?.totalCount === null,
 );
+const canQuickStartParts = computed(
+  () =>
+    !needsCount.value &&
+    Boolean(chosen.value && MULTI_PART_OPTIONAL_KINDS.has(chosen.value.format)),
+);
+const partPrefixPreview = computed(() => {
+  const clean = partPrefix.value.trim();
+
+  if (!clean) {
+    return undefined;
+  }
+
+  const total = Math.max(1, Math.min(100, Number(startParts.value) || 1));
+  const samples = Array.from(
+    { length: Math.min(total, 3) },
+    (_, i) => `${clean} ${i + 1}`,
+  );
+
+  return total > 3 ? `${samples.join(", ")}, …` : samples.join(", ");
+});
 const needsDate = computed(
   () => source.value === "ANILIST" && !chosen.value?.releaseDate?.day,
 );
@@ -190,6 +237,8 @@ function choose(item: FoundMedia) {
   chosen.value = item;
   count.value = item.format === "SERIES" ? "12" : "1";
   date.value = "";
+  startParts.value = "1";
+  partPrefix.value = "";
   create.error.value = undefined;
   isOpen.value = true;
 }
@@ -213,6 +262,32 @@ const create = useSubmit(async () => {
       createDiscordRole: Boolean(hasDiscord.value && wantsRole.value),
     },
   });
+
+  if (canQuickStartParts.value) {
+    const totalParts = Math.max(1, Math.min(100, Number(startParts.value) || 1));
+    const cleanPrefix = partPrefix.value.trim();
+
+    if (totalParts > 1) {
+      await auth.request(AddEpisodesMutation, {
+        id: createProject.id,
+        items: Array.from({ length: totalParts - 1 }, (_, i) => {
+          const number = i + 2;
+
+          return {
+            number,
+            ...(cleanPrefix && { title: `${cleanPrefix} ${number}` }),
+          };
+        }),
+      });
+    }
+
+    if (cleanPrefix) {
+      await auth.request(UpdateProjectMutation, {
+        id: createProject.id,
+        input: { progress: [{ number: 1, title: `${cleanPrefix} 1` }] },
+      });
+    }
+  }
 
   if (
     hasDiscord.value &&

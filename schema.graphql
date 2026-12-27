@@ -1138,6 +1138,32 @@ type MutationRoot {
 		id: UlidGQL!
 	): OkResponse!
 	"""
+	Start creating an account with a passkey only
+	"""
+	startPasskeySignup(
+		"""
+		The account to create
+		"""
+		input: PasskeySignupInputGQL!
+	): PasskeyChallengeGQL!
+	"""
+	Finish creating an account with the passkey that the browser created, and log in
+	"""
+	finishPasskeySignup(
+		"""
+		The token from `startPasskeySignup`
+		"""
+		token: String!,
+		"""
+		The answer of the browser, from `credential.toJSON()`
+		"""
+		credential: JSON!,
+		"""
+		A name to recognize it later
+		"""
+		name: String!
+	): UserSessionGQL!
+	"""
 	Start to log in with a passkey, there is no need to ask who it is
 	"""
 	startPasskeyLogin: PasskeyChallengeGQL!
@@ -2116,6 +2142,24 @@ type ProjectGQL {
 	"""
 	collaboration: CollaborationSyncGQL
 	"""
+	Predicted release time range for an unreleased progress item
+	"""
+	predictedRelease(
+		"""
+		Progress item number (defaults to the first unreleased item)
+		"""
+		number: Int
+	): ReleasePredictionGQL
+	"""
+	Estimated time a single role on this project usually takes
+	"""
+	estimatedRoleDuration(
+		"""
+		Role key (e.g. `TL`, `TLC`, `QC`)
+		"""
+		role: String!
+	): RoleDurationEstimateGQL
+	"""
 	The project creation date
 	"""
 	created: DateTimeGQL!
@@ -2123,6 +2167,82 @@ type ProjectGQL {
 	The project last update date
 	"""
 	updated: DateTimeGQL!
+}
+
+"""
+Status of the active release-time prediction model
+"""
+type PredictorInfoGQL {
+	"""
+	Whether a model file is currently loaded
+	"""
+	loaded: Boolean!
+	"""
+	Number of training release samples in the active model
+	"""
+	sampleCount: Int!
+	"""
+	Number of projects represented in the active model
+	"""
+	projectCount: Int!
+}
+
+"""
+Predicted release time range for an unreleased progress item
+"""
+type ReleasePredictionGQL {
+	"""
+	Optimistic predicted release time (25th percentile)
+	"""
+	p25: DateTimeGQL!
+	"""
+	Median predicted release time (50th percentile)
+	"""
+	p50: DateTimeGQL!
+	"""
+	Conservative predicted release time (80th percentile)
+	"""
+	p80: DateTimeGQL!
+	"""
+	Estimate scope that backed this prediction (`project`, `server`, `kind`, or `global`)
+	"""
+	source: String!
+}
+
+"""
+Estimated time a single role usually takes (in hours)
+"""
+type RoleDurationEstimateGQL {
+	"""
+	Median duration in hours
+	"""
+	p50Hours: Float!
+	"""
+	Conservative duration in hours (80th percentile)
+	"""
+	p80Hours: Float!
+	"""
+	Estimate scope that backed this estimate (`project`, `server`, `kind`, `global`, or `fallback`)
+	"""
+	source: String!
+}
+
+"""
+The input to start creating an account with a passkey only
+"""
+input PasskeySignupInputGQL {
+	"""
+	The name that others see
+	"""
+	username: String!
+	"""
+	Optional email address for account recovery and notifications
+	"""
+	email: String
+	"""
+	Optional locale for account emails (defaults to Indonesian)
+	"""
+	locale: String
 }
 
 """
@@ -2895,6 +3015,10 @@ type QueryRoot {
 		"""
 		upcoming: Boolean! = false
 	): [NewsGQL!]!
+	"""
+	Status of the active release-time prediction model (admins only)
+	"""
+	predictorInfo: PredictorInfoGQL!
 	"""
 	Do a external searvice metadata search
 	"""

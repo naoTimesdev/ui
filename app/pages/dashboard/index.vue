@@ -26,6 +26,27 @@
         {{ $t(`project.statuses.${item}`) }}
       </button>
     </div>
+    <div
+      role="group"
+      :aria-label="$t('project.quickFilter')"
+      class="inline-flex rounded-md border bg-muted/60 p-0.5 text-sm"
+    >
+      <button
+        v-for="item in QUICK_FILTERS"
+        :key="item"
+        type="button"
+        :aria-pressed="quickFilter === item"
+        class="rounded-sm px-3 py-1.5 font-medium transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        :class="
+          quickFilter === item
+            ? 'bg-card text-foreground shadow-xs'
+            : 'text-muted-foreground hover:text-foreground'
+        "
+        @click="quickFilter = item"
+      >
+        {{ $t(`project.quickFilters.${item}`) }}
+      </button>
+    </div>
     <UIButton
       v-if="canAdd"
       :as="NuxtLink"
@@ -66,13 +87,13 @@
     </section>
   </div>
   <div
-    v-else-if="projects.length"
+    v-else-if="filteredProjects.length"
     class="grid gap-4 transition-opacity xl:grid-cols-2"
     :class="{ 'opacity-60': pending }"
     :aria-busy="pending"
   >
     <ProjectCard
-      v-for="project in projects"
+      v-for="project in filteredProjects"
       :key="project.id"
       :project
       :show-server="!servers.active && servers.servers.length !== 1"
@@ -80,7 +101,7 @@
     />
   </div>
   <EmptyState
-    v-if="!pending && projects.length === 0"
+    v-if="!pending && filteredProjects.length === 0"
     :icon="failed ? 'i-lucide-triangle-alert' : 'i-lucide-clapperboard'"
     :text="$t(failed ? 'project.failed' : 'project.none')"
   >
@@ -115,7 +136,9 @@ import { NuxtLink } from "#components";
 definePageMeta({ layout: "dashboard" });
 
 type StatusFilter = ProjectStatus | "ALL";
+type QuickFilter = "ALL" | "MINE" | "READY";
 const STATUS_FILTERS: StatusFilter[] = ["ALL", ...PROJECT_STATUSES];
+const QUICK_FILTERS: QuickFilter[] = ["ALL", "MINE", "READY"];
 
 const { t } = useI18n();
 const auth = useAuth();
@@ -130,6 +153,7 @@ const canAdd = computed(() =>
 
 const search = ref("");
 const status = ref<StatusFilter>("ALL");
+const quickFilter = ref<QuickFilter>("ALL");
 const projects = shallowRef<ProjectWithCurrent[]>([]);
 const total = ref(0);
 const cursor = ref<string | null>(null);
@@ -138,10 +162,44 @@ const failed = ref(false);
 const stats = useTemplateRef<{ load: () => Promise<void> }>("stats");
 let latest = 0;
 
+const filteredProjects = computed(() => {
+  if (quickFilter.value === "ALL") {
+    return projects.value;
+  }
+
+  return projects.value.filter((project) => {
+    const episode = project.progress[0];
+
+    if (!episode || episode.finished) {
+      return false;
+    }
+
+    if (quickFilter.value === "READY") {
+      return (
+        episode.statuses.length > 0 && episode.statuses.every(({ finished }) => finished)
+      );
+    }
+
+    const userId = auth.user?.id;
+
+    if (!userId) {
+      return false;
+    }
+
+    return project.assignees.some(
+      (assignee) =>
+        assignee.user?.id === userId &&
+        episode.statuses.some(
+          (item) => item.role.key === assignee.role.key && !item.finished,
+        ),
+    );
+  });
+});
+
 const groups = computed(() =>
   PROJECT_STATUSES.map((state) => ({
     status: state,
-    items: projects.value.filter((project) => project.status === state),
+    items: filteredProjects.value.filter((project) => project.status === state),
   })).filter((group) => group.items.length > 0),
 );
 

@@ -141,7 +141,13 @@
   "register": {
     "header": "アカウントを作成",
     "submit": "アカウントを作成",
-    "login": "アカウントをお持ちですか？ログイン"
+    "login": "アカウントをお持ちですか？ログイン",
+    "method": "登録方法",
+    "modes": {
+      "password": "パスワード",
+      "passkey": "パスキー"
+    },
+    "submitPasskey": "パスキーで作成"
   },
   "forgot": {
     "header": "パスワードを忘れた",
@@ -170,7 +176,9 @@
     "login": "メールアドレスとパスワード",
     "unverified": "メールアドレスが未確認です。",
     "sendVerification": "確認リンクを送信",
-    "verificationSent": "確認リンクを送信しました"
+    "verificationSent": "確認リンクを送信しました",
+    "emailOptional": "メールアドレス（任意）",
+    "emailOptionalHint": "アカウント復旧と通知に使用されます"
   },
   "discord": {
     "none": "未接続",
@@ -184,7 +192,8 @@
     "name": "パスキーの名前",
     "add": "パスキーを追加",
     "added": "{date} に追加",
-    "removeName": "パスキー「{name}」を削除"
+    "removeName": "パスキー「{name}」を削除",
+    "defaultName": "パスキー"
   },
   "nav": {
     "allServers": "すべてのサーバー",
@@ -193,7 +202,8 @@
     "logout": "ログアウト",
     "settings": "設定",
     "users": "ユーザー",
-    "server": "サーバー"
+    "server": "サーバー",
+    "status": "サーバーステータス"
   },
   "server": {
     "add": "サーバーを追加",
@@ -279,7 +289,15 @@
     "addAlias": "別名を追加",
     "removeAlias": "別名「{name}」を削除",
     "createRole": "このプロジェクトの Discord ロールを作成",
-    "roleFailed": "プロジェクトは追加されましたが、Discord ロールを作成できませんでした"
+    "roleFailed": "プロジェクトは追加されましたが、Discord ロールを作成できませんでした",
+    "quickFilter": "フィルター",
+    "quickFilters": {
+      "ALL": "すべて",
+      "MINE": "自分の担当",
+      "READY": "公開準備完了"
+    },
+    "startParts": "開始時の{unit}数",
+    "copySummary": "要約をコピー"
   },
   "bulk": {
     "done": "すべて完了",
@@ -300,7 +318,9 @@
     "silent": "お知らせなし",
     "releaseSure": "「{title}」をリリースしますか？",
     "releaseUrl": "リリースのリンク",
-    "releaseUrlHint": "任意"
+    "releaseUrlHint": "任意",
+    "roleDone": "{role} を完了にしました",
+    "roleUndone": "{role} を未完了に戻しました"
   },
   "errors": {
     "offline": "サーバーに接続できません。もう一度お試しください",
@@ -433,7 +453,8 @@
     "listLabel": "1行につき1つのタイトル",
     "listPlaceholder": "プロローグ\n第1章\n第2章",
     "listCount": "{count} 件追加されます（最大100件）",
-    "firstTitle": "#{n} のタイトル（任意）"
+    "firstTitle": "#{n} のタイトル（任意）",
+    "delayCleared": "遅延理由を削除しました"
   },
   "staff": {
     "edit": "スタッフを編集",
@@ -563,5 +584,33 @@
   },
   "changelog": {
     "header": "更新情報"
+  },
+  "predictor": {
+    "eta": "予定: {range}",
+    "sourceTooltip": "{source}に基づく推定",
+    "source": {
+      "project": "この作品の履歴",
+      "server": "このサーバーの履歴",
+      "kind": "同じメディア種別",
+      "global": "全体平均",
+      "fallback": "関連ロール"
+    }
+  },
+  "status": {
+    "header": "サーバーステータス",
+    "refresh": "更新",
+    "failed": "サーバーステータスを読み込めませんでした",
+    "projectsHeader": "全体の作品",
+    "directoryHeader": "ディレクトリ",
+    "totalProjects": "総作品数",
+    "predictor": {
+      "header": "公開予測モデル",
+      "loaded": "有効",
+      "notLoaded": "未読み込み",
+      "loadedHint": "予測モデルが読み込まれ、ETA を提供しています。",
+      "notLoadedHint": "予測モデルは現在読み込まれていません。",
+      "samples": "学習サンプル数",
+      "projects": "対象作品数"
+    }
   }
 }
