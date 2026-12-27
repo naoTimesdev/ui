@@ -106,7 +106,13 @@
       <UIField
         v-if="needsDate"
         v-model="date"
-        :label="$t('project.startDate')"
+        :label="
+          $t(
+            chosen && usesAiringWording(chosen.format)
+              ? 'project.startDate'
+              : 'project.releaseDate',
+          )
+        "
         type="date"
         required
       />

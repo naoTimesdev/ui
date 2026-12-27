@@ -79,7 +79,10 @@
       "airing": "Airing {0}",
       "aired": "Aired {0}",
       "collabWith": "Joint with {0}",
-      "comma": ", "
+      "comma": ", ",
+      "released": "Released {0}",
+      "releasing": "Releasing {0}",
+      "notReleased": "Not released yet"
     }
   },
   "timeAgo": {
@@ -297,7 +300,8 @@
       "READY": "Ready to release"
     },
     "startParts": "Starting number of {unit}s",
-    "copySummary": "Copy summary"
+    "copySummary": "Copy summary",
+    "releaseDate": "Release date"
   },
   "bulk": {
     "done": "All done",
@@ -454,7 +458,8 @@
     "listPlaceholder": "Prologue\nChapter 1\nChapter 2",
     "listCount": "{count} item(s) will be added (max 100)",
     "firstTitle": "Title for item #{n} (optional)",
-    "delayCleared": "Delay reason cleared"
+    "delayCleared": "Delay reason cleared",
+    "releases": "Releases"
   },
   "staff": {
     "edit": "Edit staff",

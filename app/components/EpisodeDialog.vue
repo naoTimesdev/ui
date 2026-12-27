@@ -14,7 +14,7 @@
       <UIField
         v-if="servers.canManage(project)"
         v-model="airs"
-        :label="$t('episode.airs')"
+        :label="$t(usesAiringWording(project.kind) ? 'episode.airs' : 'episode.releases')"
         type="datetime-local"
         :required="episode.scheduledAt !== null"
       />

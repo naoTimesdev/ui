@@ -79,7 +79,10 @@
       "airing": "Siaran {0}",
       "aired": "Ditayangke {0}",
       "collabWith": "Bebarengan karo {0}",
-      "comma": ", "
+      "comma": ", ",
+      "released": "Dirilis {0}",
+      "releasing": "Bakal dirilis {0}",
+      "notReleased": "Durung dirilis"
     }
   },
   "timeAgo": {
@@ -297,7 +300,8 @@
       "READY": "Siap rilis"
     },
     "startParts": "Jumlah wiwitan {unit}",
-    "copySummary": "Salin ringkesan"
+    "copySummary": "Salin ringkesan",
+    "releaseDate": "Tanggal rilis"
   },
   "bulk": {
     "done": "Kabeh rampung",
@@ -454,7 +458,8 @@
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item bakal ditambahake (maks 100)",
     "firstTitle": "Judhul kanggo item #{n} (opsional)",
-    "delayCleared": "Alasan telat dibusak"
+    "delayCleared": "Alasan telat dibusak",
+    "releases": "Rilis"
   },
   "staff": {
     "edit": "Owahi staf",

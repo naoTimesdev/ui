@@ -40,7 +40,9 @@
                 $t("project.episode", { unit, n: episode.number, count: project.count })
               }}
             </template>
-            <template v-if="episode.scheduledAt"> · <EpisodeWhen :episode /></template>
+            <template v-if="episode.scheduledAt">
+              · <EpisodeWhen :episode :kind="project.kind" />
+            </template>
           </template>
         </p>
         <p

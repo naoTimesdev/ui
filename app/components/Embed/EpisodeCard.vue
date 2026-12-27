@@ -48,7 +48,13 @@
               class="font-variable variation-weight-medium"
               :datetime="formattedAirDate.airDate"
             >
-              {{ $t("embed.card.aired", [formattedAirDate.text], { locale: language }) }}
+              {{
+                $t(
+                  usesAiringWording(kind) ? "embed.card.aired" : "embed.card.released",
+                  [formattedAirDate.text],
+                  { locale: language },
+                )
+              }}
             </time>
           </div>
           <div>
@@ -61,11 +67,23 @@
       <div v-else>
         <div v-if="formattedAirDate">
           <time :datetime="formattedAirDate.airDate">
-            {{ $t("embed.card.airing", [formattedAirDate.text], { locale: language }) }}
+            {{
+              $t(
+                usesAiringWording(kind) ? "embed.card.airing" : "embed.card.releasing",
+                [formattedAirDate.text],
+                { locale: language },
+              )
+            }}
           </time>
         </div>
         <div>
-          <span>{{ $t("embed.card.notAired", [], { locale: language }) }}</span>
+          <span>{{
+            $t(
+              usesAiringWording(kind) ? "embed.card.notAired" : "embed.card.notReleased",
+              [],
+              { locale: language },
+            )
+          }}</span>
         </div>
       </div>
     </div>

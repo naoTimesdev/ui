@@ -3,7 +3,9 @@
     <slot />
     <div class="grow basis-2/3 sm:grow-0 sm:basis-48">
       <p class="text-sm font-semibold wrap-anywhere">{{ entryName(episode) }}</p>
-      <p class="text-xs text-muted-foreground"><EpisodeWhen :episode /></p>
+      <p class="text-xs text-muted-foreground">
+        <EpisodeWhen :episode :kind="project.kind" />
+      </p>
       <p v-if="episode.releaseUrl" class="text-xs">
         <ReleaseLink :url="episode.releaseUrl" />
       </p>

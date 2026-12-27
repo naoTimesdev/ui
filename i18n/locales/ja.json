@@ -79,7 +79,10 @@
       "airing": "{0}に放映",
       "aired": "{0}に放映された",
       "collabWith": "{0}と共同",
-      "comma": "、"
+      "comma": "、",
+      "released": "{0}に公開",
+      "releasing": "{0}に公開予定",
+      "notReleased": "まだ公開されていない"
     }
   },
   "timeAgo": {
@@ -297,7 +300,8 @@
       "READY": "公開準備完了"
     },
     "startParts": "開始時の{unit}数",
-    "copySummary": "要約をコピー"
+    "copySummary": "要約をコピー",
+    "releaseDate": "公開日"
   },
   "bulk": {
     "done": "すべて完了",
@@ -454,7 +458,8 @@
     "listPlaceholder": "プロローグ\n第1章\n第2章",
     "listCount": "{count} 件追加されます（最大100件）",
     "firstTitle": "#{n} のタイトル（任意）",
-    "delayCleared": "遅延理由を削除しました"
+    "delayCleared": "遅延理由を削除しました",
+    "releases": "公開日時"
   },
   "staff": {
     "edit": "スタッフを編集",

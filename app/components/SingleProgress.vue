@@ -20,7 +20,7 @@
       <p v-if="episode.title || episode.scheduledAt" class="text-muted-foreground">
         {{ episode.title }}
         <template v-if="episode.title && episode.scheduledAt"> · </template>
-        <EpisodeWhen :episode />
+        <EpisodeWhen :episode :kind="project.kind" />
       </p>
       <p
         v-if="!episode.finished && project.predictedRelease"

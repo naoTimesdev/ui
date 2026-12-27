@@ -79,7 +79,10 @@
       "airing": "Ditayangkan {0}",
       "aired": "Disiarkeun {0}",
       "collabWith": "Babarengan jeung {0}",
-      "comma": ", "
+      "comma": ", ",
+      "released": "Dirilis {0}",
+      "releasing": "Bakal dirilis {0}",
+      "notReleased": "Teu acan dirilis"
     }
   },
   "timeAgo": {
@@ -297,7 +300,8 @@
       "READY": "Siap rilis"
     },
     "startParts": "Jumlah awal {unit}",
-    "copySummary": "Salin ringkesan"
+    "copySummary": "Salin ringkesan",
+    "releaseDate": "Tanggal rilis"
   },
   "bulk": {
     "done": "Sadayana réngsé",
@@ -454,7 +458,8 @@
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item bakal ditambahkeun (maks 100)",
     "firstTitle": "Judul pikeun item #{n} (opsional)",
-    "delayCleared": "Alesan telat dihapus"
+    "delayCleared": "Alesan telat dihapus",
+    "releases": "Rilis"
   },
   "staff": {
     "edit": "Robah staf",

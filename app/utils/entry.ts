@@ -16,6 +16,11 @@ const SINGLE_KINDS: Project["kind"][] = [
 export const isSingle = (project: Pick<Project, "kind" | "count">) =>
   project.count === 1 && SINGLE_KINDS.includes(project.kind);
 
+const AIRING_KINDS: Project["kind"][] = ["SERIES", "MOVIES", "OVA"];
+
+/** Whether a project type uses broadcast wording ("Aired"/"Airs") rather than release wording */
+export const usesAiringWording = (kind: Project["kind"]) => AIRING_KINDS.includes(kind);
+
 /** With its project, for where that is not clear */
 export function fullName(
   project: Pick<Project, "kind" | "title" | "count">,

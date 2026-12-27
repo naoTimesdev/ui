@@ -79,7 +79,10 @@
       "airing": "Tayang {0}",
       "aired": "Tayang {0}",
       "collabWith": "Bersama {0}",
-      "comma": ", "
+      "comma": ", ",
+      "released": "Rilis {0}",
+      "releasing": "Rilis {0}",
+      "notReleased": "Belum rilis"
     }
   },
   "timeAgo": {
@@ -297,7 +300,8 @@
       "READY": "Siap rilis"
     },
     "startParts": "Jumlah awal {unit}",
-    "copySummary": "Salin ringkasan"
+    "copySummary": "Salin ringkasan",
+    "releaseDate": "Tanggal rilis"
   },
   "bulk": {
     "done": "Semua selesai",
@@ -454,7 +458,8 @@
     "listPlaceholder": "Prolog\nBab 1\nBab 2",
     "listCount": "{count} item akan ditambahkan (maks 100)",
     "firstTitle": "Judul untuk item #{n} (opsional)",
-    "delayCleared": "Alasan penundaan dihapus"
+    "delayCleared": "Alasan penundaan dihapus",
+    "releases": "Tanggal rilis"
   },
   "staff": {
     "edit": "Ubah staf",
