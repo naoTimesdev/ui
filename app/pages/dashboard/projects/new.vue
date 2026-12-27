@@ -114,7 +114,7 @@ definePageMeta({ layout: "dashboard" });
 const SOURCES = { ANILIST: "Anilist", TMDB: "TMDB", VNDB: "VNDB" } as const;
 type Source = keyof typeof SOURCES;
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const auth = useAuth();
 const servers = useServers();
 const { fail } = useNotice();
@@ -202,6 +202,7 @@ const create = useSubmit(async () => {
   const { createProject } = await auth.request(CreateProjectMutation, {
     server: serverId.value,
     input: {
+      locale: locale.value,
       metadata: {
         id: chosen.value.id,
         kind: source.value,

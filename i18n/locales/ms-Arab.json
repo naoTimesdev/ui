@@ -435,7 +435,12 @@
     "roleName": "نام توݢس {key}",
     "person": "ڤتوݢس {name}",
     "moveUp": "اليه {name} ک اتس",
-    "moveDown": "اليه {name} ک باوه"
+    "moveDown": "اليه {name} ک باوه",
+    "translations": "ترجمهن اونتوق {name}",
+    "addTranslation": "تمبه ترجمهن",
+    "removeTranslation": "ڤادم ترجمهن",
+    "translationLocale": "کود بهاس",
+    "translationName": "نام ترجمهن"
   },
   "collab": {
     "none": "بلوم اد کولابوراسي",

@@ -435,7 +435,12 @@
     "roleName": "Nama tugas {key}",
     "person": "Pengisi {name}",
     "moveUp": "Geser {name} ke atas",
-    "moveDown": "Geser {name} ke bawah"
+    "moveDown": "Geser {name} ke bawah",
+    "translations": "Terjemahan untuk {name}",
+    "addTranslation": "Tambah terjemahan",
+    "removeTranslation": "Hapus terjemahan",
+    "translationLocale": "Kode bahasa",
+    "translationName": "Nama terjemahan"
   },
   "collab": {
     "none": "Belum ada kolaborasi",

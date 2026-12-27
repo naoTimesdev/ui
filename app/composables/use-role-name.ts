@@ -14,19 +14,51 @@ const DEFAULT_NAMES: Record<string, readonly string[]> = {
   QC: ["Pemeriksa Akhir", "Quality Checker", "品質チェッカー"],
 };
 
+interface RoleTranslation {
+  locale: string;
+  name: string;
+}
+
 interface NamedRole {
   key: string;
   name: string;
+  translations?: readonly RoleTranslation[] | null;
+}
+
+const normalizeLocale = (tag: string) => tag.trim().toLowerCase().replaceAll("_", "-");
+
+function findTranslation(
+  translations: readonly RoleTranslation[] | null | undefined,
+  locale: string,
+): string | undefined {
+  if (!translations?.length) {
+    return undefined;
+  }
+
+  const target = normalizeLocale(locale);
+  const exact = translations.find((item) => normalizeLocale(item.locale) === target);
+
+  if (exact) {
+    return exact.name;
+  }
+
+  const base = target.split("-")[0];
+
+  return (
+    translations.find((item) => normalizeLocale(item.locale) === base)?.name ??
+    translations.find((item) => normalizeLocale(item.locale).split("-")[0] === base)?.name
+  );
 }
 
 /** The translated name of a role, or its own name if somebody chose that */
 export function useRoleName() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (role: NamedRole) =>
-    isDefaultRoleName(role.key, role.name)
+    findTranslation(role.translations, locale.value) ??
+    (isDefaultRoleName(role.key, role.name)
       ? t(`embed.card.roles.${role.key}`)
-      : role.name;
+      : role.name);
 }
 
 export const isDefaultRoleName = (key: string, name: string) =>

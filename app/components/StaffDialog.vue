@@ -5,74 +5,131 @@
       <div
         v-for="(row, index) in rows"
         :key="row.key"
-        class="flex items-center gap-1.5 rounded-md transition-opacity"
+        class="flex flex-col gap-1.5 rounded-md transition-opacity"
         :class="{ 'opacity-50': dragging === index }"
         draggable="true"
         @dragstart="startDrag($event, index)"
         @dragover.prevent="onDragOver(index)"
         @dragend="dragging = undefined"
       >
-        <div class="flex shrink-0 items-center text-muted-foreground">
-          <Icon
-            name="i-lucide-grip-vertical"
-            class="size-4 cursor-grab active:cursor-grabbing"
-          />
-          <div class="flex flex-col">
-            <button
-              type="button"
-              class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
-              :disabled="index === 0"
-              :aria-label="$t('staff.moveUp', { name: row.label || row.key })"
-              @click="move(index, index - 1)"
-            >
-              <Icon name="i-lucide-chevron-up" class="size-3" />
-            </button>
-            <button
-              type="button"
-              class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
-              :disabled="index === rows.length - 1"
-              :aria-label="$t('staff.moveDown', { name: row.label || row.key })"
-              @click="move(index, index + 1)"
-            >
-              <Icon name="i-lucide-chevron-down" class="size-3" />
-            </button>
+        <div class="flex items-center gap-1.5">
+          <div class="flex shrink-0 items-center text-muted-foreground">
+            <Icon
+              name="i-lucide-grip-vertical"
+              class="size-4 cursor-grab active:cursor-grabbing"
+            />
+            <div class="flex flex-col">
+              <button
+                type="button"
+                class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
+                :disabled="index === 0"
+                :aria-label="$t('staff.moveUp', { name: row.label || row.key })"
+                @click="move(index, index - 1)"
+              >
+                <Icon name="i-lucide-chevron-up" class="size-3" />
+              </button>
+              <button
+                type="button"
+                class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
+                :disabled="index === rows.length - 1"
+                :aria-label="$t('staff.moveDown', { name: row.label || row.key })"
+                @click="move(index, index + 1)"
+              >
+                <Icon name="i-lucide-chevron-down" class="size-3" />
+              </button>
+            </div>
           </div>
-        </div>
-        <UIInput
-          v-model="row.label"
-          class="w-2/5 shrink-0"
-          maxlength="64"
-          :required="!defaultRoleName(row.key)"
-          :placeholder="row.key"
-          :title="row.key"
-          :aria-label="$t('staff.roleName', { key: row.key })"
-        />
-        <div class="relative flex w-full min-w-0 items-center">
-          <UISelect
-            v-model="row.person"
-            class="w-full min-w-0"
-            :aria-busy="loadingPeople"
-            :aria-label="$t('staff.person', { name: row.label || row.key })"
-          >
-            <option value="">-</option>
-            <option v-for="person in people" :key="person.id" :value="person.id">
-              {{ person.username }}
-            </option>
-          </UISelect>
-          <Icon
-            v-if="loadingPeople"
-            name="i-lucide-loader-circle"
-            class="pointer-events-none absolute inset-e-9 size-4 text-muted-foreground motion-safe:animate-spin"
+          <UIInput
+            v-model="row.label"
+            class="w-2/5 shrink-0"
+            maxlength="64"
+            :required="!defaultRoleName(row.key)"
+            :placeholder="row.key"
+            :title="row.key"
+            :aria-label="$t('staff.roleName', { key: row.key })"
           />
+          <div class="relative flex w-full min-w-0 items-center">
+            <UISelect
+              v-model="row.person"
+              class="w-full min-w-0"
+              :aria-busy="loadingPeople"
+              :aria-label="$t('staff.person', { name: row.label || row.key })"
+            >
+              <option value="">-</option>
+              <option v-for="person in people" :key="person.id" :value="person.id">
+                {{ person.username }}
+              </option>
+            </UISelect>
+            <Icon
+              v-if="loadingPeople"
+              name="i-lucide-loader-circle"
+              class="pointer-events-none absolute inset-e-9 size-4 text-muted-foreground motion-safe:animate-spin"
+            />
+          </div>
+          <UIButton
+            size="icon"
+            variant="ghost"
+            :class="{ 'text-primary': expanded.has(row.key) || row.translations.length }"
+            :aria-expanded="expanded.has(row.key)"
+            :aria-label="$t('staff.translations', { name: row.label || row.key })"
+            :title="$t('staff.translations', { name: row.label || row.key })"
+            @click="toggleTranslations(row.key)"
+          >
+            <Icon name="i-lucide-languages" class="size-4" />
+          </UIButton>
+          <UIButton
+            size="icon"
+            variant="ghost"
+            :aria-label="$t('staff.removeRole', { name: row.label || row.key })"
+            @click="rows = rows.filter((other) => other !== row)"
+          >
+            <Icon name="i-lucide-x" class="size-4" />
+          </UIButton>
         </div>
-        <UIButton
-          size="icon"
-          variant="ghost"
-          :aria-label="$t('staff.removeRole', { name: row.label || row.key })"
-          @click="rows = rows.filter((other) => other !== row)"
+
+        <div
+          v-if="expanded.has(row.key)"
+          class="ms-8 flex flex-col gap-1.5 border-s ps-3 pb-1"
         >
-          <Icon name="i-lucide-x" class="size-4" />
-        </UIButton>
+          <div
+            v-for="(entry, trIndex) in row.translations"
+            :key="trIndex"
+            class="flex items-center gap-1.5"
+          >
+            <UIInput
+              v-model="entry.locale"
+              class="w-24 shrink-0 font-mono text-xs"
+              maxlength="32"
+              placeholder="id"
+              :aria-label="$t('staff.translationLocale')"
+            />
+            <UIInput
+              v-model="entry.name"
+              class="w-full min-w-0"
+              maxlength="64"
+              :placeholder="$t('staff.translationName')"
+              :aria-label="$t('staff.translationName')"
+            />
+            <UIButton
+              size="icon"
+              variant="ghost"
+              :aria-label="$t('staff.removeTranslation')"
+              @click="row.translations.splice(trIndex, 1)"
+            >
+              <Icon name="i-lucide-x" class="size-3.5" />
+            </UIButton>
+          </div>
+          <UIButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            icon="plus"
+            class="self-start"
+            @click="row.translations.push({ locale: locale, name: '' })"
+          >
+            {{ $t("staff.addTranslation") }}
+          </UIButton>
+        </div>
       </div>
     </form>
 
@@ -122,6 +179,11 @@
 </template>
 
 <script setup lang="ts">
+interface TranslationRow {
+  locale: string;
+  name: string;
+}
+
 interface Row {
   key: string;
   /** The name as it is shown, without one it goes back to what it was called at first */
@@ -130,12 +192,14 @@ interface Row {
   originalName: string;
   /** The ID of who does it, empty for nobody */
   person: string;
+  /** Custom per-locale names for this role */
+  translations: TranslationRow[];
 }
 
 const { project } = defineProps<{ project: ProjectDetail }>();
 const emit = defineEmits<{ change: [project: ProjectDetail] }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const auth = useAuth();
 const roleName = useRoleName();
 const { fail } = useNotice();
@@ -143,6 +207,7 @@ const formId = useId();
 
 const open = defineModel<boolean>("open", { default: false });
 const rows = ref<Row[]>([]);
+const expanded = ref(new Set<string>());
 const people = shallowRef<Person[]>([]);
 const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
 const newName = ref("");
@@ -150,13 +215,35 @@ const newKey = ref("");
 const dragging = ref<number>();
 const loadingPeople = ref(false);
 
-const current = () =>
+const normalizeTranslations = (items: TranslationRow[]) =>
+  items
+    .map((item) => ({ locale: item.locale.trim(), name: item.name.trim() }))
+    .filter((item) => item.locale && item.name)
+    .toSorted((a, b) => a.locale.localeCompare(b.locale));
+
+const current = (): Row[] =>
   project.assignees.map(({ role, user }) => ({
     key: role.key,
     label: roleName(role),
     originalName: role.name,
     person: user?.id ?? "",
+    translations: role.translations.map(({ locale: tag, name }) => ({
+      locale: tag,
+      name,
+    })),
   }));
+
+function toggleTranslations(key: string) {
+  const next = new Set(expanded.value);
+
+  if (next.has(key)) {
+    next.delete(key);
+  } else {
+    next.add(key);
+  }
+
+  expanded.value = next;
+}
 
 function move(from: number, to: number) {
   if (from === to || to < 0 || to >= rows.value.length) {
@@ -220,7 +307,13 @@ const addRole = useSubmit(async () => {
 
   const label = newName.value.trim();
 
-  rows.value.push({ key, label, originalName: label, person: "" });
+  rows.value.push({
+    key,
+    label,
+    originalName: label,
+    person: "",
+    translations: [],
+  });
   newName.value = "";
   newKey.value = "";
 });
@@ -236,12 +329,16 @@ const save = useSubmit(async () => {
         action: "REMOVE" as const,
         role: { key, name: originalName },
       })),
-    ...rows.value.flatMap(({ key, label, originalName }, index) => {
+    ...rows.value.flatMap(({ key, label, originalName, translations }, index) => {
       const prev = before.get(key);
       const renamed = label.trim() !== prev?.label;
       const reordered = prev !== undefined && index !== prev.index;
+      const nextTranslations = normalizeTranslations(translations);
+      const prevTranslations = prev ? normalizeTranslations(prev.translations) : [];
+      const translationsChanged =
+        JSON.stringify(nextTranslations) !== JSON.stringify(prevTranslations);
 
-      if (prev && !renamed && !reordered) {
+      if (prev && !renamed && !reordered && !translationsChanged) {
         return [];
       }
 
@@ -250,7 +347,14 @@ const save = useSubmit(async () => {
       return [
         {
           action: prev ? ("UPDATE" as const) : ("ADD" as const),
-          role: { key, name, order: index },
+          role: {
+            key,
+            name,
+            order: index,
+            ...((translationsChanged || (!prev && nextTranslations.length > 0)) && {
+              translations: nextTranslations,
+            }),
+          },
         },
       ];
     }),
@@ -278,6 +382,7 @@ watch(open, async (isOpen) => {
 
   save.error.value = undefined;
   dragging.value = undefined;
+  expanded.value = new Set();
   rows.value = current();
   know(project.assignees.flatMap(({ user }) => (user ? [user] : [])));
 

@@ -435,7 +435,12 @@
     "roleName": "Ngaran tugas {key}",
     "person": "Nu ngagarap {name}",
     "moveUp": "Gésér {name} ka luhur",
-    "moveDown": "Gésér {name} ka handap"
+    "moveDown": "Gésér {name} ka handap",
+    "translations": "Tarjamahan pikeun {name}",
+    "addTranslation": "Tambah tarjamahan",
+    "removeTranslation": "Hapus tarjamahan",
+    "translationLocale": "Kode basa",
+    "translationName": "Ngaran tarjamahan"
   },
   "collab": {
     "none": "Tacan aya kolaborasi",

@@ -728,6 +728,10 @@ const Project = graphql(`
       role {
         key
         name
+        translations {
+          locale
+          name
+        }
       }
       user {
         id

@@ -435,7 +435,12 @@
     "roleName": "Jeneng tugas {key}",
     "person": "Sing nggarap {name}",
     "moveUp": "Geser {name} munggah",
-    "moveDown": "Geser {name} mudhun"
+    "moveDown": "Geser {name} mudhun",
+    "translations": "Terjemahan kanggo {name}",
+    "addTranslation": "Tambah terjemahan",
+    "removeTranslation": "Busak terjemahan",
+    "translationLocale": "Kode basa",
+    "translationName": "Jeneng terjemahan"
   },
   "collab": {
     "none": "Durung ana kolaborasi",

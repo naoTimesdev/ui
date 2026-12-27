@@ -435,7 +435,12 @@
     "roleName": "担当 {key} の名前",
     "person": "{name} の担当者",
     "moveUp": "{name} を上へ移動",
-    "moveDown": "{name} を下へ移動"
+    "moveDown": "{name} を下へ移動",
+    "translations": "{name} の翻訳",
+    "addTranslation": "翻訳を追加",
+    "removeTranslation": "翻訳を削除",
+    "translationLocale": "ロケールタグ",
+    "translationName": "翻訳名"
   },
   "collab": {
     "none": "コラボはまだありません",
