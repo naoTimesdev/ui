@@ -4,7 +4,7 @@
   <CollabInvites @accepted="refresh" />
   <ProjectStats ref="stats" />
   <div class="flex items-center gap-3">
-    <SearchInput v-model="search" :label="$t('project.search')" />
+    <SearchInput v-model="search" :loading="pending" :label="$t('project.search')" />
     <UISelect v-model="status" :aria-label="$t('project.status')">
       <option v-for="item in PROJECT_STATUSES" :key="item" :value="item">
         {{ $t(`project.statuses.${item}`) }}
@@ -27,7 +27,12 @@
     :count="6"
     block="h-44"
   />
-  <div v-else class="grid gap-4 xl:grid-cols-2" :aria-busy="pending">
+  <div
+    v-else
+    class="grid gap-4 transition-opacity xl:grid-cols-2"
+    :class="{ 'opacity-60': pending }"
+    :aria-busy="pending"
+  >
     <ProjectCard
       v-for="project in projects"
       :key="project.id"
@@ -54,10 +59,11 @@
     </UIButton>
   </EmptyState>
   <UIButton
-    icon="chevron-down"
+    :icon="pending ? 'loader-circle' : 'chevron-down'"
     v-if="cursor"
     variant="outline"
     class="self-center"
+    :class="{ '[&_svg]:motion-safe:animate-spin': pending }"
     :disabled="pending"
     @click="load(cursor)"
   >

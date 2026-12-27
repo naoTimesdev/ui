@@ -24,11 +24,23 @@
       v-model="search"
       class="max-w-xl"
       autofocus
+      :loading="pending"
       :label="$t('project.searchIn', { source: SOURCES[source] })"
     />
   </div>
 
-  <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" :aria-busy="pending">
+  <LoadingBlocks
+    v-if="pending && !results?.length"
+    class="grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+    :count="6"
+    block="h-30"
+  />
+  <ul
+    v-else-if="results?.length"
+    class="grid gap-3 transition-opacity sm:grid-cols-2 xl:grid-cols-3"
+    :class="{ 'opacity-60': pending }"
+    :aria-busy="pending"
+  >
     <li v-for="item in results" :key="item.id">
       <button
         type="button"

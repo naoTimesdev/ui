@@ -5,6 +5,11 @@
       {{ $t("common.cancel") }}
     </UIButton>
     <UIButton type="submit" :form :disabled="pending">
+      <Icon
+        v-if="pending"
+        name="i-lucide-loader-circle"
+        class="size-4 shrink-0 motion-safe:animate-spin"
+      />
       {{ action ?? $t("common.save") }}
     </UIButton>
   </div>

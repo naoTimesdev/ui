@@ -10,15 +10,33 @@
     :required
   />
   <UIField v-else :label>
-    <UISelect v-model="model" :disabled="!channels" :required>
-      <option v-if="!required" value="">{{ $t("channel.none") }}</option>
-      <option v-if="model && !isKnown" :value="model">{{ model }}</option>
-      <optgroup v-for="[category, items] in groups" :key="category" :label="category">
-        <option v-for="item in items" :key="item.id" :value="item.id">
-          #{{ item.name }}
+    <div class="relative flex items-center">
+      <UISelect
+        v-model="model"
+        class="w-full"
+        :disabled="!channels"
+        :aria-busy="channels === undefined"
+        :required
+      >
+        <option v-if="channels === undefined" value="">
+          {{ $t("common.loading") }}
         </option>
-      </optgroup>
-    </UISelect>
+        <template v-else>
+          <option v-if="!required" value="">{{ $t("channel.none") }}</option>
+          <option v-if="model && !isKnown" :value="model">{{ model }}</option>
+          <optgroup v-for="[category, items] in groups" :key="category" :label="category">
+            <option v-for="item in items" :key="item.id" :value="item.id">
+              #{{ item.name }}
+            </option>
+          </optgroup>
+        </template>
+      </UISelect>
+      <Icon
+        v-if="channels === undefined"
+        name="i-lucide-loader-circle"
+        class="pointer-events-none absolute inset-e-9 size-4 text-muted-foreground motion-safe:animate-spin"
+      />
+    </div>
   </UIField>
 </template>
 

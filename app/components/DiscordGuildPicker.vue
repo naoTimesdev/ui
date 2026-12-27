@@ -10,11 +10,11 @@
     <Icon name="i-simple-icons-discord" class="size-5" />
     {{ $t("server.connect") }}
   </UIButton>
-  <Icon
+  <LoadingBlocks
     v-else-if="list.pending.value"
-    name="i-lucide-loader-circle"
-    class="size-6 animate-spin"
-    :aria-label="$t('common.loading')"
+    class="grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+    :count="6"
+    block="h-16"
   />
   <p v-else-if="guilds?.length === 0" class="text-sm">{{ $t("server.none") }}</p>
   <ul v-else class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

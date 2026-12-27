@@ -37,22 +37,39 @@
         maxlength="128"
         required
       />
-      <ul
-        v-else-if="found?.length"
-        class="max-h-64 divide-y overflow-y-auto rounded-md border"
-        :aria-busy="isSearching"
-      >
-        <li v-for="item in found" :key="item.id">
-          <button
-            type="button"
-            class="flex w-full items-center gap-3 p-2 text-start text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-hidden"
-            @click="member = item"
-          >
-            <DiscordMember :member="item" />
-          </button>
-        </li>
-      </ul>
-      <p v-else-if="found" class="text-sm">{{ $t("project.nothingFound") }}</p>
+      <template v-else>
+        <p
+          v-if="isSearching"
+          role="status"
+          class="flex items-center gap-2 text-xs text-muted-foreground"
+        >
+          <Icon
+            name="i-lucide-loader-circle"
+            class="size-3.5 shrink-0 motion-safe:animate-spin"
+          />
+          {{ $t("common.loading") }}
+        </p>
+        <LoadingBlocks v-if="isSearching && !found?.length" :count="3" block="h-12" />
+        <ul
+          v-else-if="found?.length"
+          class="max-h-64 divide-y overflow-y-auto rounded-md border transition-opacity"
+          :class="{ 'opacity-60': isSearching }"
+          :aria-busy="isSearching"
+        >
+          <li v-for="item in found" :key="item.id">
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 p-2 text-start text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-hidden"
+              @click="member = item"
+            >
+              <DiscordMember :member="item" />
+            </button>
+          </li>
+        </ul>
+        <p v-else-if="found && !isSearching" class="text-sm">
+          {{ $t("project.nothingFound") }}
+        </p>
+      </template>
     </template>
   </template>
 </template>

@@ -1,8 +1,13 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("nav.allServers") }}</h1>
-  <SearchInput v-model="search" :label="$t('server.search')" />
+  <SearchInput v-model="search" :loading="pending" :label="$t('server.search')" />
   <LoadingBlocks v-if="pending && found.length === 0" :count="6" block="h-16" />
-  <ul v-if="found.length" class="divide-y rounded-lg border bg-card" :aria-busy="pending">
+  <ul
+    v-if="found.length"
+    class="divide-y rounded-lg border bg-card transition-opacity"
+    :class="{ 'opacity-60': pending }"
+    :aria-busy="pending"
+  >
     <li
       v-for="server in found"
       :key="server.id"
@@ -40,10 +45,11 @@
     :text="$t('project.nothingFound')"
   />
   <UIButton
-    icon="chevron-down"
+    :icon="pending ? 'loader-circle' : 'chevron-down'"
     v-if="cursor"
     variant="outline"
     class="self-center"
+    :class="{ '[&_svg]:motion-safe:animate-spin': pending }"
     :disabled="pending"
     @click="load(cursor)"
   >

@@ -47,16 +47,24 @@
           :title="row.key"
           :aria-label="$t('staff.roleName', { key: row.key })"
         />
-        <UISelect
-          v-model="row.person"
-          class="w-full min-w-0"
-          :aria-label="$t('staff.person', { name: row.label || row.key })"
-        >
-          <option value="">-</option>
-          <option v-for="person in people" :key="person.id" :value="person.id">
-            {{ person.username }}
-          </option>
-        </UISelect>
+        <div class="relative flex w-full min-w-0 items-center">
+          <UISelect
+            v-model="row.person"
+            class="w-full min-w-0"
+            :aria-busy="loadingPeople"
+            :aria-label="$t('staff.person', { name: row.label || row.key })"
+          >
+            <option value="">-</option>
+            <option v-for="person in people" :key="person.id" :value="person.id">
+              {{ person.username }}
+            </option>
+          </UISelect>
+          <Icon
+            v-if="loadingPeople"
+            name="i-lucide-loader-circle"
+            class="pointer-events-none absolute inset-e-9 size-4 text-muted-foreground motion-safe:animate-spin"
+          />
+        </div>
         <UIButton
           size="icon"
           variant="ghost"
@@ -140,6 +148,7 @@ const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
 const newName = ref("");
 const newKey = ref("");
 const dragging = ref<number>();
+const loadingPeople = ref(false);
 
 const current = () =>
   project.assignees.map(({ role, user }) => ({
@@ -272,12 +281,15 @@ watch(open, async (isOpen) => {
   rows.value = current();
   know(project.assignees.flatMap(({ user }) => (user ? [user] : [])));
 
+  loadingPeople.value = true;
   try {
     const { servers } = await auth.request(PeopleQuery, { id: project.creator.id });
 
     know(servers.nodes[0]?.people ?? []);
   } catch (error) {
     fail(error);
+  } finally {
+    loadingPeople.value = false;
   }
 });
 </script>

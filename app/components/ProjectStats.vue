@@ -7,7 +7,13 @@
     >
       <dt class="text-xs text-muted-foreground sm:text-sm">{{ label }}</dt>
       <dd class="flex items-center justify-between text-2xl font-bold tabular-nums">
-        {{ value?.toLocaleString(locale) ?? "–" }}
+        <span
+          v-if="loading"
+          role="status"
+          :aria-label="$t('common.loading')"
+          class="h-7 w-12 rounded bg-muted motion-safe:animate-pulse"
+        />
+        <template v-else>{{ value?.toLocaleString(locale) ?? "–" }}</template>
         <Icon :name="icon" class="size-5 text-muted-foreground" />
       </dd>
     </div>
@@ -19,6 +25,7 @@ const { t, locale } = useI18n();
 const auth = useAuth();
 const servers = useServers();
 const stats = shallowRef<ResultOf<typeof ProjectStatsQuery>["projectStats"]>();
+const loading = ref(true);
 let latest = 0;
 
 const cards = computed(() => [
@@ -46,6 +53,7 @@ const cards = computed(() => [
 
 async function load() {
   const current = ++latest;
+  loading.value = true;
   // Without them the projects still work, and those tell what is wrong
   const found = await auth
     .request(ProjectStatsQuery, {
@@ -55,6 +63,7 @@ async function load() {
 
   if (current === latest) {
     stats.value = found?.projectStats;
+    loading.value = false;
   }
 }
 

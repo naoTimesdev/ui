@@ -36,7 +36,15 @@
           </UIButton>
         </div>
         <FormError :text="add.error.value ?? look.error.value" />
-        <p v-if="look.pending.value" class="text-sm text-muted-foreground">
+        <p
+          v-if="look.pending.value"
+          role="status"
+          class="flex items-center gap-2 text-sm text-muted-foreground"
+        >
+          <Icon
+            name="i-lucide-loader-circle"
+            class="size-4 shrink-0 motion-safe:animate-spin"
+          />
           {{ $t("common.loading") }}
         </p>
         <section v-else-if="newest !== undefined" class="flex flex-col gap-1.5 text-sm">
