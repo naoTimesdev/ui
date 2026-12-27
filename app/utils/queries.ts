@@ -609,6 +609,11 @@ export const FeedFieldsMutation = graphql(`
 
 export const ServerStatusQuery = graphql(`
   query ServerStatus {
+    serverInfo {
+      version
+      commit
+      startedAt
+    }
     predictorInfo {
       loaded
       sampleCount

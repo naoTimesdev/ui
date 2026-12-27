@@ -2170,6 +2170,24 @@ type ProjectGQL {
 }
 
 """
+Version and startup information for the running server
+"""
+type ServerInfoGQL {
+	"""
+	Server version
+	"""
+	version: String!
+	"""
+	Git commit hash used for this build
+	"""
+	commit: String!
+	"""
+	When the server process started (UTC)
+	"""
+	startedAt: DateTimeGQL!
+}
+
+"""
 Status of the active release-time prediction model
 """
 type PredictorInfoGQL {
@@ -3015,6 +3033,10 @@ type QueryRoot {
 		"""
 		upcoming: Boolean! = false
 	): [NewsGQL!]!
+	"""
+	Version and startup information for the running server (admins only)
+	"""
+	serverInfo: ServerInfoGQL!
 	"""
 	Status of the active release-time prediction model (admins only)
 	"""

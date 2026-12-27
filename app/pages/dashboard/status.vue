@@ -32,6 +32,44 @@
   </EmptyState>
 
   <template v-else-if="status">
+    <UIPanel :title="$t('status.server.header')">
+      <dl class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div class="rounded-lg border bg-background px-4 py-3">
+          <dt class="text-xs text-muted-foreground">
+            {{ $t("status.server.version") }}
+          </dt>
+          <dd class="mt-1 flex items-baseline gap-2">
+            <span class="text-xl font-bold tabular-nums">
+              v{{ status.serverInfo.version }}
+            </span>
+            <code
+              v-if="shortCommit"
+              class="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
+              :title="status.serverInfo.commit"
+            >
+              {{ shortCommit }}
+            </code>
+          </dd>
+        </div>
+        <div class="rounded-lg border bg-background px-4 py-3">
+          <dt class="text-xs text-muted-foreground">
+            {{ $t("status.server.uptime") }}
+          </dt>
+          <dd class="mt-1 text-xl font-bold tabular-nums">
+            {{ uptimeLabel }}
+          </dd>
+        </div>
+        <div class="rounded-lg border bg-background px-4 py-3">
+          <dt class="text-xs text-muted-foreground">
+            {{ $t("status.server.startedAt") }}
+          </dt>
+          <dd class="mt-1 text-sm font-medium tabular-nums">
+            {{ new Date(status.serverInfo.startedAt).toLocaleString(locale) }}
+          </dd>
+        </div>
+      </dl>
+    </UIPanel>
+
     <UIPanel :title="$t('status.predictor.header')">
       <div class="flex flex-wrap items-center gap-3">
         <UIBadge :accent="status.predictorInfo.loaded">
@@ -139,6 +177,44 @@ const { fail } = useNotice();
 const status = shallowRef<ServerStatus>();
 const pending = ref(true);
 const failed = ref(false);
+const now = ref(Date.now());
+
+useIntervalFn(() => {
+  now.value = Date.now();
+}, 1000);
+
+const shortCommit = computed(() => {
+  const commit = status.value?.serverInfo.commit;
+
+  if (!commit || commit === "unknown") {
+    return undefined;
+  }
+
+  return commit.slice(0, 7);
+});
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const uptimeLabel = computed(() => {
+  const started = status.value?.serverInfo.startedAt;
+
+  if (!started) {
+    return "–";
+  }
+
+  const totalSeconds = Math.max(
+    0,
+    Math.floor((now.value - new Date(started).getTime()) / 1000),
+  );
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return days > 0
+    ? `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+    : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+});
 
 const projectCards = computed(() => {
   const stats = status.value?.projectStats;

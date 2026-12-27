@@ -611,6 +611,12 @@
       "notLoadedHint": "予測モデルは現在読み込まれていません。",
       "samples": "学習サンプル数",
       "projects": "対象作品数"
+    },
+    "server": {
+      "header": "サーバー",
+      "version": "バージョン",
+      "uptime": "稼働時間",
+      "startedAt": "起動時刻"
     }
   }
 }

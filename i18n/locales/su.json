@@ -611,6 +611,12 @@
       "notLoadedHint": "Acan aya model prediksi anu dimuat.",
       "samples": "Sampel latihan",
       "projects": "Garapan kawengku"
+    },
+    "server": {
+      "header": "Server",
+      "version": "Versi",
+      "uptime": "Waktos aktip",
+      "startedAt": "Dimimitian"
     }
   }
 }

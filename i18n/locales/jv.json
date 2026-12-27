@@ -611,6 +611,12 @@
       "notLoadedHint": "Durung ana model prediksi sing dimuat.",
       "samples": "Sampel latihan",
       "projects": "Garapan kacangkup"
+    },
+    "server": {
+      "header": "Server",
+      "version": "Versi",
+      "uptime": "Wektu aktif",
+      "startedAt": "Diwiwiti"
     }
   }
 }

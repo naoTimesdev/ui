@@ -611,6 +611,12 @@
       "notLoadedHint": "Tiada model ramalan dimuatkan buat masa ini.",
       "samples": "Sampel latihan",
       "projects": "Projek dirangkumi"
+    },
+    "server": {
+      "header": "Pelayan",
+      "version": "Versi",
+      "uptime": "Tempoh aktif",
+      "startedAt": "Dimulakan"
     }
   }
 }

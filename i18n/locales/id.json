@@ -611,6 +611,12 @@
       "notLoadedHint": "Belum ada model prediksi yang dimuat.",
       "samples": "Sampel pelatihan",
       "projects": "Garapan tercakup"
+    },
+    "server": {
+      "header": "Server",
+      "version": "Versi",
+      "uptime": "Waktu aktif",
+      "startedAt": "Dimulai"
     }
   }
 }

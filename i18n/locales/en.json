@@ -611,6 +611,12 @@
       "notLoadedHint": "No prediction model is currently loaded.",
       "samples": "Training samples",
       "projects": "Projects covered"
+    },
+    "server": {
+      "header": "Server",
+      "version": "Version",
+      "uptime": "Uptime",
+      "startedAt": "Started"
     }
   }
 }
