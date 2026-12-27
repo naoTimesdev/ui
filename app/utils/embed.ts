@@ -1,4 +1,5 @@
 export const RoleColorPalette = {
+  // Core show roles
   TL: "role-bg-red",
   TLC: "role-bg-yellow",
   ENC: "role-bg-green",
@@ -6,6 +7,24 @@ export const RoleColorPalette = {
   TM: "role-bg-indigo",
   TS: "role-bg-purple",
   QC: "role-bg-pink",
+  // Literature, manga, and game default roles
+  PR: "role-bg-amber",
+  CL: "role-bg-teal",
+  RD: "role-bg-cyan",
+  CLRD: "role-bg-teal",
+  PRG: "role-bg-sky",
+  // Common fansub / scanlation / game roles
+  RAW: "role-bg-slate",
+  SFX: "role-bg-orange",
+  KFX: "role-bg-fuchsia",
+  KTIM: "role-bg-violet",
+  KTL: "role-bg-rose",
+  SONG: "role-bg-violet",
+  VFX: "role-bg-fuchsia",
+  SCR: "role-bg-sky",
+  MUX: "role-bg-lime",
+  UP: "role-bg-emerald",
+  QA: "role-bg-rose",
 };
 export const RoleColorFallback = "role-bg-fallback";
 

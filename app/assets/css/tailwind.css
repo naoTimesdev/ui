@@ -239,6 +239,39 @@
   .role-bg-pink {
     @apply border-pink-300 bg-pink-200 text-pink-800 dark:border-pink-500 dark:bg-red-950 dark:text-pink-400;
   }
+  .role-bg-amber {
+    @apply border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-500 dark:bg-amber-950 dark:text-amber-400;
+  }
+  .role-bg-orange {
+    @apply border-orange-200 bg-orange-100 text-orange-800 dark:border-orange-500 dark:bg-orange-950 dark:text-orange-400;
+  }
+  .role-bg-lime {
+    @apply border-lime-200 bg-lime-100 text-lime-800 dark:border-lime-500 dark:bg-lime-950 dark:text-lime-400;
+  }
+  .role-bg-emerald {
+    @apply border-emerald-200 bg-emerald-100 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950 dark:text-emerald-400;
+  }
+  .role-bg-teal {
+    @apply border-teal-200 bg-teal-100 text-teal-800 dark:border-teal-500 dark:bg-teal-950 dark:text-teal-400;
+  }
+  .role-bg-cyan {
+    @apply border-cyan-200 bg-cyan-100 text-cyan-800 dark:border-cyan-500 dark:bg-cyan-950 dark:text-cyan-400;
+  }
+  .role-bg-sky {
+    @apply border-sky-200 bg-sky-100 text-sky-800 dark:border-sky-500 dark:bg-sky-950 dark:text-sky-400;
+  }
+  .role-bg-violet {
+    @apply border-violet-200 bg-violet-100 text-violet-800 dark:border-violet-500 dark:bg-violet-950 dark:text-violet-400;
+  }
+  .role-bg-fuchsia {
+    @apply border-fuchsia-200 bg-fuchsia-100 text-fuchsia-800 dark:border-fuchsia-500 dark:bg-fuchsia-950 dark:text-fuchsia-400;
+  }
+  .role-bg-rose {
+    @apply border-rose-200 bg-rose-100 text-rose-800 dark:border-rose-500 dark:bg-rose-950 dark:text-rose-400;
+  }
+  .role-bg-slate {
+    @apply border-slate-200 bg-slate-100 text-slate-800 dark:border-slate-500 dark:bg-slate-900 dark:text-slate-300;
+  }
   .role-bg-fallback {
     @apply border-gray-200 bg-gray-100 text-gray-800 dark:border-gray-500 dark:bg-zinc-600 dark:text-gray-200;
   }
