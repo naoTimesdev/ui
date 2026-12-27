@@ -525,8 +525,8 @@
   },
   "stats": {
     "ongoing": "Proyek berjalan",
-    "waiting": "Episode menunggu rilis",
-    "released": "Episode dirilis",
+    "waiting": "Menunggu rilis",
+    "released": "Dirilis",
     "finished": "Proyek selesai"
   },
   "news": {

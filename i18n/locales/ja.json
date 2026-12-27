@@ -525,8 +525,8 @@
   },
   "stats": {
     "ongoing": "進行中のプロジェクト",
-    "waiting": "リリース待ちのエピソード",
-    "released": "リリース済みのエピソード",
+    "waiting": "リリース待ち",
+    "released": "リリース済み",
     "finished": "完了したプロジェクト"
   },
   "news": {

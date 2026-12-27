@@ -525,8 +525,8 @@
   },
   "stats": {
     "ongoing": "Active projects",
-    "waiting": "Episodes awaiting release",
-    "released": "Released episodes",
+    "waiting": "Awaiting release",
+    "released": "Released",
     "finished": "Finished projects"
   },
   "news": {
