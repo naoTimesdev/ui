@@ -2957,7 +2957,7 @@ type QuerySearchRoot {
 	"""
 	defaultRoles(
 		"""
-		Locale for role names (defaults to `id`; backed by showtimes_i18n)
+		Locale for role names (defaults to `id`)
 		"""
 		locale: String
 	): [DefaultRolesGQL!]!
