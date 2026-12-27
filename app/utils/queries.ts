@@ -621,12 +621,12 @@ export const ServerStatusQuery = graphql(`
       releasedItems
       waitingItems
     }
-    servers(perPage: 1) {
+    servers(perPage: 2) {
       pageInfo {
         total
       }
     }
-    users(perPage: 1) {
+    users(perPage: 2) {
       pageInfo {
         total
       }
