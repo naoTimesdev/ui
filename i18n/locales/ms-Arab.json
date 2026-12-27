@@ -233,6 +233,7 @@
     "allReleased": "سمواڽ سوده دکلوارکن",
     "released": "سوده دکلوارکن ({n})",
     "releasedCount": "{n}/{count} دکلوارکن",
+    "rolesDone": "{done}/{total} ڤرانن سلساي",
     "delay": "دتڠݢوهکن: {reason}",
     "staff": "ستاف",
     "add": "تمبه ڤروجيک",
@@ -423,7 +424,16 @@
     "delayHint": "بيارکن کوسوڠ جک تيدق دتڠݢوهکن",
     "removeSure": "ڤستي ماهو ڤادم؟",
     "sync": "کمس کيني دري {source}",
-    "editSingle": "اوبه بوتيرن"
+    "editSingle": "اوبه بوتيرن",
+    "mode": {
+      "count": "ايکوت بيلڠن",
+      "list": "ايکوت سناراي"
+    },
+    "titlePrefix": "اولن تاجوق (ڤيليهن)",
+    "listLabel": "ساتو تاجوق ستياڤ باريس",
+    "listPlaceholder": "ڤرولوݢ\nباب 1\nباب 2",
+    "listCount": "{count} اءيتم اکن دتمبه (مکس 100)",
+    "firstTitle": "تاجوق اونتوق اءيتم #{n} (ڤيليهن)"
   },
   "staff": {
     "edit": "اوبه ستاف",

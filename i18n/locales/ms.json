@@ -233,6 +233,7 @@
     "allReleased": "Semuanya sudah dikeluarkan",
     "released": "Sudah dikeluarkan ({n})",
     "releasedCount": "{n}/{count} dikeluarkan",
+    "rolesDone": "{done}/{total} peranan selesai",
     "delay": "Ditangguhkan: {reason}",
     "staff": "Staf",
     "add": "Tambah projek",
@@ -423,7 +424,16 @@
     "delayHint": "Biarkan kosong jika tidak ditangguhkan",
     "removeSure": "Pasti mahu padam?",
     "sync": "Kemas kini dari {source}",
-    "editSingle": "Ubah butiran"
+    "editSingle": "Ubah butiran",
+    "mode": {
+      "count": "Ikut bilangan",
+      "list": "Ikut senarai"
+    },
+    "titlePrefix": "Awalan tajuk (pilihan)",
+    "listLabel": "Satu tajuk setiap baris",
+    "listPlaceholder": "Prolog\nBab 1\nBab 2",
+    "listCount": "{count} item akan ditambah (maks 100)",
+    "firstTitle": "Tajuk untuk item #{n} (pilihan)"
   },
   "staff": {
     "edit": "Ubah staf",

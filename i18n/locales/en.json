@@ -233,6 +233,7 @@
     "allReleased": "Everything is released",
     "released": "Released ({n})",
     "releasedCount": "{n}/{count} released",
+    "rolesDone": "{done}/{total} roles done",
     "delay": "Delayed: {reason}",
     "staff": "Staff",
     "add": "Add project",
@@ -423,7 +424,16 @@
     "delayHint": "Leave empty if there is no delay",
     "removeSure": "Really remove?",
     "sync": "Update from {source}",
-    "editSingle": "Edit details"
+    "editSingle": "Edit details",
+    "mode": {
+      "count": "By count",
+      "list": "By list"
+    },
+    "titlePrefix": "Title prefix (optional)",
+    "listLabel": "One title per line",
+    "listPlaceholder": "Prologue\nChapter 1\nChapter 2",
+    "listCount": "{count} item(s) will be added (max 100)",
+    "firstTitle": "Title for item #{n} (optional)"
   },
   "staff": {
     "edit": "Edit staff",

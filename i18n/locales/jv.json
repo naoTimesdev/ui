@@ -233,6 +233,7 @@
     "allReleased": "Kabeh wis dirilis",
     "released": "Wis dirilis ({n})",
     "releasedCount": "{n}/{count} dirilis",
+    "rolesDone": "{done}/{total} tugas rampung",
     "delay": "Ditundha: {reason}",
     "staff": "Staf",
     "add": "Tambah proyek",
@@ -423,7 +424,16 @@
     "delayHint": "Kosongna yen ora ditundha",
     "removeSure": "Yakin dibusak?",
     "sync": "Anyari saka {source}",
-    "editSingle": "Owahi rincian"
+    "editSingle": "Owahi rincian",
+    "mode": {
+      "count": "Saka cacahe",
+      "list": "Saka dhaptar"
+    },
+    "titlePrefix": "Awalan judhul (opsional)",
+    "listLabel": "Siji judhul saben baris",
+    "listPlaceholder": "Prolog\nBab 1\nBab 2",
+    "listCount": "{count} item bakal ditambahake (maks 100)",
+    "firstTitle": "Judhul kanggo item #{n} (opsional)"
   },
   "staff": {
     "edit": "Owahi staf",

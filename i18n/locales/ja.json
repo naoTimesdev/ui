@@ -233,6 +233,7 @@
     "allReleased": "すべてリリース済みです",
     "released": "リリース済み（{n}）",
     "releasedCount": "{n}/{count} リリース済み",
+    "rolesDone": "{done}/{total} 担当完了",
     "delay": "延期：{reason}",
     "staff": "スタッフ",
     "add": "プロジェクトを追加",
@@ -423,7 +424,16 @@
     "delayHint": "延期がなければ空のままにしてください",
     "removeSure": "本当に削除しますか？",
     "sync": "{source} から更新",
-    "editSingle": "詳細を編集"
+    "editSingle": "詳細を編集",
+    "mode": {
+      "count": "個数で追加",
+      "list": "一覧で追加"
+    },
+    "titlePrefix": "タイトル接頭辞（任意）",
+    "listLabel": "1行につき1つのタイトル",
+    "listPlaceholder": "プロローグ\n第1章\n第2章",
+    "listCount": "{count} 件追加されます（最大100件）",
+    "firstTitle": "#{n} のタイトル（任意）"
   },
   "staff": {
     "edit": "スタッフを編集",

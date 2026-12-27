@@ -1,5 +1,12 @@
 <template>
   <div class="divide-y">
+    <div class="flex flex-col gap-2 px-4 py-3 sm:px-5">
+      <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span>{{ $t("project.rolesDone", { done: doneCount, total: totalCount }) }}</span>
+        <span class="tabular-nums">{{ Math.round(progressPercent) }}%</span>
+      </div>
+      <ProgressBar :done="doneCount" :total="totalCount" />
+    </div>
     <div
       v-if="
         episode.title || episode.scheduledAt || episode.delayReason || episode.releaseUrl
@@ -85,6 +92,13 @@ function toggle(event: Event, role: string, finished: boolean) {
 
 const roleName = useRoleName();
 const ready = computed(() => episode.statuses.every(({ finished }) => finished));
+const totalCount = computed(() => episode.statuses.length);
+const doneCount = computed(
+  () => episode.statuses.filter(({ finished }) => finished).length,
+);
+const progressPercent = computed(() =>
+  totalCount.value ? (doneCount.value / totalCount.value) * 100 : 0,
+);
 const people = computed(
   () => new Map(project.assignees.map(({ role, user }) => [role.key, user?.username])),
 );

@@ -233,6 +233,7 @@
     "allReleased": "Semuanya sudah dirilis",
     "released": "Sudah dirilis ({n})",
     "releasedCount": "{n}/{count} dirilis",
+    "rolesDone": "{done}/{total} peran selesai",
     "delay": "Ditunda: {reason}",
     "staff": "Staf",
     "add": "Tambah proyek",
@@ -423,7 +424,16 @@
     "delayHint": "Kosongkan kalau tidak ditunda",
     "removeSure": "Yakin hapus?",
     "sync": "Perbarui dari {source}",
-    "editSingle": "Ubah detail"
+    "editSingle": "Ubah detail",
+    "mode": {
+      "count": "Per jumlah",
+      "list": "Per daftar"
+    },
+    "titlePrefix": "Awalan judul (opsional)",
+    "listLabel": "Satu judul per baris",
+    "listPlaceholder": "Prolog\nBab 1\nBab 2",
+    "listCount": "{count} item akan ditambahkan (maks 100)",
+    "firstTitle": "Judul untuk item #{n} (opsional)"
   },
   "staff": {
     "edit": "Ubah staf",

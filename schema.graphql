@@ -1760,6 +1760,10 @@ input ProgressCreateInputGQL {
 	Scheduled release/airing date of the item
 	"""
 	scheduledAt: DateTimeGQL
+	"""
+	Optional title for the item (e.g. "Chapter 1" or "Route A")
+	"""
+	title: String
 }
 
 """

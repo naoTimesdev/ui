@@ -233,6 +233,7 @@
     "allReleased": "Sadayana geus dirilis",
     "released": "Geus dirilis ({n})",
     "releasedCount": "{n}/{count} dirilis",
+    "rolesDone": "{done}/{total} pancén réngsé",
     "delay": "Ditunda: {reason}",
     "staff": "Staf",
     "add": "Tambah proyék",
@@ -423,7 +424,16 @@
     "delayHint": "Kosongkeun lamun teu ditunda",
     "removeSure": "Yakin dihapus?",
     "sync": "Anyarkeun ti {source}",
-    "editSingle": "Robah wincikan"
+    "editSingle": "Robah wincikan",
+    "mode": {
+      "count": "Tina jumlahna",
+      "list": "Tina daptar"
+    },
+    "titlePrefix": "Awalan judul (opsional)",
+    "listLabel": "Hiji judul unggal baris",
+    "listPlaceholder": "Prolog\nBab 1\nBab 2",
+    "listCount": "{count} item bakal ditambahkeun (maks 100)",
+    "firstTitle": "Judul pikeun item #{n} (opsional)"
   },
   "staff": {
     "edit": "Robah staf",

@@ -4,7 +4,7 @@
     <UIButton variant="outline" @click="$emit('cancel')">
       {{ $t("common.cancel") }}
     </UIButton>
-    <UIButton type="submit" :form :disabled="pending">
+    <UIButton type="submit" :form :disabled="pending || disabled">
       <Icon
         v-if="pending"
         name="i-lucide-loader-circle"
@@ -18,6 +18,7 @@
 <script setup lang="ts">
 defineProps<{
   pending: boolean;
+  disabled?: boolean;
   action?: string;
   /** The ID of the form, if this is not inside of it */
   form?: string;
