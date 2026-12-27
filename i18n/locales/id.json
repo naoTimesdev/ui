@@ -432,7 +432,9 @@
     "key": "Singkatan",
     "keyHint": "Contoh: TL",
     "roleName": "Nama tugas {key}",
-    "person": "Pengisi {name}"
+    "person": "Pengisi {name}",
+    "moveUp": "Geser {name} ke atas",
+    "moveDown": "Geser {name} ke bawah"
   },
   "collab": {
     "none": "Belum ada kolaborasi",

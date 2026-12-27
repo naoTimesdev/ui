@@ -432,7 +432,9 @@
     "key": "Singgetan",
     "keyHint": "Contona: TL",
     "roleName": "Ngaran tugas {key}",
-    "person": "Nu ngagarap {name}"
+    "person": "Nu ngagarap {name}",
+    "moveUp": "Gésér {name} ka luhur",
+    "moveDown": "Gésér {name} ka handap"
   },
   "collab": {
     "none": "Tacan aya kolaborasi",

@@ -2333,6 +2333,10 @@ input ProjectRoleInputGQL {
 	"""
 	name: String!
 	"""
+	Optional display order (defaults to the position in the list on create, or appended on add)
+	"""
+	order: Int
+	"""
 	Optional custom translations for this role (empty list clears them on update)
 	"""
 	translations: [RoleTranslationInputGQL!]

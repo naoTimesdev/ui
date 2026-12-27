@@ -432,7 +432,9 @@
     "key": "Abbreviation",
     "keyHint": "For example: TL",
     "roleName": "Name of the role {key}",
-    "person": "Who does {name}"
+    "person": "Who does {name}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down"
   },
   "collab": {
     "none": "No collaborations yet",

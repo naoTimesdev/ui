@@ -432,7 +432,9 @@
     "key": "Cekakan",
     "keyHint": "Contone: TL",
     "roleName": "Jeneng tugas {key}",
-    "person": "Sing nggarap {name}"
+    "person": "Sing nggarap {name}",
+    "moveUp": "Geser {name} munggah",
+    "moveDown": "Geser {name} mudhun"
   },
   "collab": {
     "none": "Durung ana kolaborasi",

@@ -2,7 +2,42 @@
   <UIDialog v-model:open="open" :title="$t('project.staff')">
     <template #trigger><slot /></template>
     <form :id="formId" class="flex flex-col gap-2" @submit.prevent="save.submit">
-      <div v-for="row in rows" :key="row.key" class="flex items-center gap-2">
+      <div
+        v-for="(row, index) in rows"
+        :key="row.key"
+        class="flex items-center gap-1.5 rounded-md transition-opacity"
+        :class="{ 'opacity-50': dragging === index }"
+        draggable="true"
+        @dragstart="startDrag($event, index)"
+        @dragover.prevent="onDragOver(index)"
+        @dragend="dragging = undefined"
+      >
+        <div class="flex shrink-0 items-center text-muted-foreground">
+          <Icon
+            name="i-lucide-grip-vertical"
+            class="size-4 cursor-grab active:cursor-grabbing"
+          />
+          <div class="flex flex-col">
+            <button
+              type="button"
+              class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
+              :disabled="index === 0"
+              :aria-label="$t('staff.moveUp', { name: row.label || row.key })"
+              @click="move(index, index - 1)"
+            >
+              <Icon name="i-lucide-chevron-up" class="size-3" />
+            </button>
+            <button
+              type="button"
+              class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
+              :disabled="index === rows.length - 1"
+              :aria-label="$t('staff.moveDown', { name: row.label || row.key })"
+              @click="move(index, index + 1)"
+            >
+              <Icon name="i-lucide-chevron-down" class="size-3" />
+            </button>
+          </div>
+        </div>
         <UIInput
           v-model="row.label"
           class="w-2/5 shrink-0"
@@ -83,6 +118,8 @@ interface Row {
   key: string;
   /** The name as it is shown, without one it goes back to what it was called at first */
   label: string;
+  /** The stored name before editing, kept when only the order changes */
+  originalName: string;
   /** The ID of who does it, empty for nobody */
   person: string;
 }
@@ -102,13 +139,45 @@ const people = shallowRef<Person[]>([]);
 const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
 const newName = ref("");
 const newKey = ref("");
+const dragging = ref<number>();
 
 const current = () =>
   project.assignees.map(({ role, user }) => ({
     key: role.key,
     label: roleName(role),
+    originalName: role.name,
     person: user?.id ?? "",
   }));
+
+function move(from: number, to: number) {
+  if (from === to || to < 0 || to >= rows.value.length) {
+    return;
+  }
+
+  const [item] = rows.value.splice(from, 1);
+
+  if (item) {
+    rows.value.splice(to, 0, item);
+  }
+}
+
+function startDrag(event: DragEvent, index: number) {
+  dragging.value = index;
+  event.dataTransfer?.setData("text/plain", String(index));
+
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = "move";
+  }
+}
+
+function onDragOver(index: number) {
+  if (dragging.value === undefined || dragging.value === index) {
+    return;
+  }
+
+  move(dragging.value, index);
+  dragging.value = index;
+}
 
 function know(found: Person[]) {
   const all = new Map([...people.value, ...found].map((person) => [person.id, person]));
@@ -140,27 +209,42 @@ const addRole = useSubmit(async () => {
     throw new Error(t("errors.3007"));
   }
 
-  rows.value.push({ key, label: newName.value.trim(), person: "" });
+  const label = newName.value.trim();
+
+  rows.value.push({ key, label, originalName: label, person: "" });
   newName.value = "";
   newKey.value = "";
 });
 
 const save = useSubmit(async () => {
-  const before = new Map(current().map((row) => [row.key, row]));
+  const original = current();
+  const before = new Map(original.map((row, index) => [row.key, { ...row, index }]));
   const after = new Set(rows.value.map((row) => row.key));
   const roles = [
-    ...[...before.values()]
+    ...original
       .filter(({ key }) => !after.has(key))
-      .map(({ key, label }) => ({
+      .map(({ key, originalName }) => ({
         action: "REMOVE" as const,
-        role: { key, name: label },
+        role: { key, name: originalName },
       })),
-    ...rows.value
-      .filter(({ key, label }) => label.trim() !== before.get(key)?.label)
-      .map(({ key, label }) => ({
-        action: before.has(key) ? ("UPDATE" as const) : ("ADD" as const),
-        role: { key, name: label.trim() || (defaultRoleName(key) ?? key) },
-      })),
+    ...rows.value.flatMap(({ key, label, originalName }, index) => {
+      const prev = before.get(key);
+      const renamed = label.trim() !== prev?.label;
+      const reordered = prev !== undefined && index !== prev.index;
+
+      if (prev && !renamed && !reordered) {
+        return [];
+      }
+
+      const name = renamed ? label.trim() || (defaultRoleName(key) ?? key) : originalName;
+
+      return [
+        {
+          action: prev ? ("UPDATE" as const) : ("ADD" as const),
+          role: { key, name, order: index },
+        },
+      ];
+    }),
   ];
   const assignees = rows.value
     .filter(({ key, person }) => person !== (before.get(key)?.person ?? ""))
@@ -184,6 +268,7 @@ watch(open, async (isOpen) => {
   }
 
   save.error.value = undefined;
+  dragging.value = undefined;
   rows.value = current();
   know(project.assignees.flatMap(({ user }) => (user ? [user] : [])));
 

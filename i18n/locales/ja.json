@@ -432,7 +432,9 @@
     "key": "略称",
     "keyHint": "例：TL",
     "roleName": "担当 {key} の名前",
-    "person": "{name} の担当者"
+    "person": "{name} の担当者",
+    "moveUp": "{name} を上へ移動",
+    "moveDown": "{name} を下へ移動"
   },
   "collab": {
     "none": "コラボはまだありません",

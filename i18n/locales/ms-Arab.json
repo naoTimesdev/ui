@@ -432,7 +432,9 @@
     "key": "سيڠکتن",
     "keyHint": "چونتوه: TL",
     "roleName": "نام توݢس {key}",
-    "person": "ڤتوݢس {name}"
+    "person": "ڤتوݢس {name}",
+    "moveUp": "اليه {name} ک اتس",
+    "moveDown": "اليه {name} ک باوه"
   },
   "collab": {
     "none": "بلوم اد کولابوراسي",
