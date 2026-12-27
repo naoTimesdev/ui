@@ -1907,6 +1907,10 @@ input ProjectCreateInputGQL {
 	"""
 	aliases: [String!]
 	"""
+	Default locale for generated role names when `roles` is omitted (defaults to `"id"`)
+	"""
+	locale: String
+	"""
 	Create a role for the project in the linked Discord server
 	
 	The project has no `DISCORD_ROLE` integration if that did not work
@@ -2325,9 +2329,13 @@ input ProjectRoleInputGQL {
 	"""
 	key: String!
 	"""
-	The role long name
+	The role default long name
 	"""
 	name: String!
+	"""
+	Optional custom translations for this role (empty list clears them on update)
+	"""
+	translations: [RoleTranslationInputGQL!]
 }
 
 """
@@ -2949,7 +2957,7 @@ type QuerySearchRoot {
 	"""
 	defaultRoles(
 		"""
-		Locale for role names (defaults to `id`, supports `id` and `en`)
+		Locale for role names (defaults to `id`; backed by showtimes_i18n)
 		"""
 		locale: String
 	): [DefaultRolesGQL!]!
@@ -3316,7 +3324,43 @@ type RoleGQL {
 	"""
 	key: String!
 	"""
-	The role actual long name
+	The role default name
+	"""
+	name: String!
+	"""
+	Custom per-locale names stored for this role
+	"""
+	translations: [RoleTranslationGQL!]!
+	"""
+	Role name for `locale`, falling back to primary subtag and then the default `name`
+	"""
+	localizedName(locale: String): String!
+}
+
+"""
+A custom localized name for a role
+"""
+type RoleTranslationGQL {
+	"""
+	Locale tag (e.g. `"id"`, `"en"`, `"ja-JP"`)
+	"""
+	locale: String!
+	"""
+	Localized role name
+	"""
+	name: String!
+}
+
+"""
+A custom localized name for a project role
+"""
+input RoleTranslationInputGQL {
+	"""
+	Locale tag (e.g. `"id"`, `"en"`, `"ja-JP"`)
+	"""
+	locale: String!
+	"""
+	Localized role name
 	"""
 	name: String!
 }

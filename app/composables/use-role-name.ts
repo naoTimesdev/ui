@@ -1,12 +1,17 @@
-/** What the API calls the roles that every project starts with (Indonesian by default) */
+/** What the API calls the roles that every project starts with (from showtimes_i18n; Indonesian by default) */
 const DEFAULT_NAMES: Record<string, readonly string[]> = {
-  TL: ["Penerjemah", "Translator"],
-  TLC: ["Pemeriksa Terjemahan", "Translation Checker"],
-  ENC: ["Pengolah Video", "Encoder"],
-  ED: ["Penggubah Skrip", "Editor"],
-  TM: ["Penata Waktu", "Timer"],
-  TS: ["Penata Rias", "Typesetter"],
-  QC: ["Pemeriksa Akhir", "Quality Checker"],
+  TL: ["Penerjemah", "Translator", "翻訳者"],
+  TLC: [
+    "Pemeriksa Penerjemah",
+    "Pemeriksa Terjemahan",
+    "Translation Checker",
+    "翻訳チェッカー",
+  ],
+  ENC: ["Pengolah Video", "Encoder", "エンコーダー"],
+  ED: ["Penggubah Skrip", "Editor", "編集者"],
+  TM: ["Penata Waktu", "Timer", "タイマー"],
+  TS: ["Penata Rias", "Typesetter", "組版者"],
+  QC: ["Pemeriksa Akhir", "Quality Checker", "品質チェッカー"],
 };
 
 interface NamedRole {
