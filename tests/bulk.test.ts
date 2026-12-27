@@ -10,7 +10,7 @@ const episode = {
   number: 3,
   title: null,
   finished: false,
-  airDate: null,
+  scheduledAt: null,
   delayReason: "Sakit",
   releaseUrl: null,
   statuses: [status("TL", true), status("ENC", false)],

@@ -32,7 +32,7 @@ export function toStatus(projects: StatusProject[]): Record<string, Season> {
       continue;
     }
 
-    const date = new Date(episode.airDate ?? project.startTime ?? project.updated);
+    const date = new Date(episode.scheduledAt ?? project.startTime ?? project.updated);
     const season = Math.floor(((date.getUTCMonth() + 1) % 12) / 3);
     const year = date.getUTCFullYear();
     const group = (seasons[`${year}_${season}`] ??= {
@@ -46,7 +46,7 @@ export function toStatus(projects: StatusProject[]): Record<string, Season> {
         project.integrations.find(({ kind }) => kind === "PVD_ANILIST")?.id ?? project.id,
       title: project.title,
       episode: String(episode.number),
-      airing_time: episode.airDate ? Date.parse(episode.airDate) / 1000 : null,
+      airing_time: episode.scheduledAt ? Date.parse(episode.scheduledAt) / 1000 : null,
       status: Object.fromEntries(
         episode.statuses.map(({ role, finished }) => [roleName(role), finished]),
       ),

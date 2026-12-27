@@ -1,12 +1,14 @@
 <template>
   <div class="divide-y">
     <div
-      v-if="episode.title || episode.airDate || episode.delayReason || episode.releaseUrl"
+      v-if="
+        episode.title || episode.scheduledAt || episode.delayReason || episode.releaseUrl
+      "
       class="px-4 py-3 text-sm sm:px-5"
     >
       <p class="text-muted-foreground">
         {{ episode.title }}
-        <template v-if="episode.title && episode.airDate"> · </template>
+        <template v-if="episode.title && episode.scheduledAt"> · </template>
         <EpisodeWhen :episode />
       </p>
       <p v-if="episode.delayReason" class="text-yellow-700 dark:text-yellow-400">

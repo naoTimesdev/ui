@@ -31,7 +31,7 @@ const { pending, error, submit } = useSubmit(async () => {
     ? await auth.request(AddNextEpisodesMutation, { id: project.id, total })
     : await auth.request(AddEpisodesMutation, {
         id: project.id,
-        episodes: Array.from({ length: total }, (_, i) => ({ number: i + 1 })),
+        items: Array.from({ length: total }, (_, i) => ({ number: i + 1 })),
       });
 
   emit("change", updated);

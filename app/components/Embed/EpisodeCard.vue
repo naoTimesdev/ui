@@ -89,9 +89,9 @@ const unfinishedStatus = computed(() => {
   return props.progress.statuses.filter((status) => !status.finished);
 });
 const episodeAired = computed(() => {
-  if (props.progress.airDate) {
+  if (props.progress.scheduledAt) {
     const currentTime = new Date();
-    const airTime = new Date(props.progress.airDate);
+    const airTime = new Date(props.progress.scheduledAt);
 
     return currentTime > airTime;
   }
@@ -103,12 +103,12 @@ const anyProgress = computed(() => {
   return props.progress.statuses.length !== unfinishedStatus.value.length;
 });
 const formattedAirDate = computed(() => {
-  if (props.progress.airDate) {
-    const date = new Date(props.progress.airDate);
+  if (props.progress.scheduledAt) {
+    const date = new Date(props.progress.scheduledAt);
 
     return {
       text: timeAgo(date, props.language, nowHeartbeat.value),
-      airDate: props.progress.airDate,
+      airDate: props.progress.scheduledAt,
     };
   }
 });

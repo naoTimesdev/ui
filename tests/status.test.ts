@@ -18,7 +18,7 @@ test("other websites still get what the legacy UI gave them", () => {
     progress: [
       {
         number: 3,
-        airDate: "2026-12-31T00:00:00Z",
+        scheduledAt: "2026-12-31T00:00:00Z",
         statuses: [
           { role: encoder, finished: true },
           { role: custom, finished: false },

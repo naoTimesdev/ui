@@ -131,7 +131,7 @@ const count = ref("");
 const date = ref("");
 // The server only fills in what Anilist knows, the others always have one episode
 const needsCount = computed(
-  () => source.value === "ANILIST" && chosen.value?.episodes === null,
+  () => source.value === "ANILIST" && chosen.value?.totalCount === null,
 );
 const needsDate = computed(
   () => source.value === "ANILIST" && !chosen.value?.releaseDate?.day,
@@ -193,7 +193,7 @@ const create = useSubmit(async () => {
       metadata: {
         id: chosen.value.id,
         kind: source.value,
-        ...(needsCount.value && { episode: Number(count.value) }),
+        ...(needsCount.value && { totalCount: Number(count.value) }),
         ...(needsDate.value && { startDate: new Date(date.value).toISOString() }),
       },
       assignees: [],

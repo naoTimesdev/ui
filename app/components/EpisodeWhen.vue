@@ -1,12 +1,12 @@
 <template>
   <time
-    v-if="episode.airDate"
-    :datetime="episode.airDate"
-    :title="new Date(episode.airDate).toLocaleString(locale)"
+    v-if="episode.scheduledAt"
+    :datetime="episode.scheduledAt"
+    :title="new Date(episode.scheduledAt).toLocaleString(locale)"
   >
     {{
       $t(aired ? "embed.card.aired" : "embed.card.airing", [
-        timeAgo(new Date(episode.airDate), locale, now),
+        timeAgo(new Date(episode.scheduledAt), locale, now),
       ])
     }}
   </time>
@@ -18,6 +18,6 @@ const { episode } = defineProps<{ episode: Episode }>();
 const { locale } = useI18n();
 const now = useMinute();
 const aired = computed(
-  () => episode.airDate !== null && new Date(episode.airDate) <= now.value,
+  () => episode.scheduledAt !== null && new Date(episode.scheduledAt) <= now.value,
 );
 </script>

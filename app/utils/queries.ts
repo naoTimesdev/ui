@@ -479,8 +479,8 @@ export const ProjectStatsQuery = graphql(`
       total
       finished
       ongoing
-      releasedEpisodes
-      waitingEpisodes
+      releasedItems
+      waitingItems
     }
   }
 `);
@@ -692,7 +692,7 @@ const Episode = graphql(`
     number
     title
     finished
-    airDate
+    scheduledAt
     delayReason
     releaseUrl
     statuses {
@@ -841,8 +841,8 @@ export const AddNextEpisodesMutation = graphql(
 );
 export const AddEpisodesMutation = graphql(
   `
-    mutation AddEpisodes($id: UlidGQL!, $episodes: [ProgressCreateInputGQL!]!) {
-      updated: updateProjectProgressAdd(id: $id, episodes: $episodes) {
+    mutation AddEpisodes($id: UlidGQL!, $items: [ProgressCreateInputGQL!]!) {
+      updated: updateProjectProgressAdd(id: $id, items: $items) {
         ...ProjectDetail
       }
     }
@@ -851,8 +851,8 @@ export const AddEpisodesMutation = graphql(
 );
 export const RemoveEpisodesMutation = graphql(
   `
-    mutation RemoveEpisodes($id: UlidGQL!, $episodes: [Int!]!) {
-      updated: updateProjectProgressRemove(id: $id, episodes: $episodes) {
+    mutation RemoveEpisodes($id: UlidGQL!, $numbers: [Int!]!) {
+      updated: updateProjectProgressRemove(id: $id, numbers: $numbers) {
         ...ProjectDetail
       }
     }
@@ -882,7 +882,7 @@ const Media = graphql(`
     id
     title
     format
-    episodes
+    totalCount
     image
     nsfw
     releaseDate {
@@ -1123,7 +1123,7 @@ export const StatusQuery = graphql(`
         }
         progress(limitLatest: 1, returnLast: false) {
           number
-          airDate
+          scheduledAt
           statuses {
             finished
             role {

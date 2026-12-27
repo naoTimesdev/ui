@@ -30,12 +30,12 @@ const cards = computed(() => [
   {
     label: t("stats.waiting"),
     icon: "i-lucide-hourglass",
-    value: stats.value?.waitingEpisodes,
+    value: stats.value?.waitingItems,
   },
   {
     label: t("stats.released"),
     icon: "i-lucide-send",
-    value: stats.value?.releasedEpisodes,
+    value: stats.value?.releasedItems,
   },
   {
     label: t("stats.finished"),

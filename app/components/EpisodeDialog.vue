@@ -16,7 +16,7 @@
         v-model="airs"
         :label="$t('episode.airs')"
         type="datetime-local"
-        :required="episode.airDate !== null"
+        :required="episode.scheduledAt !== null"
       />
       <UIField
         v-model="delay"
@@ -79,8 +79,8 @@ const save = useSubmit(async () => {
     number: episode.number,
     // Staff may only change the delay and the link, so nothing else can be in there
     ...(title.value.trim() !== (episode.title ?? "") && { title: title.value }),
-    ...(airs.value !== toLocalInput(episode.airDate) && {
-      aired: new Date(airs.value).toISOString(),
+    ...(airs.value !== toLocalInput(episode.scheduledAt) && {
+      scheduledAt: new Date(airs.value).toISOString(),
     }),
     ...(reason !== (episode.delayReason ?? "") &&
       (reason ? { delayReason: reason } : { unsetDelay: true })),
@@ -111,7 +111,7 @@ const remove = useSubmit(async () => {
   if (episode) {
     const { updated } = await auth.request(RemoveEpisodesMutation, {
       id: project.id,
-      episodes: [episode.number],
+      numbers: [episode.number],
     });
 
     emit("change", updated);
@@ -124,7 +124,7 @@ watch(open, () => {
   remove.error.value = undefined;
   isSure.value = false;
   title.value = episode?.title ?? "";
-  airs.value = toLocalInput(episode?.airDate ?? null);
+  airs.value = toLocalInput(episode?.scheduledAt ?? null);
   delay.value = episode?.delayReason ?? "";
   url.value = episode?.releaseUrl ?? "";
 });

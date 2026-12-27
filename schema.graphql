@@ -528,27 +528,27 @@ type DiscordUserGQL {
 }
 
 """
-There is a new episode
+There is a new progress item
 """
-type EpisodeAddedGQL {
+type ProgressAddedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
-	When it airs
+	When it is scheduled
 	"""
-	aired: DateTimeGQL
+	scheduledAt: DateTimeGQL
 }
 
 """
-An episode has a reason why it is late, another one, or none anymore
+A progress item has a reason why it is late, another one, or none anymore
 """
-type EpisodeDelayChangedGQL {
+type ProgressDelayChangedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
 	The reason before, `null` if it was not delayed
 	"""
@@ -560,21 +560,21 @@ type EpisodeDelayChangedGQL {
 }
 
 """
-An episode is released, or not anymore
+A progress item is released, or not anymore
 """
-type EpisodeReleaseChangedGQL {
+type ProgressReleaseChangedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
 	If it is released now
 	"""
 	released: Boolean!
 	"""
-	When it aired
+	When it was scheduled
 	"""
-	aired: DateTimeGQL
+	scheduledAt: DateTimeGQL
 	"""
 	Where the release can be found
 	"""
@@ -582,23 +582,23 @@ type EpisodeReleaseChangedGQL {
 }
 
 """
-An episode is gone
+A progress item is gone
 """
-type EpisodeRemovedGQL {
+type ProgressRemovedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 }
 
 """
-An episode has another title, or only its number again
+A progress item has another title, or only its number again
 """
-type EpisodeRenamedGQL {
+type ProgressRenamedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
 	The title before, `null` if it only had its number
 	"""
@@ -610,31 +610,31 @@ type EpisodeRenamedGQL {
 }
 
 """
-An episode airs at another time
+A progress item is scheduled for another time
 """
-type EpisodeRescheduledGQL {
+type ProgressRescheduledGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
-	When it would air before
+	When it was scheduled before
 	"""
-	oldAired: DateTimeGQL
+	oldScheduledAt: DateTimeGQL
 	"""
-	When it airs now
+	When it is scheduled now
 	"""
-	newAired: DateTimeGQL
+	newScheduledAt: DateTimeGQL
 }
 
 """
-A role is done with an episode, or not anymore
+A role is done with a progress item, or not anymore
 """
-type EpisodeRoleChangedGQL {
+type ProgressRoleChangedGQL {
 	"""
-	The episode number
+	The item number
 	"""
-	episode: Int!
+	number: Int!
 	"""
 	The role key
 	"""
@@ -761,7 +761,7 @@ type ExternalSearch {
 	
 	This is only used if `kind` has multiple episodes format.
 	"""
-	episodes: Int
+	totalCount: Int
 	"""
 	The source of the media
 	"""
@@ -1399,14 +1399,12 @@ type MutationRoot {
 		"""
 		id: UlidGQL!,
 		"""
-		The new episodes to be added, minimum of 1 and maximum of 100
+		The new progress items to be added, minimum of 1 and maximum of 100
 		"""
-		episodes: [ProgressCreateInputGQL!]!
+		items: [ProgressCreateInputGQL!]!
 	): ProjectGQL!
 	"""
-	Add new episode automatically to a project
-	
-	This will use the last episode as the base for the new episode
+	Remove progress items from a project
 	"""
 	updateProjectProgressRemove(
 		"""
@@ -1414,9 +1412,9 @@ type MutationRoot {
 		"""
 		id: UlidGQL!,
 		"""
-		The episodes to delete, minimum of 1 and maximum of 100
+		The item numbers to delete, minimum of 1 and maximum of 100
 		"""
-		episodes: [Int!]!
+		numbers: [Int!]!
 	): ProjectGQL!
 	"""
 	Update a RSS feed on Showtimes
@@ -1755,13 +1753,13 @@ Note: This can make the system out of sync with the external metadata.
 """
 input ProgressCreateInputGQL {
 	"""
-	The episode title
+	The item number
 	"""
 	number: Int!
 	"""
-	Airing date of the progress
+	Scheduled release/airing date of the item
 	"""
-	aired: DateTimeGQL
+	scheduledAt: DateTimeGQL
 }
 
 """
@@ -1811,7 +1809,7 @@ input ProjectAssigneeUpdateInputGQL {
 """
 What changed in a project
 """
-union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | EpisodeAddedGQL | EpisodeRemovedGQL | EpisodeRescheduledGQL | EpisodeDelayChangedGQL | EpisodeRenamedGQL | EpisodeRoleChangedGQL | EpisodeReleaseChangedGQL
+union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | ProgressAddedGQL | ProgressRemovedGQL | ProgressRescheduledGQL | ProgressDelayChangedGQL | ProgressRenamedGQL | ProgressRoleChangedGQL | ProgressReleaseChangedGQL
 
 type ProjectChangedEventDataGQL {
 	"""
@@ -1929,11 +1927,11 @@ input ProjectCreateMetadataInputGQL {
 	"""
 	kind: ExternalSearchSource!
 	"""
-	Override "episode" count
+	Override total item count (episodes, chapters, volumes, etc.)
 	
 	The data will be extrapolated automatically
 	"""
-	episode: Int
+	totalCount: Int
 	"""
 	Override start date of the series or project
 	"""
@@ -2198,9 +2196,9 @@ type ProjectProgressGQL {
 	"""
 	finished: Boolean!
 	"""
-	The air date of the episode or chapter.
+	The scheduled release/airing date of the item.
 	"""
-	airDate: DateTimeGQL
+	scheduledAt: DateTimeGQL
 	"""
 	The list of roles and their status for the episode.
 	"""
@@ -2252,9 +2250,9 @@ input ProjectProgressUpdateInputGQL {
 	"""
 	finished: Boolean
 	"""
-	The airing/release date of the episode/chapter.
+	The scheduled release/airing date of the item.
 	"""
-	aired: DateTimeGQL
+	scheduledAt: DateTimeGQL
 	"""
 	Delay reason, set `unsetDelay` to `true` to remove
 	"""
@@ -3855,13 +3853,13 @@ type StatsProjectsGQL {
 	"""
 	ongoing: Int!
 	"""
-	Total of released episodes
+	Total of released progress items
 	"""
-	releasedEpisodes: Int!
+	releasedItems: Int!
 	"""
-	Total of episodes that aired but are not released, only of active projects
+	Total of progress items whose scheduled date has passed but are not released, only of active projects
 	"""
-	waitingEpisodes: Int!
+	waitingItems: Int!
 }
 
 """
