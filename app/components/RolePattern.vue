@@ -33,8 +33,14 @@
         </span>
       </div>
     </div>
-    <!-- Cheaper than a mask, which would be drawn again for every frame -->
-    <div class="absolute inset-0 bg-radial from-card/20 to-card to-75%" />
+    <!-- Cheaper than a mask, which would be drawn again for every frame. The logo is in the middle -->
+    <div
+      class="absolute inset-0 bg-radial from-card from-30% via-card/25 via-60% to-card"
+    />
+    <!-- For the text at the bottom -->
+    <div
+      class="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-card from-40% to-card/0"
+    />
   </div>
 </template>
 
@@ -46,8 +52,6 @@ const COLUMNS = ROLES.length * 2;
 const COPIES = 3;
 
 const { width, height } = useWindowSize();
-const visibility = useDocumentVisibility();
-const motion = usePreferredReducedMotion();
 // It is turned, so the width of the panel needs rows too
 const rows = computed(() => Math.ceil((height.value + width.value * 0.12) / 56) + 1);
 const role = (n: number) => ROLES[n % ROLES.length]!;
@@ -64,31 +68,19 @@ const startsDone = (row: number) =>
 const isDone = (row: number, n: number) =>
   (done[row] ?? startsDone(row)).has(n % COLUMNS);
 
-const { pause, resume } = useIntervalFn(
-  () => {
-    // The ones in the middle, the others are hardly visible
-    const row = Math.ceil(rows.value * (0.2 + Math.random() * 0.6));
-    const column = Math.floor(Math.random() * COLUMNS);
-    const next = new Set(done[row] ?? startsDone(row));
+useAmbientInterval(() => {
+  // The ones in the middle, the others are hardly visible
+  const row = Math.ceil(rows.value * (0.2 + Math.random() * 0.6));
+  const column = Math.floor(Math.random() * COLUMNS);
+  const next = new Set(done[row] ?? startsDone(row));
 
-    if (!next.delete(column)) {
-      next.add(column);
-    }
-
-    done[row] = next;
-    pressed.value = { row, column };
-  },
-  900,
-  { immediate: false },
-);
-
-watchImmediate([visibility, motion], () => {
-  if (visibility.value === "visible" && motion.value === "no-preference") {
-    resume();
-  } else {
-    pause();
+  if (!next.delete(column)) {
+    next.add(column);
   }
-});
+
+  done[row] = next;
+  pressed.value = { row, column };
+}, 900);
 </script>
 
 <style scoped>

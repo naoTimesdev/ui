@@ -1,10 +1,15 @@
 <template>
   <div class="grid min-h-screen lg:grid-cols-2">
-    <div
-      class="relative hidden flex-col justify-between overflow-hidden border-e bg-card p-8 lg:flex"
-    >
+    <div class="relative hidden flex-col overflow-hidden border-e bg-card p-8 lg:flex">
       <RolePattern v-if="isWide" />
-      <AppLogo class="relative text-2xl" />
+      <div
+        class="relative flex grow flex-col items-center justify-center gap-6 select-none"
+      >
+        <LogoClock v-if="isWide" class="size-48" />
+        <span class="text-5xl font-variable"
+          >nao<span class="font-variable variation-weight-bold">Times</span></span
+        >
+      </div>
       <p class="relative text-sm text-muted-foreground">
         © {{ romanizeNumber(new Date().getFullYear()) }} naoTimes ·
         <a
