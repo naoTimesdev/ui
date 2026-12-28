@@ -1,7 +1,7 @@
 <!-- Until the first page is there: `<LogoClock broken>`, but without any script, and in the place where ServerUnavailable has it -->
 <style>
   .mad {
-    --done: #b24b6b;
+    --done: var(--primary, hsl(341 41% 47%));
     --todo: #ebc3c4;
     --hand: #46302c;
     --lime: #7fa32b;
@@ -13,7 +13,7 @@
     justify-content: center;
   }
   .dark .mad {
-    --done: #f46fa9;
+    --done: var(--primary, hsl(334 86% 70%));
     --todo: #6b4f4a;
     --hand: #fbdbcb;
     --lime: #c8ea76;
