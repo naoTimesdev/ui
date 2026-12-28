@@ -6,16 +6,20 @@
       class="absolute top-0 left-0 -z-10 h-screen w-screen overflow-hidden"
     >
       <!-- This will follow mouse cursor -->
-      <div ref="mouseTrail" class="absolute rounded-full bg-red-300 dark:bg-red-700" />
+      <div ref="mouseTrail" class="absolute rounded-full bg-primary/40" />
     </div>
-    <div class="flex flex-col items-center justify-center">
-      <Icon name="i-heroicons-server-stack" class="size-16 animate-pulse p-4" />
-      <h1 class="mt-4 text-center text-3xl font-variable variation-weight-bold">
-        {{ $t("app.unavailable.header") }}
-      </h1>
-      <p class="mt-1 text-center">
-        {{ $t("app.unavailable.message") }}
-      </p>
+    <!-- The clock is where the loading screen has it, the text goes below without moving it -->
+    <div class="relative flex flex-col items-center gap-6 select-none">
+      <LogoClock broken class="size-48" />
+      <span class="text-5xl leading-none font-variable"
+        >nao<span class="font-variable variation-weight-bold">Times</span></span
+      >
+      <div class="absolute top-full mt-8 w-max max-w-[calc(100vw-2rem)] text-center">
+        <h1 class="text-xl font-semibold">{{ $t("app.unavailable.header") }}</h1>
+        <p class="mt-2 text-sm text-muted-foreground">
+          {{ $t("app.unavailable.message") }}
+        </p>
+      </div>
     </div>
   </div>
 </template>
@@ -42,6 +46,11 @@ async function check() {
 
 timer = setTimeout(check, delay);
 
+const PETALS = [
+  "bg-primary",
+  "bg-[#7fa32b] dark:bg-[#c8ea76]",
+  "bg-[#ebc3c4] dark:bg-[#6b4f4a]",
+];
 const mouseArea = ref<HTMLElement | null>(null);
 const mouseTrail = ref<HTMLElement | null>(null);
 const { x, y } = useMouse({ touch: false });
@@ -96,22 +105,19 @@ const unwatchMouseClick = watch(pressed, (mClick) => {
 
     const drop = document.createElement("div");
 
-    drop.classList.add("absolute", "rounded-full", "bg-red-300", "dark:bg-red-700");
+    // A petal of the logo
+    const color = PETALS[Math.floor(Math.random() * PETALS.length)]!;
+    const width = 24 + Math.random() * 24;
+    const height = width * 1.75;
 
-    const size = (40 + Math.random() * 60) * 2;
-
-    drop.style.width = `${size}px`;
-    drop.style.height = `${size}px`;
-
-    drop.style.left = `${posX - size / 2}px`;
-    drop.style.top = `${posY - size / 2}px`;
-
-    drop.style.filter = `blur(${Math.ceil(size / 3)}px)`;
+    drop.className = `absolute rounded-[50%] animate-shrink ${color}`;
+    drop.style.width = `${width}px`;
+    drop.style.height = `${height}px`;
+    drop.style.left = `${posX - width / 2}px`;
+    drop.style.top = `${posY - height / 2}px`;
+    drop.style.rotate = `${Math.random() * 360}deg`;
 
     mouseArea.value.appendChild(drop);
-
-    // Add shrink animation
-    drop.classList.add("animate-shrink");
 
     setTimeout(() => {
       drop.remove();

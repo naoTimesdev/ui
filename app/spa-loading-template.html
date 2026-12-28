@@ -1,6 +1,6 @@
-<!-- Until the first page is there: the logo, as a clock that has gone mad. No script and no styles of the app yet -->
+<!-- Until the first page is there: `<LogoClock broken>`, but without any script, and in the place where ServerUnavailable has it -->
 <style>
-  .mad-clock {
+  .mad {
     --done: #b24b6b;
     --todo: #ebc3c4;
     --hand: #46302c;
@@ -8,41 +8,46 @@
     --shade: #d5e3ae;
     position: fixed;
     inset: 0;
-    margin: auto;
-    width: 9rem;
-    height: 9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    font:
+      3rem/1 "Monaspace Xenon Var VF",
+      ui-monospace,
+      monospace;
   }
-  .dark .mad-clock {
+  .dark .mad {
     --done: #f46fa9;
     --todo: #6b4f4a;
     --hand: #fbdbcb;
     --lime: #c8ea76;
     --shade: #59653c;
   }
-  .mad-clock .short {
+  .mad svg {
+    width: 12rem;
+    height: 12rem;
+  }
+  .mad b {
+    font-weight: 700;
+  }
+  .mad .short {
     transform: rotate(225deg);
   }
-  .mad-clock .long {
+  .mad .long {
     transform: rotate(-15deg);
-  }
-  .mad-clock .rest {
-    opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
     /* Not for a page that is there right away */
-    .mad-clock {
+    .mad {
       animation: mad-in 0.2s 0.25s both;
     }
-    /* Always on a petal, so in steps of 30 degrees */
-    .mad-clock .short {
-      animation: mad-short 2.9s steps(1) infinite;
+    .mad .short {
+      animation: mad-short 2.3s ease-in-out infinite;
     }
-    .mad-clock .long {
-      animation: mad-long 1.7s cubic-bezier(0.4, 2.2, 0.6, 1) infinite;
-    }
-    .mad-clock .done {
-      animation: mad-petal 3.1s steps(1) infinite;
-      animation-delay: calc(var(--n) * -1.13s);
+    .mad .long {
+      animation: mad-long 1.7s ease-in-out infinite;
     }
   }
   @keyframes mad-in {
@@ -50,122 +55,58 @@
       opacity: 0;
     }
   }
-  @keyframes mad-short {
-    0% {
-      transform: rotate(225deg);
-    }
-    11% {
-      transform: rotate(75deg);
-    }
-    19% {
-      transform: rotate(315deg);
-    }
-    34% {
-      transform: rotate(345deg);
-    }
-    42% {
-      transform: rotate(135deg);
-    }
-    58% {
-      transform: rotate(15deg);
-    }
-    66% {
-      transform: rotate(255deg);
-    }
-    81% {
-      transform: rotate(105deg);
-    }
-    90% {
-      transform: rotate(285deg);
-    }
-  }
   @keyframes mad-long {
-    0% {
+    from {
       transform: rotate(-15deg);
     }
-    9% {
-      transform: rotate(165deg);
+    40% {
+      transform: rotate(585deg);
     }
-    16% {
-      transform: rotate(105deg);
+    55% {
+      transform: rotate(625deg);
     }
-    30% {
-      transform: rotate(555deg);
-    }
-    37% {
-      transform: rotate(525deg);
-    }
-    45% {
-      transform: rotate(555deg);
-    }
-    52% {
-      transform: rotate(255deg);
-    }
-    68% {
-      transform: rotate(885deg);
-    }
-    76% {
-      transform: rotate(795deg);
-    }
-    88% {
-      transform: rotate(1095deg);
-    }
-    100% {
+    to {
       transform: rotate(1065deg);
     }
   }
-  @keyframes mad-petal {
-    0% {
-      opacity: 1;
+  @keyframes mad-short {
+    from {
+      transform: rotate(225deg);
     }
-    38% {
-      opacity: 0;
+    30% {
+      transform: rotate(-75deg);
     }
-    57% {
-      opacity: 1;
+    45% {
+      transform: rotate(-105deg);
     }
-    79% {
-      opacity: 0;
+    to {
+      transform: rotate(-495deg);
     }
   }
 </style>
-<svg class="mad-clock" viewBox="0 0 440 440" role="img" aria-label="naoTimes">
-  <defs>
-    <ellipse id="mad-shape" cy="-158" rx="34" ry="60" />
-    <clipPath id="mad-clip"><use href="#mad-shape" /></clipPath>
-  </defs>
-  <g transform="translate(220 220)">
-    <g fill="var(--todo)">
-      <use href="#mad-shape" transform="rotate(15)" />
-      <use href="#mad-shape" transform="rotate(45)" />
-      <use href="#mad-shape" transform="rotate(75)" />
-      <use href="#mad-shape" transform="rotate(105)" />
-      <use href="#mad-shape" transform="rotate(135)" />
-      <use href="#mad-shape" transform="rotate(165)" />
-      <use href="#mad-shape" transform="rotate(195)" />
-      <use href="#mad-shape" transform="rotate(225)" />
-      <use href="#mad-shape" transform="rotate(255)" />
-      <use href="#mad-shape" transform="rotate(285)" />
-      <use href="#mad-shape" transform="rotate(315)" />
-      <use href="#mad-shape" transform="rotate(345)" />
-    </g>
-    <g fill="var(--done)">
-      <use href="#mad-shape" class="done" style="--n: 1" transform="rotate(15)" />
-      <use href="#mad-shape" class="done" style="--n: 2" transform="rotate(45)" />
-      <use href="#mad-shape" class="done" style="--n: 3" transform="rotate(75)" />
-      <use href="#mad-shape" class="done" style="--n: 4" transform="rotate(105)" />
-      <use href="#mad-shape" class="done" style="--n: 5" transform="rotate(135)" />
-      <use href="#mad-shape" class="done" style="--n: 6" transform="rotate(165)" />
-      <use href="#mad-shape" class="done" style="--n: 7" transform="rotate(195)" />
-      <use href="#mad-shape" class="done rest" style="--n: 8" transform="rotate(225)" />
-      <use href="#mad-shape" class="done rest" style="--n: 9" transform="rotate(255)" />
-      <use href="#mad-shape" class="done rest" style="--n: 10" transform="rotate(285)" />
-      <use href="#mad-shape" class="done rest" style="--n: 11" transform="rotate(315)" />
-      <use href="#mad-shape" class="done rest" style="--n: 12" transform="rotate(345)" />
-    </g>
-    <!-- The petal that is pending goes where the short hand goes -->
-    <g class="short">
-      <g clip-path="url(#mad-clip)">
+<div class="mad">
+  <svg viewBox="0 0 440 440" aria-hidden="true">
+    <defs>
+      <ellipse id="mad-petal" cy="-158" rx="34" ry="60" />
+      <clipPath id="mad-clip"><use href="#mad-petal" /></clipPath>
+    </defs>
+    <g transform="translate(220 220)">
+      <g fill="var(--done)">
+        <use href="#mad-petal" transform="rotate(15)" />
+        <use href="#mad-petal" transform="rotate(45)" />
+        <use href="#mad-petal" transform="rotate(75)" />
+        <use href="#mad-petal" transform="rotate(105)" />
+        <use href="#mad-petal" transform="rotate(135)" />
+        <use href="#mad-petal" transform="rotate(165)" />
+        <use href="#mad-petal" transform="rotate(195)" />
+      </g>
+      <g fill="var(--todo)">
+        <use href="#mad-petal" transform="rotate(255)" />
+        <use href="#mad-petal" transform="rotate(285)" />
+        <use href="#mad-petal" transform="rotate(315)" />
+        <use href="#mad-petal" transform="rotate(345)" />
+      </g>
+      <g clip-path="url(#mad-clip)" transform="rotate(225)">
         <path d="M-34-218h68v120h-68z" fill="var(--shade)" />
         <path
           d="M-52-158 52-210M-52-116 52-168M-52-74 52-126"
@@ -173,14 +114,11 @@
           stroke-width="21"
         />
       </g>
-      <path d="M0 0V-46" stroke="var(--hand)" stroke-width="34" stroke-linecap="round" />
+      <g stroke="var(--hand)" stroke-width="34" stroke-linecap="round">
+        <path class="short" d="M0 0V-46" />
+        <path class="long" d="M0 0V-64" />
+      </g>
     </g>
-    <path
-      class="long"
-      d="M0 0V-64"
-      stroke="var(--hand)"
-      stroke-width="34"
-      stroke-linecap="round"
-    />
-  </g>
-</svg>
+  </svg>
+  <span>nao<b>Times</b></span>
+</div>
