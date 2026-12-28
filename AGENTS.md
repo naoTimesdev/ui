@@ -32,7 +32,7 @@ commit that touches code. oxlint only checks the scripts of Vue files, `pnpm typ
 
 ## Git
 
-- Work on `refactor/full-api`, never directly on `master`.
+- Work on `master`.
 - Agents may commit on their own when a piece of work is finished and passing.
 - Use [Conventional Commits](https://www.conventionalcommits.org), one logical change per commit, subject line only. Add
   a body sparingly.
