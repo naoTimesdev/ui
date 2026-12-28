@@ -101,7 +101,7 @@ export default defineNuxtConfig({
         },
         {
           name: "msapplication-TileColor",
-          content: "#fd8455",
+          content: "#30241f",
         },
         {
           name: "msapplication-TileImage",
@@ -109,13 +109,18 @@ export default defineNuxtConfig({
         },
         {
           name: "theme-color",
-          content: "#fd8455",
+          content: "#30241f",
         },
       ],
       link: [
         {
           rel: "shortcut icon",
           href: "/favicon.ico",
+        },
+        {
+          rel: "icon",
+          type: "image/svg+xml",
+          href: "/assets/favicons/favicon.svg",
         },
         {
           rel: "apple-touch-icon",
@@ -164,7 +169,7 @@ export default defineNuxtConfig({
         {
           rel: "mask-icon",
           href: "/assets/favicons/safari-pinned-tab.svg",
-          color: "#fd8455",
+          color: "#b24b6b",
         },
       ],
     },

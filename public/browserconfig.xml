@@ -6,7 +6,7 @@
 			<square150x150logo src="/assets/favicons/ms-icon-150x150.png" />
 			<square310x310logo src="/assets/favicons/ms-icon-310x310.png" />
 			<TileColor>
-				#fd8455
+				#30241f
 			</TileColor>
 		</tile>
 	</msapplication>

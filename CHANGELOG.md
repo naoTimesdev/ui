@@ -17,6 +17,7 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 🔐 Hak akses untuk setiap anggota, dan kunci API untuk program lain
 - 📢 Berita naoTimes langsung di dasbor
 - 🌏 Tampilan baru dalam tujuh bahasa, dengan mode terang dan gelap
+- 🌸 Logo baru
 
 ## 1.4.1
 
