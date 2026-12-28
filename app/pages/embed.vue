@@ -147,20 +147,16 @@ function getHeadInfo(server?: {
   name: string;
 }): Parameters<typeof useHeadSafe>[0] {
   if (server) {
-    const ogAPI = new URL("https://og-api.naoti.me/large");
+    const image = new URL(`/og/${server.id}`, runtimeConfig.public.apiUrl);
 
-    const searchParams = new URLSearchParams();
-
-    searchParams.set("name", server.name);
-    searchParams.set("count", latestProjects.value.length.toString());
-    searchParams.set("total", projectsData.value?.length.toString() ?? "0");
-
-    ogAPI.search = searchParams.toString();
+    image.searchParams.set("lang", embedLang.value);
 
     const embedUrlBase = new URL(runtimeConfig.public.domainUrl);
     const embedSearch = new URLSearchParams();
 
     embedSearch.set("id", server.id);
+    // Some chat apps read this address instead of the one that was sent
+    embedSearch.set("lang", embedLang.value);
     embedUrlBase.pathname = "/embed";
     embedUrlBase.search = embedSearch.toString();
 
@@ -175,7 +171,7 @@ function getHeadInfo(server?: {
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:image", content: ogAPI.toString() },
+        { property: "og:image", content: image.toString() },
         { property: "og:image:width", content: "1280" },
         { property: "og:image:height", content: "720" },
         { property: "og:image:alt", content: title },
