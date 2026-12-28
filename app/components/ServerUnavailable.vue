@@ -9,11 +9,8 @@
       <div ref="mouseTrail" class="absolute rounded-full bg-primary/40" />
     </div>
     <!-- The clock is where the loading screen has it, the text goes below without moving it -->
-    <div class="relative flex flex-col items-center gap-6 select-none">
+    <div class="relative flex flex-col items-center">
       <LogoClock broken class="size-48" />
-      <span class="text-5xl leading-none font-variable"
-        >nao<span class="font-variable variation-weight-bold">Times</span></span
-      >
       <div class="absolute top-full mt-8 w-max max-w-[calc(100vw-2rem)] text-center">
         <h1 class="text-xl font-semibold">{{ $t("app.unavailable.header") }}</h1>
         <p class="mt-2 text-sm text-muted-foreground">
