@@ -49,7 +49,7 @@
     --border: hsl(240 5.9% 90%);
     --input: hsl(240 6% 84%);
 
-    --primary: hsl(338 72% 42%);
+    --primary: hsl(341 41% 47%);
     --primary-foreground: hsl(0 0% 100%);
 
     --secondary: hsl(240 4.8% 95.9%);
@@ -61,7 +61,7 @@
     --destructive: hsl(0 84.2% 60.2%);
     --destructive-foreground: hsl(0 0% 98%);
 
-    --ring: hsl(338 72% 42%);
+    --ring: hsl(341 41% 47%);
 
     /* The pink of the logo is for what matters: the main button, where you are, and progress */
     --radius: 0.5rem;
@@ -83,7 +83,7 @@
     --border: hsl(240 5% 17%);
     --input: hsl(240 5% 24%);
 
-    --primary: hsl(340 85% 76%);
+    --primary: hsl(334 86% 70%);
     --primary-foreground: hsl(340 60% 12%);
 
     --secondary: hsl(240 4% 15%);
@@ -95,7 +95,7 @@
     --destructive: hsl(0 65% 42%);
     --destructive-foreground: hsl(0 0% 98%);
 
-    --ring: hsl(340 85% 76%);
+    --ring: hsl(334 86% 70%);
   }
 
   /* For scroll bars and date pickers. Not in the embed: a dark page inside of a light one is not transparent */
