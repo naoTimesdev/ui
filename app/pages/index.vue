@@ -49,7 +49,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: "auth" });
 
-const { t } = useI18n();
 const route = useRoute();
 const auth = useAuth();
 const { apiUrl } = useRuntimeConfig().public;
@@ -88,6 +87,4 @@ function discord() {
   url.searchParams.set("redirect_url", redirect.value);
   leaveForDiscord(url.toString(), "login", redirect.value);
 }
-
-useHead({ title: () => t("login.header") });
 </script>

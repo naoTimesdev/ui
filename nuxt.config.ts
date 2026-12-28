@@ -56,6 +56,7 @@ const defaultLocale = "id";
 
 const apiUrl = process.env.API_URL || "https://api.naoti.me";
 const domainUrl = process.env.DOMAIN_URL || "https://panel.naoti.me";
+const description = "Bot Discord dan web untuk mencatat garapan fansub.";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -77,15 +78,62 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: "naoTimesUI",
+      title: "naoTimes",
+      // Until the app knows the language of the user, and for everything that runs no scripts
+      htmlAttrs: { lang: "id" },
       meta: [
+        {
+          name: "description",
+          content: description,
+        },
+        // Without `og:url`: these are the same for every page, and it would send all links to one of them
+        {
+          property: "og:type",
+          content: "website",
+        },
+        {
+          property: "og:site_name",
+          content: "naoTimes",
+        },
+        {
+          property: "og:locale",
+          content: "id_ID",
+        },
+        {
+          property: "og:title",
+          content: "naoTimes",
+        },
+        {
+          property: "og:description",
+          content: description,
+        },
+        {
+          property: "og:image",
+          content: new URL("/assets/images/og.png", domainUrl).toString(),
+        },
+        {
+          property: "og:image:width",
+          content: "1200",
+        },
+        {
+          property: "og:image:height",
+          content: "630",
+        },
+        {
+          property: "og:image:alt",
+          content: "Logo naoTimes",
+        },
+        {
+          name: "twitter:card",
+          content: "summary_large_image",
+        },
         {
           "http-equiv": "x-ua-compatible",
           content: "IE=edge",
         },
         {
           name: "apple-mobile-web-app-title",
-          content: "naoTimesUI",
+          content: "naoTimes",
         },
         {
           name: "apple-mobile-web-app-capable",
@@ -97,7 +145,7 @@ export default defineNuxtConfig({
         },
         {
           name: "application-name",
-          content: "naoTimesUI",
+          content: "naoTimes",
         },
         {
           name: "msapplication-TileColor",

@@ -17,7 +17,7 @@ const head = useLocaleHead();
 useHead({
   // Menus are outside of the page, so the font has to be on the body
   bodyAttrs: { class: "font-monaspace-xenon" },
-  titleTemplate: (title) => (title ? `${title} :: naoTimesUI` : "naoTimesUI"),
+  titleTemplate: (title) => (title ? `${title} :: naoTimes` : "naoTimes"),
   htmlAttrs: {
     lang: () => head.value.htmlAttrs.lang,
     dir: () => head.value.htmlAttrs.dir,

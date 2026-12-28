@@ -164,20 +164,22 @@ function getHeadInfo(server?: {
     embedUrlBase.pathname = "/embed";
     embedUrlBase.search = embedSearch.toString();
 
+    const title = `Utang - ${server.name}`;
+    const description = projectsData.value
+      ? `${latestProjects.value.length} dari ${projectsData.value.length} garapan masih utang.`
+      : `Sebuah daftar utang untuk ${server.name}`;
+
     return {
-      title: `Utang - ${server.name}`,
+      title,
       meta: [
-        { name: "description", content: `Sebuah daftar utang untuk ${server.name}` },
-        { property: "og:title", content: `Utang - ${server.name}` },
-        {
-          property: "og:description",
-          content: `Sebuah daftar utang untuk ${server.name}`,
-        },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:image", content: ogAPI.toString() },
+        { property: "og:image:width", content: "1280" },
+        { property: "og:image:height", content: "720" },
+        { property: "og:image:alt", content: title },
         { property: "og:url", content: embedUrlBase.toString() },
-        { property: "og:site_name", content: "naoTimesUI" },
-        // twitter
-        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   }
