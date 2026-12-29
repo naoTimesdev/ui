@@ -622,6 +622,23 @@
       "version": "Versi",
       "uptime": "Wektu aktif",
       "startedAt": "Diwiwiti"
+    },
+    "images": {
+      "header": "Gambar sing ilang",
+      "projects": "Poster garapan",
+      "projectsHint": "Njupuk poster sing ilang saka Anilist. Sing diunggah tetep ana.",
+      "servers": "Gambar server",
+      "serversHint": "Njupuk gambar sing ilang saka Discord. Sing diunggah tetep ana.",
+      "users": "Gambar panganggo",
+      "usersHint": "Njupuk gambar sing ilang saka Discord. Sing diunggah tetep ana.",
+      "refresh": "Ganti",
+      "progress": "{checked} saka {total} dipriksa",
+      "result": "{updated} diganti, {failed} isih ilang",
+      "reasons": {
+        "NOT_LINKED": "Ora ana tautan",
+        "NOT_FOUND": "Gambar ora ketemu",
+        "FAILED": "Gagal, coba maneh mengko"
+      }
     }
   }
 }

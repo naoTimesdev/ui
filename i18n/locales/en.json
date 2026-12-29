@@ -622,6 +622,23 @@
       "version": "Version",
       "uptime": "Uptime",
       "startedAt": "Started"
+    },
+    "images": {
+      "header": "Missing pictures",
+      "projects": "Project covers",
+      "projectsHint": "Gets missing covers from Anilist. Uploaded ones stay.",
+      "servers": "Server pictures",
+      "serversHint": "Gets missing pictures from Discord. Uploaded ones stay.",
+      "users": "User pictures",
+      "usersHint": "Gets missing pictures from Discord. Uploaded ones stay.",
+      "refresh": "Replace",
+      "progress": "{checked} of {total} checked",
+      "result": "{updated} replaced, {failed} still missing",
+      "reasons": {
+        "NOT_LINKED": "No link",
+        "NOT_FOUND": "No picture found",
+        "FAILED": "Failed, try again later"
+      }
     }
   }
 }

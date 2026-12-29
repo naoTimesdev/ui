@@ -622,6 +622,23 @@
       "version": "ۏرسي",
       "uptime": "تيمڤوه اکتيف",
       "startedAt": "دمولاکن"
+    },
+    "images": {
+      "header": "ݢمبر يڠ هيلڠ",
+      "projects": "ڤوستر ڤروجيک",
+      "projectsHint": "مڠمبيل ڤوستر يڠ هيلڠ دري Anilist. يڠ دموات ناءيق ککل.",
+      "servers": "ݢمبر ڤلاين",
+      "serversHint": "مڠمبيل ݢمبر يڠ هيلڠ دري Discord. يڠ دموات ناءيق ککل.",
+      "users": "ݢمبر ڤڠݢونا",
+      "usersHint": "مڠمبيل ݢمبر يڠ هيلڠ دري Discord. يڠ دموات ناءيق ککل.",
+      "refresh": "ݢنتي",
+      "progress": "{checked} درڤد {total} دڤريقسا",
+      "result": "{updated} دݢنتي، {failed} ماسيه هيلڠ",
+      "reasons": {
+        "NOT_LINKED": "تياد ڤاوتن",
+        "NOT_FOUND": "ݢمبر تيدق دجومڤاءي",
+        "FAILED": "ݢاݢل، چوبا لاݢي ننتي"
+      }
     }
   }
 }

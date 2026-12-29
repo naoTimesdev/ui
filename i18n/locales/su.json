@@ -622,6 +622,23 @@
       "version": "Versi",
       "uptime": "Waktos aktip",
       "startedAt": "Dimimitian"
+    },
+    "images": {
+      "header": "Gambar anu leungit",
+      "projects": "Poster garapan",
+      "projectsHint": "Nyokot poster anu leungit ti Anilist. Anu diunggah tetep aya.",
+      "servers": "Gambar server",
+      "serversHint": "Nyokot gambar anu leungit ti Discord. Anu diunggah tetep aya.",
+      "users": "Gambar pamaké",
+      "usersHint": "Nyokot gambar anu leungit ti Discord. Anu diunggah tetep aya.",
+      "refresh": "Ganti",
+      "progress": "{checked} tina {total} dipariksa",
+      "result": "{updated} diganti, {failed} leungit kénéh",
+      "reasons": {
+        "NOT_LINKED": "Teu aya tautan",
+        "NOT_FOUND": "Gambar teu kapanggih",
+        "FAILED": "Gagal, cobian deui engké"
+      }
     }
   }
 }

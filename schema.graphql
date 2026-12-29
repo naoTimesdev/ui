@@ -528,130 +528,6 @@ type DiscordUserGQL {
 }
 
 """
-There is a new progress item
-"""
-type ProgressAddedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	When it is scheduled
-	"""
-	scheduledAt: DateTimeGQL
-}
-
-"""
-A progress item has a reason why it is late, another one, or none anymore
-"""
-type ProgressDelayChangedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	The reason before, `null` if it was not delayed
-	"""
-	oldReason: String
-	"""
-	The reason now, `null` if it is not delayed anymore
-	"""
-	newReason: String
-}
-
-"""
-A progress item is released, or not anymore
-"""
-type ProgressReleaseChangedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	If it is released now
-	"""
-	released: Boolean!
-	"""
-	When it was scheduled
-	"""
-	scheduledAt: DateTimeGQL
-	"""
-	Where the release can be found
-	"""
-	url: String
-}
-
-"""
-A progress item is gone
-"""
-type ProgressRemovedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-}
-
-"""
-A progress item has another title, or only its number again
-"""
-type ProgressRenamedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	The title before, `null` if it only had its number
-	"""
-	oldTitle: String
-	"""
-	The title now, `null` if it only has its number
-	"""
-	newTitle: String
-}
-
-"""
-A progress item is scheduled for another time
-"""
-type ProgressRescheduledGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	When it was scheduled before
-	"""
-	oldScheduledAt: DateTimeGQL
-	"""
-	When it is scheduled now
-	"""
-	newScheduledAt: DateTimeGQL
-}
-
-"""
-A role is done with a progress item, or not anymore
-"""
-type ProgressRoleChangedGQL {
-	"""
-	The item number
-	"""
-	number: Int!
-	"""
-	The role key
-	"""
-	role: String!
-	"""
-	If the role is done now
-	"""
-	finished: Boolean!
-	"""
-	Who had the role at that time, `null` for nobody or a deleted user.
-	
-	This can be someone else than the one who marked it, that is the `actor` of the event.
-	"""
-	user: UserGQL
-}
-
-"""
 Represents the kind of event that can be published
 """
 enum EventKindGQL {
@@ -757,9 +633,9 @@ type ExternalSearch {
 	"""
 	image: String
 	"""
-	The total "episodes" of the media
+	The total count of items (episodes, chapters, volumes, etc.) in the media
 	
-	This is only used if `kind` has multiple episodes format.
+	This is only used if the media format has multiple items.
 	"""
 	totalCount: Int
 	"""
@@ -873,6 +749,64 @@ type ImageMetadataGQL {
 	Get the full URL of the image without the host
 	"""
 	url: String!
+}
+
+"""
+A missing picture that could not be replaced
+"""
+type ImageRefreshFailureGQL {
+	"""
+	The ID of the project, server or user
+	"""
+	id: UlidGQL!
+	"""
+	The title of the project, or the name of the server or user
+	"""
+	name: String!
+	"""
+	Why it was not replaced
+	"""
+	reason: ImageRefreshReasonGQL!
+}
+
+"""
+What happened to a few of the pictures
+"""
+type ImageRefreshGQL {
+	"""
+	How many projects, servers or users were looked at
+	"""
+	checked: Int!
+	"""
+	How many of them have a new picture
+	"""
+	updated: Int!
+	"""
+	The ones that still have none
+	"""
+	failed: [ImageRefreshFailureGQL!]!
+	"""
+	Where to continue, `null` after the last one
+	"""
+	nextCursor: UlidGQL
+}
+
+"""
+Why a missing picture could not be replaced
+"""
+enum ImageRefreshReasonGQL {
+	"""
+	It is not linked to Anilist or Discord
+	"""
+	NOT_LINKED
+	"""
+	There is no picture on the other side, or the bot is not in that Discord server
+	"""
+	NOT_FOUND
+	"""
+	Getting or storing it failed, this can work later
+	"""
+	FAILED
 }
 
 """
@@ -1066,7 +1000,12 @@ type MutationRoot {
 	"""
 	Send the email to verify the address again
 	"""
-	requestEmailVerification: OkResponse!
+	requestEmailVerification(
+		"""
+		Optional locale for the email (defaults to Indonesian)
+		"""
+		locale: String
+	): OkResponse!
 	"""
 	Verify an email address with the token from the email
 	"""
@@ -1085,7 +1024,11 @@ type MutationRoot {
 		"""
 		The email address of the account
 		"""
-		email: String!
+		email: String!,
+		"""
+		Optional locale for the email (defaults to Indonesian)
+		"""
+		locale: String
 	): OkResponse!
 	"""
 	Choose a new password with the token from the email, and log in
@@ -1400,9 +1343,9 @@ type MutationRoot {
 		input: ProjectUpdateInputGQL!
 	): ProjectGQL!
 	"""
-	Add new episode automatically to a project
+	Add new progress items automatically to a project
 	
-	This will use the last episode as the base for the new episode
+	This will use the last progress item as the base for the new items
 	"""
 	updateProjectProgressAddAuto(
 		"""
@@ -1410,14 +1353,14 @@ type MutationRoot {
 		"""
 		id: UlidGQL!,
 		"""
-		The total number of episodes to add, minimum of 1 and maximum of 100
+		The total number of items to add, minimum of 1 and maximum of 100
 		"""
 		total: Int!
 	): ProjectGQL!
 	"""
-	Add new episode manually to a project
+	Add new progress items manually to a project
 	
-	You will need to provide each episode information
+	You will need to provide each item's information
 	"""
 	updateProjectProgressAdd(
 		"""
@@ -1566,6 +1509,39 @@ type MutationRoot {
 		"""
 		id: UlidGQL!
 	): OkResponse!
+	"""
+	Give projects without a cover, or where its file is gone, the one from Anilist.
+	
+	Each request goes through a few projects, continue with `nextCursor` until it is `null`.
+	"""
+	refreshCovers(
+		"""
+		Where to continue
+		"""
+		cursor: UlidGQL
+	): ImageRefreshGQL!
+	"""
+	Give servers without a picture, or where its file is gone, the one of their Discord server.
+	
+	Each request goes through a few servers, continue with `nextCursor` until it is `null`.
+	"""
+	refreshServerAvatars(
+		"""
+		Where to continue
+		"""
+		cursor: UlidGQL
+	): ImageRefreshGQL!
+	"""
+	Give users without a picture, or where its file is gone, the one that they have on Discord.
+	
+	Each request goes through a few users, continue with `nextCursor` until it is `null`.
+	"""
+	refreshUserAvatars(
+		"""
+		Where to continue
+		"""
+		cursor: UlidGQL
+	): ImageRefreshGQL!
 	"""
 	Tell everyone who uses the dashboard something
 	"""
@@ -1756,6 +1732,24 @@ type PasskeyGQL {
 }
 
 """
+The input to start creating an account with a passkey only
+"""
+input PasskeySignupInputGQL {
+	"""
+	The name that others see
+	"""
+	username: String!
+	"""
+	Optional email address for account recovery and notifications
+	"""
+	email: String
+	"""
+	Optional locale for account emails (defaults to Indonesian)
+	"""
+	locale: String
+}
+
+"""
 The project poster information
 """
 type PosterGQL {
@@ -1770,10 +1764,41 @@ type PosterGQL {
 }
 
 """
-The input object for update a project progress count manually.
+Status of the active release-time prediction model
+"""
+type PredictorInfoGQL {
+	"""
+	Whether a model file is currently loaded
+	"""
+	loaded: Boolean!
+	"""
+	Number of training release samples in the active model
+	"""
+	sampleCount: Int!
+	"""
+	Number of projects represented in the active model
+	"""
+	projectCount: Int!
+}
 
-When a pre-existing episode is updated, the system will update the episode
-instead of adding a new one.
+"""
+There is a new progress item
+"""
+type ProgressAddedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	When it is scheduled
+	"""
+	scheduledAt: DateTimeGQL
+}
+
+"""
+The input object for adding a project progress item manually.
+
+When a pre-existing item is updated, the system will update it instead of adding a new one.
 
 Note: This can make the system out of sync with the external metadata.
 """
@@ -1790,6 +1815,116 @@ input ProgressCreateInputGQL {
 	Optional title for the item (e.g. "Chapter 1" or "Route A")
 	"""
 	title: String
+}
+
+"""
+A progress item has a reason why it is late, another one, or none anymore
+"""
+type ProgressDelayChangedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	The reason before, `null` if it was not delayed
+	"""
+	oldReason: String
+	"""
+	The reason now, `null` if it is not delayed anymore
+	"""
+	newReason: String
+}
+
+"""
+A progress item is released, or not anymore
+"""
+type ProgressReleaseChangedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	If it is released now
+	"""
+	released: Boolean!
+	"""
+	When it was scheduled
+	"""
+	scheduledAt: DateTimeGQL
+	"""
+	Where the release can be found
+	"""
+	url: String
+}
+
+"""
+A progress item is gone
+"""
+type ProgressRemovedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+}
+
+"""
+A progress item has another title, or only its number again
+"""
+type ProgressRenamedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	The title before, `null` if it only had its number
+	"""
+	oldTitle: String
+	"""
+	The title now, `null` if it only has its number
+	"""
+	newTitle: String
+}
+
+"""
+A progress item is scheduled for another time
+"""
+type ProgressRescheduledGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	When it was scheduled before
+	"""
+	oldScheduledAt: DateTimeGQL
+	"""
+	When it is scheduled now
+	"""
+	newScheduledAt: DateTimeGQL
+}
+
+"""
+A role is done with a progress item, or not anymore
+"""
+type ProgressRoleChangedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	If the role is done now
+	"""
+	finished: Boolean!
+	"""
+	Who had the role at that time, `null` for nobody or a deleted user.
+	
+	This can be someone else than the one who marked it, that is the `actor` of the event.
+	"""
+	user: UserGQL
 }
 
 """
@@ -2091,11 +2226,11 @@ type ProjectGQL {
 	"""
 	progress(
 		"""
-		Get X latest of episode to be returned in status. If not provided all will be returned.
+		Get X latest progress items to be returned. If not provided all will be returned.
 		"""
 		limitLatest: Int,
 		"""
-		Always return the last episode when there is no progress left. Used in combination with `limitLatest`.
+		Always return the last item when there is no progress left. Used in combination with `limitLatest`.
 		"""
 		returnLast: Boolean! = true
 	): [ProjectProgressGQL!]!
@@ -2122,11 +2257,11 @@ type ProjectGQL {
 	"""
 	creator: ServerGQL!
 	"""
-	The project first airing date, taken from the first episode.
+	The project first scheduled date, taken from the first progress item.
 	"""
 	startTime: DateTimeGQL
 	"""
-	The project episode/progress total count.
+	The project total progress item count.
 	"""
 	count: Int!
 	"""
@@ -2143,6 +2278,9 @@ type ProjectGQL {
 	collaboration: CollaborationSyncGQL
 	"""
 	Predicted release time range for an unreleased progress item
+	
+	Returns `null` when no prediction model is configured, the item is already released,
+	the item has no scheduled time, or a single-entry project lacks kind/server history.
 	"""
 	predictedRelease(
 		"""
@@ -2152,6 +2290,8 @@ type ProjectGQL {
 	): ReleasePredictionGQL
 	"""
 	Estimated time a single role on this project usually takes
+	
+	Returns `null` when no prediction model is configured or the role is not on this project.
 	"""
 	estimatedRoleDuration(
 		"""
@@ -2167,100 +2307,6 @@ type ProjectGQL {
 	The project last update date
 	"""
 	updated: DateTimeGQL!
-}
-
-"""
-Version and startup information for the running server
-"""
-type ServerInfoGQL {
-	"""
-	Server version
-	"""
-	version: String!
-	"""
-	Git commit hash used for this build
-	"""
-	commit: String!
-	"""
-	When the server process started (UTC)
-	"""
-	startedAt: DateTimeGQL!
-}
-
-"""
-Status of the active release-time prediction model
-"""
-type PredictorInfoGQL {
-	"""
-	Whether a model file is currently loaded
-	"""
-	loaded: Boolean!
-	"""
-	Number of training release samples in the active model
-	"""
-	sampleCount: Int!
-	"""
-	Number of projects represented in the active model
-	"""
-	projectCount: Int!
-}
-
-"""
-Predicted release time range for an unreleased progress item
-"""
-type ReleasePredictionGQL {
-	"""
-	Optimistic predicted release time (25th percentile)
-	"""
-	p25: DateTimeGQL!
-	"""
-	Median predicted release time (50th percentile)
-	"""
-	p50: DateTimeGQL!
-	"""
-	Conservative predicted release time (80th percentile)
-	"""
-	p80: DateTimeGQL!
-	"""
-	Estimate scope that backed this prediction (`project`, `server`, `kind`, or `global`)
-	"""
-	source: String!
-}
-
-"""
-Estimated time a single role usually takes (in hours)
-"""
-type RoleDurationEstimateGQL {
-	"""
-	Median duration in hours
-	"""
-	p50Hours: Float!
-	"""
-	Conservative duration in hours (80th percentile)
-	"""
-	p80Hours: Float!
-	"""
-	Estimate scope that backed this estimate (`project`, `server`, `kind`, `global`, or `fallback`)
-	"""
-	source: String!
-}
-
-"""
-The input to start creating an account with a passkey only
-"""
-input PasskeySignupInputGQL {
-	"""
-	The name that others see
-	"""
-	username: String!
-	"""
-	Optional email address for account recovery and notifications
-	"""
-	email: String
-	"""
-	Optional locale for account emails (defaults to Indonesian)
-	"""
-	locale: String
 }
 
 """
@@ -2328,17 +2374,17 @@ type ProjectPosterChangedGQL {
 }
 
 """
-An episode or chapter or progress in a project
+A progress item in a project (episode, chapter, volume, movie, patch, ...)
 """
 type ProjectProgressGQL {
 	"""
-	The episode or chapter number.
+	The item number.
 	
-	For any project like Movie, VN, Game, or OVA. This might only be a single episode.
+	For a single-release project like a Movie, VN, Game, or OVA, this might be a single item.
 	"""
 	number: Int!
 	"""
-	Is the progress finished or released.
+	Is the progress item finished or released.
 	"""
 	finished: Boolean!
 	"""
@@ -2346,15 +2392,15 @@ type ProjectProgressGQL {
 	"""
 	scheduledAt: DateTimeGQL
 	"""
-	The list of roles and their status for the episode.
+	The list of roles and their status for the item.
 	"""
 	statuses: [RoleStatusGQL!]!
 	"""
-	The delay reason for this episode.
+	The delay reason for this item.
 	"""
 	delayReason: String
 	"""
-	Another name for the episode or chapter, show the number if there is none.
+	Another name for the item, shown by its number if there is none.
 	"""
 	title: String
 	"""
@@ -2383,16 +2429,16 @@ The update information for a progress in the project
 All fields optional except `number`, provide if you
 want to update it.
 
-This is only used in `projectUpdate` mutation, if you want to
-remove or add episode manually use `projectProgressUpdate` mutation
+This is only used in `projectUpdate` mutation; to add or remove items manually,
+use `updateProjectProgressAdd` / `updateProjectProgressRemove`.
 """
 input ProjectProgressUpdateInputGQL {
 	"""
-	The episode number
+	The progress item number
 	"""
 	number: Int!
 	"""
-	Is episode finished or not
+	Is the item finished or not
 	"""
 	finished: Boolean
 	"""
@@ -2409,17 +2455,17 @@ input ProjectProgressUpdateInputGQL {
 	"""
 	unsetDelay: Boolean
 	"""
-	Another name for the episode/chapter, an empty one goes back to only the number
+	Another name for the item, an empty one goes back to only the number
 	"""
 	title: String
 	"""
 	Where the release can be found, an empty one removes it
 	
-	Only released episodes have one: it is ignored for others, and undoing a release removes it
+	Only released items have one: it is ignored for others, and undoing a release removes it
 	"""
 	releaseUrl: String
 	"""
-	The status of each role in the episode
+	The status of each role in the item
 	
 	This will only update the status for the role that is provided
 	in the list, to not update the status, just do not include the list
@@ -2485,7 +2531,7 @@ input ProjectRoleInputGQL {
 }
 
 """
-A role is gone, together with its progress in every episode
+A role is gone, together with its progress in every item
 """
 type ProjectRoleRemovedGQL {
 	"""
@@ -2601,7 +2647,7 @@ enum ProjectStatusGQL {
 	The current project is dropped or archived.
 	
 	Determining archive or dropped status:
-	- When all episodes/chapters in the project are finished and released, the project is archived.
+	- When all items in the project are finished and released, the project is archived.
 	- Otherwise, the project is dropped.
 	
 	User can't do any changes in the project.
@@ -2709,9 +2755,9 @@ input ProjectUpdateInputGQL {
 	This will update the progress count.
 	
 	The behaviour are like this:
-	- When a new episode is found, it will be added to the end of the list
-	- When an episode is removed, if no progress (or released), it will be removed
-	- All episode will have their aired date updated
+	- When a new item is found, it will be added to the end of the list
+	- When an item is removed, if no progress (or released), it will be removed
+	- All items will have their scheduled date updated
 	
 	Default to `false`
 	"""
@@ -2719,7 +2765,7 @@ input ProjectUpdateInputGQL {
 	"""
 	The progress update for the project
 	
-	This will only update the progress, to add or remove episode/chapter, use `projectProgressUpdate` mutation
+	This will only update the progress, to add or remove items use `updateProjectProgressAdd` / `updateProjectProgressRemove`.
 	"""
 	progress: [ProjectProgressUpdateInputGQL!]
 }
@@ -3452,6 +3498,28 @@ input RSSFeedUpdateInputGQL {
 	enable: Boolean
 }
 
+"""
+Predicted release time range for an unreleased progress item
+"""
+type ReleasePredictionGQL {
+	"""
+	Optimistic predicted release time (25th percentile)
+	"""
+	p25: DateTimeGQL!
+	"""
+	Median predicted release time (50th percentile)
+	"""
+	p50: DateTimeGQL!
+	"""
+	Conservative predicted release time (80th percentile)
+	"""
+	p80: DateTimeGQL!
+	"""
+	Estimate scope that backed this prediction (`project`, `server`, `kind`, or `global`)
+	"""
+	source: String!
+}
+
 type RoleAssigneeGQL {
 	"""
 	The role information
@@ -3463,6 +3531,24 @@ type RoleAssigneeGQL {
 	This will also silently return `None` if the user is not found.
 	"""
 	user: UserGQL
+}
+
+"""
+Estimated time a single role usually takes (in hours)
+"""
+type RoleDurationEstimateGQL {
+	"""
+	Median duration in hours
+	"""
+	p50Hours: Float!
+	"""
+	Conservative duration in hours (80th percentile)
+	"""
+	p80Hours: Float!
+	"""
+	Estimate scope that backed this estimate (`project`, `server`, `kind`, `global`, or `fallback`)
+	"""
+	source: String!
 }
 
 """
@@ -3492,6 +3578,20 @@ type RoleGQL {
 }
 
 """
+The status of a progress item for a role on the project
+"""
+type RoleStatusGQL {
+	"""
+	The role information
+	"""
+	role: RoleGQL!
+	"""
+	The status of the role
+	"""
+	finished: Boolean!
+}
+
+"""
 A custom localized name for a role
 """
 type RoleTranslationGQL {
@@ -3517,20 +3617,6 @@ input RoleTranslationInputGQL {
 	Localized role name
 	"""
 	name: String!
-}
-
-"""
-The status of an episode for a role on the project
-"""
-type RoleStatusGQL {
-	"""
-	The role information
-	"""
-	role: RoleGQL!
-	"""
-	The status of the role
-	"""
-	finished: Boolean!
 }
 
 type RssfeedGQL {
@@ -3766,6 +3852,24 @@ type ServerGQL {
 		"""
 		activeOnly: Boolean
 	): [ServerPremiumGQL!]!
+}
+
+"""
+Version and startup information for the running server
+"""
+type ServerInfoGQL {
+	"""
+	Server version
+	"""
+	version: String!
+	"""
+	Git commit hash used for this build
+	"""
+	commit: String!
+	"""
+	When the server process started (UTC)
+	"""
+	startedAt: DateTimeGQL!
 }
 
 """
@@ -4048,7 +4152,7 @@ type StatsProjectsGQL {
 	"""
 	total: Int!
 	"""
-	Total of projects with every episode released
+	Total of projects with every progress item released
 	"""
 	finished: Int!
 	"""
@@ -4550,6 +4654,10 @@ input UserRegisterInputGQL {
 	The password, at least 10 characters
 	"""
 	password: String!
+	"""
+	Optional locale for account emails (defaults to Indonesian)
+	"""
+	locale: String
 }
 
 """

@@ -639,6 +639,52 @@ export const ServerStatusQuery = graphql(`
   }
 `);
 export type ServerStatus = ResultOf<typeof ServerStatusQuery>;
+
+// Pictures that are missing, a few for each request. Only for admins
+export const RefreshCoversMutation = graphql(`
+  mutation RefreshCovers($cursor: UlidGQL) {
+    refreshCovers(cursor: $cursor) {
+      checked
+      updated
+      nextCursor
+      failed {
+        id
+        name
+        reason
+      }
+    }
+  }
+`);
+export const RefreshServerAvatarsMutation = graphql(`
+  mutation RefreshServerAvatars($cursor: UlidGQL) {
+    refreshServerAvatars(cursor: $cursor) {
+      checked
+      updated
+      nextCursor
+      failed {
+        id
+        name
+        reason
+      }
+    }
+  }
+`);
+export const RefreshUserAvatarsMutation = graphql(`
+  mutation RefreshUserAvatars($cursor: UlidGQL) {
+    refreshUserAvatars(cursor: $cursor) {
+      checked
+      updated
+      nextCursor
+      failed {
+        id
+        name
+        reason
+      }
+    }
+  }
+`);
+export type ImageRefresh = ResultOf<typeof RefreshCoversMutation>["refreshCovers"];
+
 export const RoleDurationQuery = graphql(`
   query RoleDuration($id: UlidGQL!, $role: String!) {
     projects(ids: [$id]) {

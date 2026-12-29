@@ -622,6 +622,23 @@
       "version": "バージョン",
       "uptime": "稼働時間",
       "startedAt": "起動時刻"
+    },
+    "images": {
+      "header": "見つからない画像",
+      "projects": "作品のカバー",
+      "projectsHint": "見つからないカバーを Anilist から取得します。アップロードした画像はそのままです。",
+      "servers": "サーバーの画像",
+      "serversHint": "見つからない画像を Discord から取得します。アップロードした画像はそのままです。",
+      "users": "ユーザーの画像",
+      "usersHint": "見つからない画像を Discord から取得します。アップロードした画像はそのままです。",
+      "refresh": "置き換える",
+      "progress": "{total} 件中 {checked} 件を確認",
+      "result": "{updated} 件を置き換え、{failed} 件は未解決",
+      "reasons": {
+        "NOT_LINKED": "連携なし",
+        "NOT_FOUND": "画像が見つかりません",
+        "FAILED": "失敗しました。後でもう一度お試しください"
+      }
     }
   }
 }

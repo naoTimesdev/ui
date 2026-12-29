@@ -114,6 +114,12 @@
       </dl>
     </UIPanel>
 
+    <UIPanel :title="$t('status.images.header')" flush>
+      <MissingImages kind="projects" :total="status.projectStats.total" />
+      <MissingImages kind="servers" :total="status.servers.pageInfo.total" />
+      <MissingImages kind="users" :total="status.users.pageInfo.total" />
+    </UIPanel>
+
     <section class="flex flex-col gap-3">
       <h2 class="text-sm font-semibold text-muted-foreground">
         {{ $t("status.projectsHeader") }}

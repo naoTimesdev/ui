@@ -622,6 +622,23 @@
       "version": "Versi",
       "uptime": "Waktu aktif",
       "startedAt": "Dimulai"
+    },
+    "images": {
+      "header": "Gambar yang hilang",
+      "projects": "Poster garapan",
+      "projectsHint": "Mengambil poster yang hilang dari Anilist. Yang diunggah tetap ada.",
+      "servers": "Gambar peladen",
+      "serversHint": "Mengambil gambar yang hilang dari Discord. Yang diunggah tetap ada.",
+      "users": "Gambar pengguna",
+      "usersHint": "Mengambil gambar yang hilang dari Discord. Yang diunggah tetap ada.",
+      "refresh": "Ganti",
+      "progress": "{checked} dari {total} diperiksa",
+      "result": "{updated} diganti, {failed} masih hilang",
+      "reasons": {
+        "NOT_LINKED": "Tidak tertaut",
+        "NOT_FOUND": "Gambar tidak ditemukan",
+        "FAILED": "Gagal, coba lagi nanti"
+      }
     }
   }
 }
