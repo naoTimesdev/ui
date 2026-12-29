@@ -1240,13 +1240,13 @@ export const SearchMediaQuery = graphql(
       $vndb: Boolean!
     ) {
       search {
-        anilist(query: $query, preferTitle: ROMANIZED) @include(if: $anilist) {
+        anilist(query: $query) @include(if: $anilist) {
           ...Media
         }
         tmdb(query: $query) @include(if: $tmdb) {
           ...Media
         }
-        vndb(query: $query, preferTitle: ROMANIZED) @include(if: $vndb) {
+        vndb(query: $query) @include(if: $vndb) {
           ...Media
         }
       }
