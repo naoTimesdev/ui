@@ -469,7 +469,10 @@
     "firstTitle": "#{n} のタイトル（任意）",
     "delayCleared": "遅延理由を削除しました",
     "releases": "公開日時",
-    "manualHint": "手動で設定した日付なので、外部からの更新では変わりません"
+    "manualHint": "手動で設定した日付なので、外部からの更新では変わりません",
+    "follow": "{source} の日付に戻す",
+    "followFailed": "{source} に日付の情報がありません",
+    "moveLater": "以降も同じだけずらす ({n})"
   },
   "staff": {
     "edit": "スタッフを編集",
@@ -488,7 +491,9 @@
     "nobody": "未定",
     "rename": "名前と翻訳",
     "options": "{name}のオプション",
-    "done": "完了"
+    "done": "完了",
+    "copy": "他のプロジェクトからコピー",
+    "copyEmpty": "このプロジェクトには担当者がいません"
   },
   "collab": {
     "none": "コラボはまだありません",

@@ -2228,6 +2228,8 @@ input ProjectCreateMetadataInputGQL {
 	totalCount: Int
 	"""
 	Override start date of the series or project
+	
+	If the source knows when everything comes out, then only the day matters: all of it moves with the first one
 	"""
 	startDate: DateTimeGQL
 }
@@ -2574,6 +2576,16 @@ input ProjectProgressUpdateInputGQL {
 	The scheduled release/airing date of the item.
 	"""
 	scheduledAt: DateTimeGQL
+	"""
+	Remove the date, when set to `true` this will take precedence over `scheduledAt`
+	"""
+	unsetSchedule: Boolean
+	"""
+	Let `syncMetadata` change the date again, also when it is in the same update
+	
+	Nothing changes if that update shows that the source has no date for it
+	"""
+	followSource: Boolean
 	"""
 	Delay reason, set `unsetDelay` to `true` to remove
 	"""

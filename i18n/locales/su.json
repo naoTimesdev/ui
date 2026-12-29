@@ -469,7 +469,10 @@
     "firstTitle": "Judul pikeun item #{n} (opsional)",
     "delayCleared": "Alesan telat dihapus",
     "releases": "Rilis",
-    "manualHint": "Disetel sorangan, jadi teu milu robah nalika dianyarkeun ti luar"
+    "manualHint": "Disetel sorangan, jadi teu milu robah nalika dianyarkeun ti luar",
+    "follow": "Tuturkeun {source} deui",
+    "followFailed": "{source} teu boga tanggal pikeun ieu",
+    "moveLater": "Geser ogé nu sanggeusna ku jarak anu sarua ({n})"
   },
   "staff": {
     "edit": "Robah staf",
@@ -488,7 +491,9 @@
     "nobody": "Can aya",
     "rename": "Ngaran jeung tarjamahan",
     "options": "Pilihan pikeun {name}",
-    "done": "Réngsé"
+    "done": "Réngsé",
+    "copy": "Salin ti proyék séjén",
+    "copyEmpty": "Proyék ieu can boga staf"
   },
   "collab": {
     "none": "Tacan aya kolaborasi",

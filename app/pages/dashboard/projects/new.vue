@@ -104,7 +104,6 @@
         />
       </template>
       <UIField
-        v-if="needsDate"
         v-model="date"
         :label="
           $t(
@@ -114,7 +113,7 @@
           )
         "
         type="date"
-        required
+        :required="needsDate"
       />
       <label v-if="hasDiscord" class="flex items-center gap-2 text-sm">
         <input v-model="wantsRole" type="checkbox" class="size-4 accent-primary" />
@@ -202,6 +201,15 @@ const needsDate = computed(
   () => source.value === "ANILIST" && !chosen.value?.releaseDate?.day,
 );
 
+/** The first day as the source says it, to only send another one */
+function knownDate({ releaseDate }: FoundMedia) {
+  return releaseDate?.year && releaseDate.month && releaseDate.day
+    ? [releaseDate.year, releaseDate.month, releaseDate.day]
+        .map((part) => String(part).padStart(2, "0"))
+        .join("-")
+    : "";
+}
+
 async function find() {
   const query = search.value.trim();
   const current = ++latest;
@@ -242,7 +250,7 @@ async function find() {
 function choose(item: FoundMedia) {
   chosen.value = item;
   count.value = item.format === "SERIES" ? "12" : "1";
-  date.value = "";
+  date.value = knownDate(item);
   startParts.value = "1";
   partPrefix.value = "";
   create.error.value = undefined;
@@ -262,7 +270,10 @@ const create = useSubmit(async () => {
         id: chosen.value.id,
         kind: source.value,
         ...(needsCount.value && { totalCount: Number(count.value) }),
-        ...(needsDate.value && { startDate: new Date(date.value).toISOString() }),
+        ...(date.value &&
+          date.value !== knownDate(chosen.value) && {
+            startDate: new Date(date.value).toISOString(),
+          }),
       },
       assignees: [],
       createDiscordRole: Boolean(hasDiscord.value && wantsRole.value),

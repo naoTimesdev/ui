@@ -469,7 +469,10 @@
     "firstTitle": "Judhul kanggo item #{n} (opsional)",
     "delayCleared": "Alasan telat dibusak",
     "releases": "Rilis",
-    "manualHint": "Disetel dhewe, dadi ora melu owah nalika dianyari saka njaba"
+    "manualHint": "Disetel dhewe, dadi ora melu owah nalika dianyari saka njaba",
+    "follow": "Melu {source} maneh",
+    "followFailed": "{source} ora duwe tanggal kanggo iki",
+    "moveLater": "Geser uga sing sabanjure kanthi let sing padha ({n})"
   },
   "staff": {
     "edit": "Owahi staf",
@@ -488,7 +491,9 @@
     "nobody": "Durung ana",
     "rename": "Jeneng lan terjemahan",
     "options": "Opsi kanggo {name}",
-    "done": "Rampung"
+    "done": "Rampung",
+    "copy": "Salin saka proyek liya",
+    "copyEmpty": "Proyek iki durung duwe staf"
   },
   "collab": {
     "none": "Durung ana kolaborasi",

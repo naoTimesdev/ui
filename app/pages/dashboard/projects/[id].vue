@@ -471,18 +471,7 @@ const { pending, silent, mark, release } = useProgress(
   },
 );
 
-// Where the schedule came from, and can come from again
-const PROVIDERS = {
-  PVD_ANILIST: "Anilist",
-  PVD_TMDB: "TMDB",
-  PVD_VNDB: "VNDB",
-};
-const provider = computed(
-  () =>
-    Object.entries(PROVIDERS).find(([kind]) =>
-      project.value?.integrations.some((integration) => integration.kind === kind),
-    )?.[1],
-);
+const provider = computed(() => project.value && providerOf(project.value));
 
 const canChange = computed(
   () =>

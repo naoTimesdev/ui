@@ -31,3 +31,15 @@ export function fullName(
 
 /** Same as what the API takes for the link of a release */
 export const LINK_PATTERN = "https?://.+";
+
+const PROVIDERS = {
+  PVD_ANILIST: "Anilist",
+  PVD_TMDB: "TMDB",
+  PVD_VNDB: "VNDB",
+};
+
+/** Where the schedule came from, and can come from again */
+export const providerOf = ({ integrations }: Pick<ProjectDetail, "integrations">) =>
+  Object.entries(PROVIDERS).find(([kind]) =>
+    integrations.some((integration) => integration.kind === kind),
+  )?.[1];

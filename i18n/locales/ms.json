@@ -469,7 +469,10 @@
     "firstTitle": "Tajuk untuk item #{n} (pilihan)",
     "delayCleared": "Sebab kelewatan dipadam",
     "releases": "Tarikh keluar",
-    "manualHint": "Ditetapkan sendiri, jadi tidak berubah apabila dikemas kini dari luar"
+    "manualHint": "Ditetapkan sendiri, jadi tidak berubah apabila dikemas kini dari luar",
+    "follow": "Ikut {source} semula",
+    "followFailed": "{source} tiada tarikh untuk ini",
+    "moveLater": "Anjakkan juga yang selepasnya dengan jarak yang sama ({n})"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -488,7 +491,9 @@
     "nobody": "Tiada sesiapa",
     "rename": "Nama dan terjemahan",
     "options": "Pilihan untuk {name}",
-    "done": "Selesai"
+    "done": "Selesai",
+    "copy": "Salin daripada projek lain",
+    "copyEmpty": "Projek ini tiada staf"
   },
   "collab": {
     "none": "Belum ada kolaborasi",

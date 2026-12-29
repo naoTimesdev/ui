@@ -469,7 +469,10 @@
     "firstTitle": "Judul untuk item #{n} (opsional)",
     "delayCleared": "Alasan penundaan dihapus",
     "releases": "Tanggal rilis",
-    "manualHint": "Diatur manual, jadi tidak ikut berubah saat diperbarui dari luar"
+    "manualHint": "Diatur manual, jadi tidak ikut berubah saat diperbarui dari luar",
+    "follow": "Ikuti {source} lagi",
+    "followFailed": "{source} tidak punya tanggal untuk ini",
+    "moveLater": "Geser juga yang setelahnya dengan jarak yang sama ({n})"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -488,7 +491,9 @@
     "nobody": "Belum ada",
     "rename": "Nama dan terjemahan",
     "options": "Opsi untuk {name}",
-    "done": "Selesai"
+    "done": "Selesai",
+    "copy": "Salin dari proyek lain",
+    "copyEmpty": "Proyek ini belum punya staf"
   },
   "collab": {
     "none": "Belum ada kolaborasi",

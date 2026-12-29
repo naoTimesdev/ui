@@ -1137,6 +1137,7 @@ const Media = graphql(`
     nsfw
     releaseDate {
       year
+      month
       day
     }
   }

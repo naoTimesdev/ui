@@ -469,7 +469,10 @@
     "firstTitle": "Title for item #{n} (optional)",
     "delayCleared": "Delay reason cleared",
     "releases": "Releases",
-    "manualHint": "Set by hand, so updates from outside do not change it"
+    "manualHint": "Set by hand, so updates from outside do not change it",
+    "follow": "Follow {source} again",
+    "followFailed": "{source} has no date for this",
+    "moveLater": "Move the later ones by the same amount ({n})"
   },
   "staff": {
     "edit": "Edit staff",
@@ -488,7 +491,9 @@
     "nobody": "Nobody",
     "rename": "Name and translations",
     "options": "Options for {name}",
-    "done": "Done"
+    "done": "Done",
+    "copy": "Copy from a project",
+    "copyEmpty": "Nobody is in the staff of this one"
   },
   "collab": {
     "none": "No collaborations yet",

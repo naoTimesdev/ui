@@ -15,6 +15,36 @@
       </UIButton>
     </template>
 
+    <!-- Another project with the same staff -->
+    <template v-else-if="isCopying">
+      <SearchInput
+        v-model="search"
+        class="max-w-none"
+        :label="$t('project.search')"
+        :loading="isSearching"
+      />
+      <ul
+        class="max-h-80 divide-y overflow-y-auto rounded-md border text-sm empty:hidden"
+      >
+        <li v-for="other in others" :key="other.id">
+          <button
+            type="button"
+            class="flex w-full flex-col gap-0.5 p-2 text-start transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-hidden"
+            @click="copy(other)"
+          >
+            <span class="font-semibold wrap-anywhere">{{ other.title }}</span>
+            <span class="text-xs wrap-anywhere text-muted-foreground">
+              {{ staffOf(other) || $t("staff.copyEmpty") }}
+            </span>
+          </button>
+        </li>
+      </ul>
+      <p v-if="others?.length === 0" class="text-sm">{{ $t("project.nothingFound") }}</p>
+      <UIButton icon="arrow-left" variant="outline" class="self-start" @click="back">
+        {{ $t("common.back") }}
+      </UIButton>
+    </template>
+
     <!-- A new role, or the names of one -->
     <form v-else-if="draft" class="flex flex-col gap-4" @submit.prevent="keepRole.submit">
       <UIField
@@ -165,9 +195,14 @@
           </UIDropdownMenu>
         </li>
       </ul>
-      <UIButton icon="plus" size="sm" variant="ghost" class="self-start" @click="edit()">
-        {{ $t("staff.addRole") }}
-      </UIButton>
+      <div class="flex flex-wrap gap-2">
+        <UIButton icon="plus" size="sm" variant="ghost" @click="edit()">
+          {{ $t("staff.addRole") }}
+        </UIButton>
+        <UIButton icon="copy" size="sm" variant="ghost" @click="startCopy">
+          {{ $t("staff.copy") }}
+        </UIButton>
+      </div>
       <FormError :text="save.error.value" />
       <DialogActions :pending="save.pending.value" @cancel="open = false" />
     </form>
@@ -209,6 +244,11 @@ const dragging = ref<number>();
 const choosing = ref<Row>();
 const editing = ref<Row>();
 const draft = ref<Row>();
+const isCopying = ref(false);
+const search = ref("");
+const others = shallowRef<Project[]>();
+const isSearching = ref(false);
+let latest = 0;
 
 const nameOf = ({ key, label, translations }: Row) =>
   roleName({
@@ -226,6 +266,10 @@ const title = computed(() => {
 
   if (editing.value) {
     return t("staff.roleName", { key: editing.value.key });
+  }
+
+  if (isCopying.value) {
+    return t("staff.copy");
   }
 
   return t(draft.value ? "staff.addRole" : "project.staff");
@@ -270,6 +314,7 @@ async function back() {
   const key = (choosing.value ?? editing.value ?? draft.value)?.key;
 
   choosing.value = editing.value = draft.value = undefined;
+  isCopying.value = false;
   await nextTick();
   document.getElementById(`${id}-${key}`)?.focus();
 }
@@ -280,6 +325,71 @@ function choose(person?: Person) {
     choosing.value.person = person?.id ?? "";
     back();
   }
+}
+
+function startCopy() {
+  search.value = "";
+  others.value = undefined;
+  isCopying.value = true;
+  void find();
+}
+
+async function find() {
+  const request = ++latest;
+
+  isSearching.value = true;
+
+  try {
+    const { projects } = await auth.request(ProjectsQuery, {
+      serverIds: [project.creator.id],
+      search: search.value.trim() || null,
+    });
+
+    // Typing on makes older answers useless
+    if (request === latest) {
+      others.value = projects.nodes.filter((other) => other.id !== project.id);
+    }
+  } catch (error) {
+    if (request === latest) {
+      fail(error);
+    }
+  } finally {
+    if (request === latest) {
+      isSearching.value = false;
+    }
+  }
+}
+
+const staffOf = ({ assignees }: Project) =>
+  assignees
+    .flatMap(({ role, user }) => (user ? [`${role.key}: ${user.username}`] : []))
+    .join(", ");
+
+/** Who has a role there gets it here too, everything else stays. Saving is still up to the user */
+function copy(other: Project) {
+  for (const { role, user } of other.assignees) {
+    if (!user) {
+      continue;
+    }
+
+    const row = rows.value.find(({ key }) => key === role.key);
+
+    know([user]);
+
+    if (row) {
+      row.person = user.id;
+    } else {
+      rows.value.push({
+        key: role.key,
+        label: role.name,
+        originalName: role.name,
+        person: user.id,
+        translations: copyTranslations(role.translations),
+      });
+    }
+  }
+
+  void back();
 }
 
 /** Nothing changes in the list before it is confirmed */
@@ -406,20 +516,22 @@ const save = useSubmit(async () => {
 
 // `autofocus` only works once per page
 watch(
-  [choosing, draft],
+  [choosing, draft, isCopying],
   () => {
-    if (choosing.value || draft.value) {
+    if (choosing.value || draft.value || isCopying.value) {
       document.querySelector<HTMLElement>("[role=dialog] input")?.focus();
     }
   },
   { flush: "post" },
 );
+watchDebounced(search, () => isCopying.value && find(), { debounce: 250 });
 watch(open, async (isOpen) => {
   if (!isOpen) {
     return;
   }
 
   save.error.value = undefined;
+  isCopying.value = false;
   dragging.value = choosing.value = editing.value = draft.value = undefined;
   rows.value = current();
   know(project.assignees.flatMap(({ user }) => (user ? [user] : [])));
