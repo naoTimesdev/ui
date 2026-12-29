@@ -19,7 +19,10 @@
       :episode
       @mark="(role, done) => $emit('mark', role, done)"
     />
-    <div v-if="servers.canRelease(project)" class="ms-auto flex items-center gap-2">
+    <div
+      v-if="servers.canRelease(project, episode)"
+      class="ms-auto flex items-center gap-2"
+    >
       <UIButton
         v-if="!isBulk"
         size="icon"

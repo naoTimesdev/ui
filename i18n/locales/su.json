@@ -208,7 +208,9 @@
     "users": "Pamaké",
     "server": "Peladén",
     "status": "Status server",
-    "events": "Log kajadian"
+    "events": "Log kajadian",
+    "tasks": "Tugas",
+    "calendar": "Kalénder"
   },
   "server": {
     "add": "Tambah peladén",
@@ -489,7 +491,10 @@
     "manualHint": "Disetel sorangan, jadi teu milu robah nalika dianyarkeun ti luar",
     "follow": "Tuturkeun {source} deui",
     "followFailed": "{source} teu boga tanggal pikeun ieu",
-    "moveLater": "Geser ogé nu sanggeusna ku jarak anu sarua ({n})"
+    "moveLater": "Geser ogé nu sanggeusna ku jarak anu sarua ({n})",
+    "staff": "Staf episode ieu",
+    "someoneElse": "{role}, ngan dina episode ieu",
+    "asProject": "Sarua jeung proyék ({name})"
   },
   "staff": {
     "edit": "Robah staf",
@@ -736,7 +741,8 @@
       "email_changed": "Surélék dirobah",
       "email_verified": "Surélék geus diverifikasi",
       "passkey_added": "Passkey ditambahkeun",
-      "passkey_removed": "Passkey dihapus"
+      "passkey_removed": "Passkey dihapus",
+      "progress_staff_changed": "Staf hiji episode dirobah"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} ngaliwatan bot",
@@ -751,5 +757,25 @@
     "previous": "Kaca saméméhna",
     "next": "Kaca salajengna",
     "current": "Kaca {n} ti {count}"
+  },
+  "task": {
+    "stuck": "Macét",
+    "stuckHint": "Episode ayeuna dijadwalkeun leuwih ti 3 poé katukang, teu aya parobahan salila 2 minggu, atawa aya posisi tanpa jalma.",
+    "none": "Teu aya nu kudu dipigawé",
+    "lastChange": "Parobahan panungtung: {date}",
+    "waitingFor": "Ngadagoan {names}",
+    "first": "{n} kahiji ti {total}"
+  },
+  "calendar": {
+    "app": "Aplikasi kalénder",
+    "appText": "Jieun alamat, tuluy tambahkeun kana aplikasi kalénder dina HP atawa komputer anjeun. Eusina rilisan sadaya peladén anjeun jeung diropéa sorangan.",
+    "secret": "Saha waé nu boga alamat ieu bisa ningali kalénder anjeun.",
+    "exists": "Anjeun geus boga alamat. Alamat anyar ngaganti nu heubeul, jadi tambahkeun deui kana aplikasi kalénder anjeun.",
+    "create": "Jieun alamat",
+    "replace": "Jieun alamat anyar",
+    "thisWeek": "Minggu ieu",
+    "previous": "Minggu saméméhna",
+    "next": "Minggu salajengna",
+    "released": "geus rilis"
   }
 }

@@ -40,7 +40,7 @@
       <p v-if="episode.releaseUrl"><ReleaseLink :url="episode.releaseUrl" /></p>
     </div>
     <ul class="divide-y text-sm">
-      <li v-for="{ role, finished } in episode.statuses" :key="role.key">
+      <li v-for="status in episode.statuses" :key="status.role.key">
         <label
           class="flex items-center gap-3 px-4 py-3 transition-colors has-enabled:cursor-pointer has-enabled:hover:bg-accent/50 sm:px-5"
         >
@@ -48,31 +48,31 @@
           <input
             type="checkbox"
             class="size-4 shrink-0 accent-primary"
-            :checked="finished"
-            :disabled="!servers.canMark(project, role.key)"
-            @change="toggle($event, role.key, finished)"
+            :checked="status.finished"
+            :disabled="!servers.canMark(project, status)"
+            @change="toggle($event, status.role.key, status.finished)"
           />
           <span
             class="grow transition-colors"
-            :class="{ 'text-muted-foreground line-through': finished }"
+            :class="{ 'text-muted-foreground line-through': status.finished }"
           >
-            {{ roleName(role) }}
+            {{ roleName(status.role) }}
           </span>
           <span
-            v-if="roleEstimates?.get(role.key)"
+            v-if="roleEstimates?.get(status.role.key)"
             class="shrink-0 text-xs text-muted-foreground/80 tabular-nums"
-            :title="roleEstimateTitle(roleEstimates.get(role.key)!)"
+            :title="roleEstimateTitle(roleEstimates.get(status.role.key)!)"
           >
-            {{ formatRoleEstimate(roleEstimates.get(role.key)!, locale) }}
+            {{ formatRoleEstimate(roleEstimates.get(status.role.key)!, locale) }}
           </span>
           <span class="text-end wrap-anywhere text-muted-foreground">
-            {{ people.get(role.key) ?? "-" }}
+            {{ doerOf(project, status)?.username ?? "-" }}
           </span>
         </label>
       </li>
     </ul>
     <div
-      v-if="servers.canRelease(project) && !isBulk"
+      v-if="servers.canRelease(project, episode) && !isBulk"
       class="flex gap-2 px-4 py-3 sm:px-5"
     >
       <UIButton
@@ -141,8 +141,5 @@ const doneCount = computed(
 );
 const progressPercent = computed(() =>
   totalCount.value ? (doneCount.value / totalCount.value) * 100 : 0,
-);
-const people = computed(
-  () => new Map(project.assignees.map(({ role, user }) => [role.key, user?.username])),
 );
 </script>

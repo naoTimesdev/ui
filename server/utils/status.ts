@@ -51,10 +51,14 @@ export function toStatus(projects: StatusProject[]): Record<string, Season> {
         episode.statuses.map(({ role, finished }) => [roleName(role), finished]),
       ),
       staff: Object.fromEntries(
-        project.assignees.map(({ role, user }) => [
-          roleName(role),
-          user?.username ?? "Tidak diketahui",
-        ]),
+        project.assignees.map(({ role, user }) => {
+          const status = episode.statuses.find((item) => item.role.key === role.key);
+
+          return [
+            roleName(role),
+            (status?.substitute ?? user)?.username ?? "Tidak diketahui",
+          ];
+        }),
       ),
     });
     group.total_data += 1;

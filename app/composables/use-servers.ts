@@ -73,18 +73,27 @@ export const useServers = defineStore("servers", () => {
   const canManage = (project: Project) =>
     project.status !== "ARCHIVED" && canChangeStatus(project);
 
-  function hasRole(project: Project, key: string) {
-    return (
-      project.status !== "ARCHIVED" &&
-      project.assignees.some(
-        ({ role, user }) => role.key === key && user && user.id === auth.user?.id,
-      )
-    );
-  }
+  const isMe = (user?: { id: string } | null) =>
+    user !== null && user !== undefined && user.id === auth.user?.id;
 
-  const canMark = (project: Project, role: string) =>
-    canManage(project) || hasRole(project, role);
-  const canRelease = (project: Project) => canManage(project) || hasRole(project, "QC");
+  const hasRole = (project: Project, key: string) =>
+    project.status !== "ARCHIVED" &&
+    project.assignees.some(({ role, user }) => role.key === key && isMe(user));
+
+  const isSubstitute = (project: Project, status?: Episode["statuses"][number]) =>
+    project.status !== "ARCHIVED" && isMe(status?.substitute);
+
+  const canMark = (project: Project, status: Episode["statuses"][number]) =>
+    canManage(project) ||
+    hasRole(project, status.role.key) ||
+    isSubstitute(project, status);
+  const canRelease = (project: Project, episode?: Episode) =>
+    canManage(project) ||
+    hasRole(project, "QC") ||
+    isSubstitute(
+      project,
+      episode?.statuses.find(({ role }) => role.key === "QC"),
+    );
 
   return {
     servers,

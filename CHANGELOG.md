@@ -12,6 +12,9 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 📅 Tanggal rilis yang diubah manual tidak tertimpa saat diperbarui dari AniList, TMDb, atau VNDB
 - ⏩ Geser tanggal satu episode bersama semua episode setelahnya, atau hapus tanggalnya
 - 🧑‍🤝‍🧑 Salin staf dari proyek lain
+- 🙋 Pilih orang lain untuk mengerjakan satu episode saja
+- ✅ Halaman tugas: semua yang masih menunggumu di setiap peladen, yang siap rilis, dan yang macet
+- 🗓️ Kalender rilis mingguan, bisa juga dibuka di aplikasi kalender
 - ☑️ Ubah banyak episode atau posisi sekaligus, pengumumannya cukup satu pesan
 - 🎮 Gim, novel visual, film, dan buku punya halaman sendiri tanpa episode
 - 🔗 Judul untuk setiap episode dan tautan untuk setiap rilisan

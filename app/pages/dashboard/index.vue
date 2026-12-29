@@ -155,12 +155,8 @@ function isWanted(project: ProjectWithCurrent) {
     );
   }
 
-  return project.assignees.some(
-    (assignee) =>
-      assignee.user?.id === auth.user?.id &&
-      episode.statuses.some(
-        (item) => item.role.key === assignee.role.key && !item.finished,
-      ),
+  return episode.statuses.some(
+    (item) => !item.finished && doerOf(project, item)?.id === auth.user?.id,
   );
 }
 

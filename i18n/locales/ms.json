@@ -208,7 +208,9 @@
     "users": "Pengguna",
     "server": "Pelayan",
     "status": "Status pelayan",
-    "events": "Log peristiwa"
+    "events": "Log peristiwa",
+    "tasks": "Tugasan",
+    "calendar": "Kalendar"
   },
   "server": {
     "add": "Tambah pelayan",
@@ -489,7 +491,10 @@
     "manualHint": "Ditetapkan sendiri, jadi tidak berubah apabila dikemas kini dari luar",
     "follow": "Ikut {source} semula",
     "followFailed": "{source} tiada tarikh untuk ini",
-    "moveLater": "Anjakkan juga yang selepasnya dengan jarak yang sama ({n})"
+    "moveLater": "Anjakkan juga yang selepasnya dengan jarak yang sama ({n})",
+    "staff": "Staf episod ini",
+    "someoneElse": "{role}, hanya dalam episod ini",
+    "asProject": "Sama seperti projek ({name})"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -736,7 +741,8 @@
       "email_changed": "E-mel diubah",
       "email_verified": "E-mel disahkan",
       "passkey_added": "Kunci laluan ditambah",
-      "passkey_removed": "Kunci laluan dipadam"
+      "passkey_removed": "Kunci laluan dipadam",
+      "progress_staff_changed": "Staf satu episod diubah"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} melalui bot",
@@ -751,5 +757,25 @@
     "previous": "Halaman sebelumnya",
     "next": "Halaman seterusnya",
     "current": "Halaman {n} daripada {count}"
+  },
+  "task": {
+    "stuck": "Tersekat",
+    "stuckHint": "Episod semasa dijadualkan lebih 3 hari lalu, tiada perubahan selama 2 minggu, atau ada peranan tanpa orang.",
+    "none": "Tiada apa-apa untuk dibuat",
+    "lastChange": "Perubahan terakhir: {date}",
+    "waitingFor": "Menunggu {names}",
+    "first": "{n} pertama daripada {total}"
+  },
+  "calendar": {
+    "app": "Aplikasi kalendar",
+    "appText": "Cipta alamat dan tambahkannya pada aplikasi kalendar di telefon atau komputer anda. Ia mengandungi keluaran semua pelayan anda dan dikemas kini sendiri.",
+    "secret": "Sesiapa yang mempunyai alamat ini boleh melihat kalendar anda.",
+    "exists": "Anda sudah mempunyai alamat. Alamat baharu menggantikannya, jadi tambahkannya semula pada aplikasi kalendar anda.",
+    "create": "Cipta alamat",
+    "replace": "Cipta alamat baharu",
+    "thisWeek": "Minggu ini",
+    "previous": "Minggu sebelumnya",
+    "next": "Minggu berikutnya",
+    "released": "sudah dikeluarkan"
   }
 }

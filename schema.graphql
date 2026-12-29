@@ -1149,6 +1149,17 @@ type MutationRoot {
 		password: String!
 	): UserSessionGQL!
 	"""
+	Create the address for a calendar app, with every episode that you can see
+	
+	Returns the path on this server. Anyone who knows it can read the calendar, and this is the
+	only time that it is shown. The one from before stops working.
+	"""
+	createCalendar: String!
+	"""
+	Delete the address for a calendar app, it stops working right away
+	"""
+	deleteCalendar: OkResponse!
+	"""
 	Start to add a passkey to this account
 	"""
 	startPasskeyRegistration(
@@ -2059,6 +2070,28 @@ type ProgressRoleChangedGQL {
 }
 
 """
+Someone else does a role in this item, or again who has it in the project
+"""
+type ProgressStaffChangedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	Who did it before, `null` if that was who has the role in the project
+	"""
+	oldUser: UserGQL
+	"""
+	Who does it now, `null` if that is who has the role in the project
+	"""
+	newUser: UserGQL
+}
+
+"""
 The other titles of the project changed
 """
 type ProjectAliasesChangedGQL {
@@ -2105,7 +2138,7 @@ input ProjectAssigneeUpdateInputGQL {
 """
 What changed in a project
 """
-union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectRoleTranslatedGQL | ProjectRolesReorderedGQL | ProjectStaffChangedGQL | ProgressAddedGQL | ProgressRemovedGQL | ProgressRescheduledGQL | ProgressDelayChangedGQL | ProgressRenamedGQL | ProgressRoleChangedGQL | ProgressReleaseChangedGQL | ProgressLinkChangedGQL
+union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectRoleTranslatedGQL | ProjectRolesReorderedGQL | ProjectStaffChangedGQL | ProgressAddedGQL | ProgressRemovedGQL | ProgressRescheduledGQL | ProgressDelayChangedGQL | ProgressRenamedGQL | ProgressRoleChangedGQL | ProgressStaffChangedGQL | ProgressReleaseChangedGQL | ProgressLinkChangedGQL
 
 type ProjectChangedEventDataGQL {
 	"""
@@ -2457,6 +2490,34 @@ type ProjectIntegrationsChangedGQL {
 }
 
 """
+A progress item together with its project
+"""
+type ProjectItemGQL {
+	"""
+	The project that it belongs to
+	"""
+	project: ProjectGQL!
+	"""
+	The item
+	"""
+	progress: ProjectProgressGQL!
+}
+
+"""
+Progress items of many projects
+"""
+type ProjectItemsGQL {
+	"""
+	The oldest first, and those without a date last
+	"""
+	nodes: [ProjectItemGQL!]!
+	"""
+	How many there are, also more than the limit
+	"""
+	total: Int!
+}
+
+"""
 The default roles for each project kind
 """
 enum ProjectKindGQL {
@@ -2557,7 +2618,13 @@ input ProjectProgressStatusUpdateInputGQL {
 	"""
 	The status of the role
 	"""
-	finished: Boolean!
+	finished: Boolean
+	"""
+	Someone else who does it only in this item, `null` for who has the role in the project
+	
+	Only those who manage the project can change it
+	"""
+	substitute: UlidGQL
 }
 
 """
@@ -2850,6 +2917,11 @@ enum ProjectTodoGQL {
 	Every role is done, so it can be released
 	"""
 	RELEASE
+	"""
+	It was scheduled more than 3 days ago, nothing in the project changed for 2 weeks, or there
+	is a role that nobody does
+	"""
+	STUCK
 }
 
 """
@@ -3290,6 +3362,39 @@ type QueryRoot {
 		"""
 		sort: SortOrderGQL
 	): UserPaginatedGQL!
+	"""
+	Progress items of every active project that you can see, the oldest first
+	"""
+	episodes(
+		"""
+		Limit projects to specific server IDs
+		"""
+		serverIds: [UlidGQL!],
+		"""
+		Only those where this still has to be done
+		"""
+		todo: ProjectTodoGQL,
+		"""
+		Only those that are released, or only those that are not
+		"""
+		released: Boolean,
+		"""
+		Only those that are scheduled at this time or later
+		"""
+		from: DateTimeGQL,
+		"""
+		Only those that are scheduled before this time
+		"""
+		until: DateTimeGQL,
+		"""
+		Also those without a date, when there is a `from` or `until`
+		"""
+		unscheduled: Boolean! = false,
+		"""
+		The number of items to return
+		"""
+		limit: Int! = 100
+	): ProjectItemsGQL!
 	"""
 	Get server statistics
 	"""
@@ -3858,6 +3963,10 @@ type RoleStatusGQL {
 	The status of the role
 	"""
 	finished: Boolean!
+	"""
+	Someone else who does it only in this item, `null` if it is who has the role in the project
+	"""
+	substitute: UserGQL
 }
 
 """
@@ -4737,6 +4846,10 @@ type UserGQL {
 	Admins can see them too.
 	"""
 	passkeys: [PasskeyGQL!]
+	"""
+	If there is an address for a calendar app, this will be `null` if you're not *this* user.
+	"""
+	hasCalendar: Boolean
 	"""
 	The user's avatar
 	"""

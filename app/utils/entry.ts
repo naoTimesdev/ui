@@ -29,6 +29,14 @@ export function fullName(
   return isSingle(project) ? project.title : `${project.title} ${entryName(episode)}`;
 }
 
+type RoleStatus = Episode["statuses"][number];
+
+/** Who does a role in an episode: someone else only there, or who has it in the project */
+export const doerOf = (project: Pick<Project, "assignees">, status: RoleStatus) =>
+  status.substitute ??
+  project.assignees.find(({ role }) => role.key === status.role.key)?.user ??
+  undefined;
+
 /** Same as what the API takes for the link of a release */
 export const LINK_PATTERN = "https?://.+";
 

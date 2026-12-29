@@ -208,7 +208,9 @@
     "users": "ユーザー",
     "server": "サーバー",
     "status": "サーバーステータス",
-    "events": "イベントログ"
+    "events": "イベントログ",
+    "tasks": "タスク",
+    "calendar": "カレンダー"
   },
   "server": {
     "add": "サーバーを追加",
@@ -489,7 +491,10 @@
     "manualHint": "手動で設定した日付なので、外部からの更新では変わりません",
     "follow": "{source} の日付に戻す",
     "followFailed": "{source} に日付の情報がありません",
-    "moveLater": "以降も同じだけずらす ({n})"
+    "moveLater": "以降も同じだけずらす ({n})",
+    "staff": "この話のスタッフ",
+    "someoneElse": "{role}(この話のみ)",
+    "asProject": "プロジェクトと同じ ({name})"
   },
   "staff": {
     "edit": "スタッフを編集",
@@ -736,7 +741,8 @@
       "email_changed": "メールアドレスを変更",
       "email_verified": "メールアドレスを確認",
       "passkey_added": "パスキーを追加",
-      "passkey_removed": "パスキーを削除"
+      "passkey_removed": "パスキーを削除",
+      "progress_staff_changed": "話のスタッフを変更"
     },
     "bot": "naoTimes ボット",
     "viaBot": "{name}（ボット経由）",
@@ -751,5 +757,25 @@
     "previous": "前のページ",
     "next": "次のページ",
     "current": "{n} / {count} ページ"
+  },
+  "task": {
+    "stuck": "停滞中",
+    "stuckHint": "現在の話の予定日から3日以上経過、2週間変更なし、または担当者のいない役割があるもの。",
+    "none": "やることはありません",
+    "lastChange": "最終変更: {date}",
+    "waitingFor": "{names} 待ち",
+    "first": "{total} 件中、最初の {n} 件"
+  },
+  "calendar": {
+    "app": "カレンダーアプリ",
+    "appText": "アドレスを作成し、スマホやパソコンのカレンダーアプリに追加します。すべてのサーバーの公開予定が入り、自動で更新されます。",
+    "secret": "このアドレスを知っている人は誰でもカレンダーを見られます。",
+    "exists": "アドレスは作成済みです。新しく作成すると置き換わるため、カレンダーアプリに追加し直してください。",
+    "create": "アドレスを作成",
+    "replace": "新しいアドレスを作成",
+    "thisWeek": "今週",
+    "previous": "前の週",
+    "next": "次の週",
+    "released": "公開済み"
   }
 }

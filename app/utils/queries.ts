@@ -1010,6 +1010,10 @@ const Episode = graphql(`
         key
         name
       }
+      substitute {
+        id
+        username
+      }
     }
   }
 `);
@@ -1266,6 +1270,60 @@ export const UpdateProgressMutation = graphql(
   [Episode],
 );
 
+/** Episodes of every project at once */
+export const EpisodesQuery = graphql(
+  `
+    query Episodes(
+      $serverIds: [UlidGQL!]
+      $todo: ProjectTodoGQL
+      $from: DateTimeGQL
+      $until: DateTimeGQL
+      $limit: Int
+    ) {
+      episodes(
+        serverIds: $serverIds
+        todo: $todo
+        from: $from
+        until: $until
+        limit: $limit
+      ) {
+        total
+        nodes {
+          project {
+            ...Project
+          }
+          progress {
+            ...Episode
+          }
+        }
+      }
+    }
+  `,
+  [Project, Episode],
+);
+export type EpisodeItem = ResultOf<typeof EpisodesQuery>["episodes"]["nodes"][number];
+export const HasCalendarQuery = graphql(`
+  query HasCalendar {
+    current {
+      user {
+        hasCalendar
+      }
+    }
+  }
+`);
+export const CreateCalendarMutation = graphql(`
+  mutation CreateCalendar {
+    createCalendar
+  }
+`);
+export const DeleteCalendarMutation = graphql(`
+  mutation DeleteCalendar {
+    deleteCalendar {
+      success
+    }
+  }
+`);
+
 // Collaborations
 export const InvitesQuery = graphql(`
   query Invites($ids: [UlidGQL!]!) {
@@ -1457,6 +1515,9 @@ export const StatusQuery = graphql(`
             role {
               key
               name
+            }
+            substitute {
+              username
             }
           }
         }

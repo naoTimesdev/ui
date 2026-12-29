@@ -477,8 +477,8 @@ const canChange = computed(
   () =>
     project.value &&
     (servers.canRelease(project.value) ||
-      project.value.assignees.some(({ role }) =>
-        servers.canMark(project.value!, role.key),
+      project.value.progress.some(({ statuses }) =>
+        statuses.some((status) => servers.canMark(project.value!, status)),
       )),
 );
 

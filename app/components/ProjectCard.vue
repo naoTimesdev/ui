@@ -79,7 +79,7 @@
       />
       <UIButton
         icon="send"
-        v-if="servers.canRelease(project)"
+        v-if="servers.canRelease(project, episode)"
         size="sm"
         class="h-8"
         :variant="ready ? 'default' : 'outline'"

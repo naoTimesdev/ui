@@ -208,7 +208,9 @@
     "users": "Pengguna",
     "server": "Peladen",
     "status": "Status server",
-    "events": "Log kejadian"
+    "events": "Log kejadian",
+    "tasks": "Tugas",
+    "calendar": "Kalender"
   },
   "server": {
     "add": "Tambah peladen",
@@ -489,7 +491,10 @@
     "manualHint": "Diatur manual, jadi tidak ikut berubah saat diperbarui dari luar",
     "follow": "Ikuti {source} lagi",
     "followFailed": "{source} tidak punya tanggal untuk ini",
-    "moveLater": "Geser juga yang setelahnya dengan jarak yang sama ({n})"
+    "moveLater": "Geser juga yang setelahnya dengan jarak yang sama ({n})",
+    "staff": "Staf episode ini",
+    "someoneElse": "{role}, hanya di episode ini",
+    "asProject": "Sama seperti proyek ({name})"
   },
   "staff": {
     "edit": "Ubah staf",
@@ -736,7 +741,8 @@
       "email_changed": "Email diubah",
       "email_verified": "Email terverifikasi",
       "passkey_added": "Passkey ditambahkan",
-      "passkey_removed": "Passkey dihapus"
+      "passkey_removed": "Passkey dihapus",
+      "progress_staff_changed": "Staf satu episode diubah"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} lewat bot",
@@ -751,5 +757,25 @@
     "previous": "Halaman sebelumnya",
     "next": "Halaman berikutnya",
     "current": "Halaman {n} dari {count}"
+  },
+  "task": {
+    "stuck": "Macet",
+    "stuckHint": "Episode saat ini dijadwalkan lebih dari 3 hari yang lalu, tidak ada perubahan selama 2 minggu, atau ada posisi tanpa orang.",
+    "none": "Tidak ada yang perlu dikerjakan",
+    "lastChange": "Perubahan terakhir: {date}",
+    "waitingFor": "Menunggu {names}",
+    "first": "{n} pertama dari {total}"
+  },
+  "calendar": {
+    "app": "Aplikasi kalender",
+    "appText": "Buat alamat, lalu tambahkan ke aplikasi kalender di ponsel atau komputermu. Isinya rilisan semua peladenmu dan diperbarui otomatis.",
+    "secret": "Siapa pun yang punya alamat ini bisa melihat kalendermu.",
+    "exists": "Kamu sudah punya alamat. Alamat baru menggantikannya, jadi tambahkan lagi ke aplikasi kalendermu.",
+    "create": "Buat alamat",
+    "replace": "Buat alamat baru",
+    "thisWeek": "Minggu ini",
+    "previous": "Minggu sebelumnya",
+    "next": "Minggu berikutnya",
+    "released": "sudah rilis"
   }
 }

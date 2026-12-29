@@ -208,7 +208,9 @@
     "users": "Users",
     "server": "Server",
     "status": "Server status",
-    "events": "Event log"
+    "events": "Event log",
+    "tasks": "Tasks",
+    "calendar": "Calendar"
   },
   "server": {
     "add": "Add server",
@@ -489,7 +491,10 @@
     "manualHint": "Set by hand, so updates from outside do not change it",
     "follow": "Follow {source} again",
     "followFailed": "{source} has no date for this",
-    "moveLater": "Move the later ones by the same amount ({n})"
+    "moveLater": "Move the later ones by the same amount ({n})",
+    "staff": "Staff of this episode",
+    "someoneElse": "{role}, only in this episode",
+    "asProject": "As in the project ({name})"
   },
   "staff": {
     "edit": "Edit staff",
@@ -736,7 +741,8 @@
       "email_changed": "Email changed",
       "email_verified": "Email verified",
       "passkey_added": "Passkey added",
-      "passkey_removed": "Passkey removed"
+      "passkey_removed": "Passkey removed",
+      "progress_staff_changed": "Staff of an episode changed"
     },
     "bot": "naoTimes bot",
     "viaBot": "{name} via the bot",
@@ -751,5 +757,25 @@
     "previous": "Previous page",
     "next": "Next page",
     "current": "Page {n} of {count}"
+  },
+  "task": {
+    "stuck": "Stuck",
+    "stuckHint": "The current episode was scheduled more than 3 days ago, nothing changed for 2 weeks, or nobody has a role.",
+    "none": "Nothing to do here",
+    "lastChange": "Last change: {date}",
+    "waitingFor": "Waiting for {names}",
+    "first": "The first {n} of {total}"
+  },
+  "calendar": {
+    "app": "Calendar app",
+    "appText": "Create an address and add it to the calendar app on your phone or computer. It has the releases of all your servers and updates by itself.",
+    "secret": "Anyone who has this address can see your calendar.",
+    "exists": "You have an address already. A new one replaces it, so add that to your calendar app again.",
+    "create": "Create address",
+    "replace": "Create a new address",
+    "thisWeek": "This week",
+    "previous": "Week before",
+    "next": "Next week",
+    "released": "released"
   }
 }

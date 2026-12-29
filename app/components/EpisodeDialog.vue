@@ -3,7 +3,27 @@
     v-model:open="open"
     :title="isSingle(project) ? project.title : `${unit} ${episode?.number}`"
   >
-    <form v-if="episode" class="flex flex-col gap-4" @submit.prevent="save.submit">
+    <template v-if="episode && choosing">
+      <p class="text-sm">
+        {{ $t("episode.someoneElse", { role: roleName(choosing.role) }) }}
+      </p>
+      <PersonSearch
+        :server-id="project.creator.id"
+        :people
+        :current="substitutes[choosing.role.key]?.id"
+        :nobody="$t('episode.asProject', { name: holder(choosing) })"
+        @choose="choose"
+      />
+      <UIButton
+        icon="arrow-left"
+        variant="outline"
+        class="self-start"
+        @click="choosing = undefined"
+      >
+        {{ $t("common.back") }}
+      </UIButton>
+    </template>
+    <form v-else-if="episode" class="flex flex-col gap-4" @submit.prevent="save.submit">
       <UIField
         v-if="servers.canManage(project)"
         v-model="title"
@@ -48,6 +68,24 @@
         :pattern="LINK_PATTERN"
         maxlength="512"
       />
+      <fieldset v-if="servers.canManage(project)" class="flex flex-col gap-2 text-sm">
+        <legend class="mb-2 font-medium">{{ $t("episode.staff") }}</legend>
+        <button
+          v-for="status in episode.statuses"
+          :key="status.role.key"
+          type="button"
+          class="flex items-center justify-between gap-3 rounded-md border px-3 py-2 text-start transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          @click="choosing = status"
+        >
+          <span class="text-muted-foreground">{{ roleName(status.role) }}</span>
+          <span
+            class="min-w-0 wrap-anywhere"
+            :class="substitutes[status.role.key] && 'font-semibold'"
+          >
+            {{ substitutes[status.role.key]?.username ?? holder(status) }}
+          </span>
+        </button>
+      </fieldset>
       <FormError :text="save.error.value ?? remove.error.value ?? follow.error.value" />
       <DialogActions
         :pending="save.pending.value || remove.pending.value"
@@ -87,6 +125,23 @@ const url = ref("");
 const isSure = ref(false);
 const movesLater = ref(false);
 const provider = computed(() => providerOf(project));
+const roleName = useRoleName();
+type Status = Episode["statuses"][number];
+/** Who does a role only in this episode */
+const substitutes = ref<Record<string, Person | null>>({});
+const choosing = shallowRef<Status>();
+const people = shallowRef<Person[]>([]);
+/** Who has it in the project */
+const holder = ({ role }: Status) =>
+  project.assignees.find((item) => item.role.key === role.key)?.user?.username ??
+  t("staff.nobody");
+
+function choose(person?: Person) {
+  if (choosing.value) {
+    substitutes.value[choosing.value.role.key] = person ?? null;
+    choosing.value = undefined;
+  }
+}
 /** By how many milliseconds the date was changed */
 const moved = computed(() =>
   airs.value && episode?.scheduledAt && airs.value !== toLocalInput(episode.scheduledAt)
@@ -107,6 +162,13 @@ const save = useSubmit(async () => {
   }
 
   const reason = delay.value.trim();
+  const statuses = episode.statuses.flatMap(({ role, substitute }) => {
+    const chosen = substitutes.value[role.key]?.id ?? null;
+
+    return chosen === (substitute?.id ?? null)
+      ? []
+      : [{ role: role.key, substitute: chosen }];
+  });
   const change = {
     number: episode.number,
     // Staff may only change the delay and the link, so nothing else can be in there
@@ -120,6 +182,7 @@ const save = useSubmit(async () => {
     ...(url.value.trim() !== (episode.releaseUrl ?? "") && {
       releaseUrl: url.value.trim(),
     }),
+    ...(statuses.length > 0 && { statuses }),
   };
 
   if (Object.keys(change).length > 1) {
@@ -202,7 +265,11 @@ const remove = useSubmit(async () => {
   }
 });
 
-watch(open, () => {
+watch(open, async (isOpen) => {
+  choosing.value = undefined;
+  substitutes.value = Object.fromEntries(
+    episode?.statuses.map(({ role, substitute }) => [role.key, substitute]) ?? [],
+  );
   save.error.value = undefined;
   remove.error.value = undefined;
   follow.error.value = undefined;
@@ -212,5 +279,15 @@ watch(open, () => {
   airs.value = toLocalInput(episode?.scheduledAt ?? null);
   delay.value = episode?.delayReason ?? "";
   url.value = episode?.releaseUrl ?? "";
+
+  if (isOpen && servers.canManage(project)) {
+    try {
+      const found = await auth.request(PeopleQuery, { id: project.creator.id });
+
+      people.value = found.servers.nodes[0]?.people ?? [];
+    } catch (error) {
+      fail(error);
+    }
+  }
 });
 </script>

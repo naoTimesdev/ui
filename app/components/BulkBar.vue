@@ -53,7 +53,7 @@
         :episode="together"
         @mark="(role, done) => bulk.mark(bulk.selected.value, role, done)"
       />
-      <template v-if="servers.canRelease(project)">
+      <template v-if="servers.canRelease(project, together)">
         <UIInput
           v-model="delay"
           :class="cn('h-8 min-w-40 flex-1', !single && 'max-w-60')"
@@ -116,15 +116,21 @@ const together = computed<Episode | undefined>(() => {
     first && {
       ...first,
       finished: bulk.chosen.value.every(({ finished }) => finished),
-      statuses: first.statuses.map((status) => ({
-        ...status,
-        finished:
-          status.finished &&
-          others.every(
-            ({ statuses }) =>
-              statuses.find(({ role }) => role.key === status.role.key)?.finished,
-          ),
-      })),
+      statuses: first.statuses.map((status) => {
+        const same = others.map(({ statuses }) =>
+          statuses.find(({ role }) => role.key === status.role.key),
+        );
+
+        return {
+          ...status,
+          finished: status.finished && same.every((other) => other?.finished),
+          substitute: same.every(
+            (other) => other?.substitute?.id === status.substitute?.id,
+          )
+            ? status.substitute
+            : null,
+        };
+      }),
     }
   );
 });
@@ -138,8 +144,7 @@ const releases = computed(() =>
 // The roles of others stay as they are
 const own = computed(
   () =>
-    together.value?.statuses.filter(({ role }) => servers.canMark(project, role.key)) ??
-    [],
+    together.value?.statuses.filter((status) => servers.canMark(project, status)) ?? [],
 );
 const isEverythingDone = computed(() => own.value.every(({ finished }) => finished));
 

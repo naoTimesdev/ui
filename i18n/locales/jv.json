@@ -208,7 +208,9 @@
     "users": "Panganggo",
     "server": "Peladen",
     "status": "Status server",
-    "events": "Log kedadeyan"
+    "events": "Log kedadeyan",
+    "tasks": "Tugas",
+    "calendar": "Kalender"
   },
   "server": {
     "add": "Tambah peladen",
@@ -489,7 +491,10 @@
     "manualHint": "Disetel dhewe, dadi ora melu owah nalika dianyari saka njaba",
     "follow": "Melu {source} maneh",
     "followFailed": "{source} ora duwe tanggal kanggo iki",
-    "moveLater": "Geser uga sing sabanjure kanthi let sing padha ({n})"
+    "moveLater": "Geser uga sing sabanjure kanthi let sing padha ({n})",
+    "staff": "Staf episode iki",
+    "someoneElse": "{role}, mung ing episode iki",
+    "asProject": "Padha karo proyek ({name})"
   },
   "staff": {
     "edit": "Owahi staf",
@@ -736,7 +741,8 @@
       "email_changed": "Email diowahi",
       "email_verified": "Email wis diverifikasi",
       "passkey_added": "Passkey ditambah",
-      "passkey_removed": "Passkey dibusak"
+      "passkey_removed": "Passkey dibusak",
+      "progress_staff_changed": "Staf siji episode diowahi"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} liwat bot",
@@ -751,5 +757,25 @@
     "previous": "Kaca sadurunge",
     "next": "Kaca sabanjure",
     "current": "Kaca {n} saka {count}"
+  },
+  "task": {
+    "stuck": "Macet",
+    "stuckHint": "Episode saiki dijadwalake luwih saka 3 dina kepungkur, ora ana owah-owahan suwene 2 minggu, utawa ana posisi tanpa wong.",
+    "none": "Ora ana sing kudu digarap",
+    "lastChange": "Owah-owahan pungkasan: {date}",
+    "waitingFor": "Ngenteni {names}",
+    "first": "{n} kapisan saka {total}"
+  },
+  "calendar": {
+    "app": "Aplikasi kalender",
+    "appText": "Gawe alamat, banjur tambahna ing aplikasi kalender ing HP utawa komputermu. Isine rilisan kabeh peladenmu lan dianyari dhewe.",
+    "secret": "Sapa wae sing duwe alamat iki bisa ndeleng kalendermu.",
+    "exists": "Kowe wis duwe alamat. Alamat anyar ngganti sing lawas, dadi tambahna maneh ing aplikasi kalendermu.",
+    "create": "Gawe alamat",
+    "replace": "Gawe alamat anyar",
+    "thisWeek": "Minggu iki",
+    "previous": "Minggu sadurunge",
+    "next": "Minggu sabanjure",
+    "released": "wis rilis"
   }
 }

@@ -34,7 +34,7 @@
           >
             <Icon name="i-lucide-user-x" class="size-4" />
           </span>
-          {{ $t("staff.nobody") }}
+          {{ nobody ?? $t("staff.nobody") }}
           <Icon v-if="!current" name="i-lucide-check" class="ms-auto size-4 shrink-0" />
         </button>
       </li>
@@ -78,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-const { serverId, people, current, add, disabled } = defineProps<{
+const { serverId, people, current, add, nobody, disabled } = defineProps<{
   serverId: string;
   /** Who can be chosen without looking for them on Discord */
   people: Person[];
@@ -86,6 +86,8 @@ const { serverId, people, current, add, disabled } = defineProps<{
   current?: string;
   /** To add someone instead of choosing one, so nobody is not an answer */
   add?: boolean;
+  /** What it means to choose no one, if not that */
+  nobody?: string;
   disabled?: boolean;
 }>();
 const emit = defineEmits<{ choose: [person: Person | undefined] }>();

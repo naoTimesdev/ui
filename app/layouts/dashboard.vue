@@ -53,7 +53,7 @@
       </UIDropdownMenu>
       <!-- Under the rest if there is no space next to it -->
       <div
-        v-if="servers.active"
+        v-if="servers.servers.length > 0"
         class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-0 lg:ms-4 lg:w-auto"
       >
         <NuxtLink
@@ -196,6 +196,18 @@ const tabs = computed(() => {
       icon: "i-lucide-clapperboard",
       active: /^\/dashboard(\/projects|\/?$)/.test(route.path),
     },
+    {
+      to: "/dashboard/tasks",
+      name: t("nav.tasks"),
+      icon: "i-lucide-list-checks",
+      active: route.path === "/dashboard/tasks",
+    },
+    {
+      to: "/dashboard/calendar",
+      name: t("nav.calendar"),
+      icon: "i-lucide-calendar-days",
+      active: route.path === "/dashboard/calendar",
+    },
     ...(servers.active && servers.isAtLeast(servers.active.id, "MANAGER")
       ? [
           {
@@ -222,17 +234,22 @@ const tabs = computed(() => {
           },
         ]
       : []),
-    {
-      to: settings,
-      name: t("nav.settings"),
-      icon: "i-lucide-settings",
-      active: route.path === settings,
-    },
+    ...(servers.active
+      ? [
+          {
+            to: settings,
+            name: t("nav.settings"),
+            icon: "i-lucide-settings",
+            active: route.path === settings,
+          },
+        ]
+      : []),
   ];
 });
 
 function toProjects() {
-  if (route.path !== "/dashboard") {
+  // These have the same list for one server and for all of them
+  if (!["/dashboard", "/dashboard/tasks", "/dashboard/calendar"].includes(route.path)) {
     navigateTo("/dashboard");
   }
 }
