@@ -776,6 +776,9 @@
     "thisWeek": "This week",
     "previous": "Week before",
     "next": "Next week",
-    "released": "released"
+    "released": "released",
+    "chooseMonth": "Choose a month",
+    "previousYear": "Year before",
+    "nextYear": "Next year"
   }
 }

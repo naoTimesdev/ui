@@ -776,6 +776,9 @@
     "thisWeek": "Minggu ieu",
     "previous": "Minggu saméméhna",
     "next": "Minggu salajengna",
-    "released": "geus rilis"
+    "released": "geus rilis",
+    "chooseMonth": "Pilih bulan",
+    "previousYear": "Taun saméméhna",
+    "nextYear": "Taun salajengna"
   }
 }

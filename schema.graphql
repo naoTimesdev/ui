@@ -3363,7 +3363,9 @@ type QueryRoot {
 		sort: SortOrderGQL
 	): UserPaginatedGQL!
 	"""
-	Progress items of every active project that you can see, the oldest first
+	Progress items of every project that you can see, the oldest first
+	
+	Paused and archived projects only have the items that were released.
 	"""
 	episodes(
 		"""

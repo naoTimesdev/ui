@@ -776,6 +776,9 @@
     "thisWeek": "Minggu ini",
     "previous": "Minggu sebelumnya",
     "next": "Minggu berikutnya",
-    "released": "sudah rilis"
+    "released": "sudah rilis",
+    "chooseMonth": "Pilih bulan",
+    "previousYear": "Tahun sebelumnya",
+    "nextYear": "Tahun berikutnya"
   }
 }

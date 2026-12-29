@@ -776,6 +776,9 @@
     "thisWeek": "Minggu iki",
     "previous": "Minggu sadurunge",
     "next": "Minggu sabanjure",
-    "released": "wis rilis"
+    "released": "wis rilis",
+    "chooseMonth": "Pilih sasi",
+    "previousYear": "Taun sadurunge",
+    "nextYear": "Taun sabanjure"
   }
 }

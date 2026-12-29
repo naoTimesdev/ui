@@ -1,30 +1,43 @@
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <h1 class="me-auto text-xl font-semibold">{{ $t("nav.calendar") }}</h1>
+    <UIButton variant="outline" size="sm" :disabled="isThisWeek" @click="show()">
+      {{ $t("calendar.thisWeek") }}
+    </UIButton>
     <CalendarDialog>
-      <UIButton icon="calendar-plus" variant="outline" size="sm">
-        {{ $t("calendar.app") }}
+      <UIButton
+        icon="calendar-plus"
+        variant="outline"
+        size="sm"
+        :aria-label="$t('calendar.app')"
+      >
+        <span class="hidden sm:inline">{{ $t("calendar.app") }}</span>
       </UIButton>
     </CalendarDialog>
-    <div class="flex gap-2">
+    <div class="flex w-full items-center gap-2 sm:w-auto">
       <UIButton
         size="icon"
         variant="outline"
         class="size-9"
         :aria-label="$t('calendar.previous')"
-        @click="move(-7)"
+        @click="show(addDays(start, -7))"
       >
         <Icon name="i-lucide-chevron-left" class="size-4 rtl:-scale-x-100" />
       </UIButton>
-      <UIButton variant="outline" size="sm" @click="start = monday()">
-        {{ $t("calendar.thisWeek") }}
-      </UIButton>
+      <!-- A week belongs to the month that has most of it, where its fourth day is -->
+      <MonthPicker
+        :date="addDays(start, 3)"
+        class="min-w-0 shrink grow px-2 text-xs sm:min-w-64 sm:text-sm"
+        @choose="show(addDays($event, 3))"
+      >
+        {{ weekName }}
+      </MonthPicker>
       <UIButton
         size="icon"
         variant="outline"
         class="size-9"
         :aria-label="$t('calendar.next')"
-        @click="move(7)"
+        @click="show(addDays(start, 7))"
       >
         <Icon name="i-lucide-chevron-right" class="size-4 rtl:-scale-x-100" />
       </UIButton>
@@ -89,13 +102,33 @@ function addDays(date: Date, days: number) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
-function monday() {
-  const today = new Date();
-
-  return addDays(today, -((today.getDay() + 6) % 7));
+function monday(date: Date) {
+  return addDays(date, -((date.getDay() + 6) % 7));
 }
 
-const start = ref(monday());
+// In the address, so that going back from a project shows the same week
+const route = useRoute();
+const router = useRouter();
+const start = computed(() => {
+  const chosen = new Date(`${String(route.query.week)}T00:00`);
+
+  return monday(Number.isNaN(chosen.getTime()) ? new Date() : chosen);
+});
+const isThisWeek = computed(() => start.value.getTime() === monday(new Date()).getTime());
+const weekName = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { dateStyle: "medium" }).formatRange(
+    start.value,
+    addDays(start.value, 6),
+  ),
+);
+
+/** The week that has this day, or this week */
+function show(date?: Date) {
+  router.replace({
+    query: date && { week: toLocalInput(monday(date).toISOString()).slice(0, 10) },
+  });
+}
+
 const items = shallowRef<EpisodeItem[]>([]);
 const pending = ref(true);
 const failed = ref(false);
@@ -125,10 +158,6 @@ const dayName = (date: Date) =>
   });
 const time = (date: string) =>
   new Date(date).toLocaleTimeString(locale.value, { hour: "2-digit", minute: "2-digit" });
-
-function move(count: number) {
-  start.value = addDays(start.value, count);
-}
 
 let latest = 0;
 
@@ -161,7 +190,7 @@ async function load() {
   }
 }
 
-watch([() => servers.activeId, start], load);
+watch([() => servers.activeId, () => start.value.getTime()], load);
 onMounted(load);
 
 useHead({ title: () => t("nav.calendar") });

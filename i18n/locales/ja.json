@@ -776,6 +776,9 @@
     "thisWeek": "今週",
     "previous": "前の週",
     "next": "次の週",
-    "released": "公開済み"
+    "released": "公開済み",
+    "chooseMonth": "月を選択",
+    "previousYear": "前の年",
+    "nextYear": "次の年"
   }
 }
