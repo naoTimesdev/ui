@@ -54,7 +54,7 @@
       <!-- Under the rest if there is no space next to it -->
       <div
         v-if="servers.active"
-        class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-none lg:ms-4 lg:w-auto"
+        class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-0 lg:ms-4 lg:w-auto"
       >
         <NuxtLink
           v-for="tab in tabs"
@@ -84,7 +84,7 @@
               <NameAvatar :name="auth.user.username" :image="auth.user.avatar" />
               <span
                 v-if="news.unread.value"
-                class="absolute end-0 top-0 size-2.5 rounded-full border-2 border-card bg-primary sm:hidden"
+                class="absolute inset-e-0 top-0 size-2.5 rounded-full border-2 border-card bg-primary sm:hidden"
               />
             </button>
           </UIDropdownMenuTrigger>
