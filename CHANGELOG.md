@@ -19,6 +19,7 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 🗓️ Kalender rilis mingguan dari tahun ke tahun, bisa juga dibuka di aplikasi kalender
 - ☑️ Ubah banyak episode atau posisi sekaligus, pengumumannya cukup satu pesan
 - 🎮 Gim, novel visual, film, dan buku punya halaman sendiri tanpa episode
+- 🎞️ Film berisi beberapa cerita bisa digarap per bagian, semuanya terlihat langsung di daftar proyek
 - 🔗 Judul untuk setiap episode dan tautan untuk setiap rilisan
 - 👥 Cari orang dari peladen Discord, tidak perlu lagi menyalin ID
 - 🤝 Undang peladen lain untuk kolaborasi dengan mencari namanya, tanpa kode

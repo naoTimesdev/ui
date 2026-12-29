@@ -320,7 +320,12 @@
     "open": "بوک ڤروجيک",
     "chooseOne": "ڤيليه ساتو اونتوق دتمبه",
     "added": "{title} سوده دتمبه ک {server}",
-    "addAnother": "تمبه لاݢي"
+    "addAnother": "تمبه لاݢي",
+    "howToRelease": "باݢايمان اندا مڠلوارکنڽ؟",
+    "asOne": "سباݢاي ساتو فيلم",
+    "inParts": "دالم {n} بهاݢين",
+    "optional": "نام (ڤيليهن)",
+    "otherTitles": "تاجوق لاٴين د AniList"
   },
   "bulk": {
     "done": "سموا سلساي",

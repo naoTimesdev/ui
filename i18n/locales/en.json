@@ -320,7 +320,12 @@
     "open": "Open project",
     "chooseOne": "Choose one to add it",
     "added": "{title} was added to {server}",
-    "addAnother": "Add another"
+    "addAnother": "Add another",
+    "howToRelease": "How do you release it?",
+    "asOne": "As one movie",
+    "inParts": "In {n} parts",
+    "optional": "Name (optional)",
+    "otherTitles": "Other titles on AniList"
   },
   "bulk": {
     "done": "All done",

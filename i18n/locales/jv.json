@@ -320,7 +320,12 @@
     "open": "Bukak proyek",
     "chooseOne": "Pilih siji kanggo ditambahake",
     "added": "{title} wis ditambahake menyang {server}",
-    "addAnother": "Tambah maneh"
+    "addAnother": "Tambah maneh",
+    "howToRelease": "Kepriye carane ngrilis?",
+    "asOne": "Minangka siji film",
+    "inParts": "Dadi {n} bagean",
+    "optional": "Jeneng (opsional)",
+    "otherTitles": "Judhul liyane ing AniList"
   },
   "bulk": {
     "done": "Kabeh rampung",

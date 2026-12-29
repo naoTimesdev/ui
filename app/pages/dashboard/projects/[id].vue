@@ -198,7 +198,7 @@
             :project
             :episode="bulk.shown(episode)"
             :pending
-            :is-bulk="bulk.isActive.value"
+            :no-edit="bulk.isActive.value"
             :class="{ 'bg-primary/5': bulk.isChanged(episode.number) }"
             @mark="(role, done) => markOne(episode, role, done)"
             @release="releaseOne(episode)"
@@ -223,7 +223,7 @@
               :project
               :episode="bulk.shown(episode)"
               :pending
-              :is-bulk="bulk.isActive.value"
+              :no-edit="bulk.isActive.value"
               class="border-t"
               :class="{ 'bg-primary/5': bulk.isChanged(episode.number) }"
               @mark="(role, done) => markOne(episode, role, done)"

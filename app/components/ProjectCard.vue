@@ -1,6 +1,7 @@
 <template>
   <article
     class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-lg border bg-card p-4 transition-colors hover:border-muted-foreground/40"
+    :class="{ 'xl:col-span-2': project.parts && !episode?.finished }"
   >
     <NuxtLink
       :to="link"
@@ -28,6 +29,10 @@
           <template v-else-if="episode.finished">{{
             $t(isSingle(project) ? "project.isReleased" : "project.allReleased")
           }}</template>
+          <template v-else-if="project.parts">
+            {{ $t(`project.types.${project.kind}`) }} ·
+            {{ $t("project.releasedCount", { n: progress.done, count: progress.total }) }}
+          </template>
           <template v-else>
             <template v-if="isSingle(project)">
               {{ episode.title ?? $t(`project.types.${project.kind}`) }}
@@ -46,14 +51,16 @@
           </template>
         </p>
         <p
-          v-if="episode?.delayReason && !episode.finished"
+          v-if="episode?.delayReason && !episode.finished && !project.parts"
           class="mt-1 flex gap-1.5 text-xs text-yellow-700 dark:text-yellow-400"
         >
           <Icon name="i-lucide-clock-alert" class="mt-0.5 size-3 shrink-0" />
           {{ $t("project.delay", { reason: episode.delayReason }) }}
         </p>
         <p
-          v-if="episode && !episode.finished && project.predictedRelease"
+          v-if="
+            episode && !episode.finished && !project.parts && project.predictedRelease
+          "
           class="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"
           :title="etaSourceTitle"
         >
@@ -68,7 +75,22 @@
       <ProgressBar v-if="episode" :done="progress.done" :total="progress.total" />
     </div>
     <div
-      v-if="episode && !episode.finished"
+      v-if="project.parts && !episode?.finished"
+      class="col-span-2 divide-y self-start rounded-md border sm:col-span-1"
+    >
+      <EpisodeRow
+        v-for="part in project.parts"
+        :key="part.number"
+        :project
+        :episode="part"
+        :pending
+        no-edit
+        @mark="(role, done) => mark(part.number, role, done)"
+        @release="part.finished ? release(part, false) : ask(part)"
+      />
+    </div>
+    <div
+      v-else-if="episode && !episode.finished"
       class="col-span-2 flex flex-wrap items-end justify-end gap-3 sm:col-span-1 sm:self-end"
     >
       <EpisodeRoles
@@ -84,7 +106,7 @@
         class="h-8"
         :variant="ready ? 'default' : 'outline'"
         :disabled="pending"
-        @click="ask"
+        @click="ask(episode)"
       >
         {{ $t("progress.release") }}
       </UIButton>
@@ -123,11 +145,15 @@ const ready = computed(() => episode.value?.statuses.every(({ finished }) => fin
 
 // The episodes before this one, as in the text above it. Without episodes it is what the staff has done
 const progress = computed(() => {
-  const { count } = props.project;
+  const { count, parts } = props.project;
   const { number = 1, finished = false, statuses = [] } = episode.value ?? {};
 
   if (finished) {
     return { done: 1, total: 1 };
+  }
+
+  if (parts) {
+    return { done: parts.filter((part) => part.finished).length, total: parts.length };
   }
 
   return isSingle(props.project)
@@ -142,8 +168,8 @@ const isReleasing = ref(false);
 // The next episode takes the place of this one, while the dialog still closes
 const releasing = shallowRef<Episode>();
 
-function ask() {
-  releasing.value = episode.value;
+function ask(item: Episode) {
+  releasing.value = item;
   isReleasing.value = true;
 }
 
@@ -152,7 +178,12 @@ const { pending, mark, release } = useProgress(
   (episodes, updated) => {
     const current = episodes.find(({ finished }) => !finished) ?? episodes.at(-1);
 
-    emit("change", { ...props.project, updated, progress: current ? [current] : [] });
+    emit("change", {
+      ...props.project,
+      updated,
+      progress: current ? [current] : [],
+      parts: props.project.parts && episodes,
+    });
   },
 );
 </script>

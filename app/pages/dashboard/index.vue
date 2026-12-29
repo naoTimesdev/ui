@@ -50,7 +50,7 @@
         {{ $t(`project.statuses.${group.status}`) }}
         <UIBadge>{{ group.items.length }}</UIBadge>
       </h2>
-      <div class="grid gap-4 xl:grid-cols-2">
+      <div class="grid gap-4 xl:grid-flow-dense xl:grid-cols-2">
         <ProjectCard
           v-for="project in group.items"
           :key="project.id"
@@ -63,7 +63,7 @@
   </div>
   <div
     v-else-if="projects.length"
-    class="grid gap-4 transition-opacity xl:grid-cols-2"
+    class="grid gap-4 transition-opacity xl:grid-flow-dense xl:grid-cols-2"
     :class="{ 'opacity-60': pending }"
     :aria-busy="pending"
   >
@@ -139,24 +139,23 @@ let latest = 0;
 
 /** If a project that was just changed still belongs to the chosen filter, as the API decides it */
 function isWanted(project: ProjectWithCurrent) {
-  const episode = project.progress[0];
+  // The parts of a movie are worked on at the same time
+  const open = (project.parts ?? project.progress).filter(({ finished }) => !finished);
 
   if (quickFilter.value === "ALL") {
     return true;
   }
 
-  if (!episode || episode.finished) {
-    return false;
-  }
-
   if (quickFilter.value === "READY") {
-    return (
-      episode.statuses.length > 0 && episode.statuses.every(({ finished }) => finished)
+    return open.some(
+      ({ statuses }) => statuses.length > 0 && statuses.every(({ finished }) => finished),
     );
   }
 
-  return episode.statuses.some(
-    (item) => !item.finished && doerOf(project, item)?.id === auth.user?.id,
+  return open.some(({ statuses }) =>
+    statuses.some(
+      (item) => !item.finished && doerOf(project, item)?.id === auth.user?.id,
+    ),
   );
 }
 

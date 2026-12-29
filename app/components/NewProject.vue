@@ -66,6 +66,17 @@
         </NuxtLink>
       </p>
 
+      <div v-if="isMovie && partCount > 1" class="flex flex-col items-start gap-1.5">
+        <p class="text-sm font-medium">{{ $t("project.howToRelease") }}</p>
+        <FilterButtons
+          v-model="releaseMode"
+          :label="$t('project.howToRelease')"
+          :options="[
+            { value: 'WHOLE', text: $t('project.asOne') },
+            { value: 'PARTS', text: $t('project.inParts', { n: partCount }) },
+          ]"
+        />
+      </div>
       <div class="grid items-end gap-3 sm:grid-cols-2">
         <UIField
           v-model="count"
@@ -87,8 +98,16 @@
           type="date"
           :required="needsDate"
         />
+        <PartNames
+          v-if="hasNameFields"
+          v-model="names"
+          class="sm:col-span-2"
+          :count="Number(count)"
+          :unit
+          :titles="media.synonyms"
+        />
         <UIField
-          v-if="hasPartNames"
+          v-else-if="hasPartNames"
           v-model="partPrefix"
           class="sm:col-span-2"
           :label="$t('episode.titlePrefix')"
@@ -191,7 +210,7 @@ const { t, locale } = useI18n();
 const auth = useAuth();
 const roleName = useRoleName();
 const { fail } = useNotice();
-const { unitInText } = useUnit(() => ({ kind: media.format }));
+const { unit, unitInText } = useUnit(() => ({ kind: media.format }));
 
 const heading = useTemplateRef("heading");
 const created = ref<string>();
@@ -207,16 +226,33 @@ const hasDiscord = computed(() =>
 );
 const wantsRole = ref(true);
 
+// Some movies are a few stories in one, and a group can work on each of them on its own
+const isMovie = media.format === "MOVIES";
+const partCount = media.totalCount ?? 1;
+const releaseMode = computed({
+  get: () => (Number(count.value) > 1 ? "PARTS" : "WHOLE"),
+  set: (mode) => {
+    count.value = String(mode === "PARTS" ? partCount : 1);
+  },
+});
+const names = ref<string[]>([]);
+// The list of projects also shows at most 20 parts
+const hasNameFields = computed(() => {
+  const total = Number(count.value);
+
+  return isMovie && Number.isInteger(total) && total > 1 && total <= 20;
+});
+
 const partPrefix = ref("");
 const hasPartNames = computed(
   () => !["SERIES", "MANGA"].includes(media.format) && Number(count.value) > 1,
 );
 const partPreview = computed(() => {
-  const names = partNames(partPrefix.value, Number(count.value));
+  const preview = partNames(partPrefix.value, Number(count.value));
 
-  return names.length > 3
-    ? `${names.slice(0, 3).join(", ")}, …`
-    : names.join(", ") || undefined;
+  return preview.length > 3
+    ? `${preview.slice(0, 3).join(", ")}, …`
+    : preview.join(", ") || undefined;
 });
 
 const rows = ref<Row[]>([]);
@@ -293,16 +329,20 @@ const create = useSubmit(async () => {
       createDiscordRole: hasDiscord.value && wantsRole.value,
     },
   });
-  const names = hasPartNames.value ? partNames(partPrefix.value, total) : [];
+  const chosen = hasNameFields.value ? names.value : partNames(partPrefix.value, total);
+  const titles = hasPartNames.value
+    ? chosen
+        .slice(0, total)
+        .map((title, index) => ({ number: index + 1, title: title?.trim() }))
+        .filter(({ title }) => title)
+    : [];
 
   // The project exists from here on, so problems with the rest are only reported
-  if (names.length > 0) {
+  if (titles.length > 0) {
     await auth
       .request(UpdateProjectMutation, {
         id: createProject.id,
-        input: {
-          progress: names.map((title, index) => ({ number: index + 1, title })),
-        },
+        input: { progress: titles },
       })
       .catch(fail);
   }

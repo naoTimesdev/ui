@@ -1068,6 +1068,9 @@ const ProjectWithCurrent = graphql(
       progress(limitLatest: 1) {
         ...Episode
       }
+      parts {
+        ...Episode
+      }
     }
   `,
   [Project, Episode],
@@ -1216,6 +1219,7 @@ const Media = graphql(`
       native
       romanized
     }
+    synonyms
     source
     format
     totalCount

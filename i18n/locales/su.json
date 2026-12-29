@@ -320,7 +320,12 @@
     "open": "Buka proyék",
     "chooseOne": "Pilih hiji pikeun ditambahkeun",
     "added": "{title} geus ditambahkeun ka {server}",
-    "addAnother": "Tambah deui"
+    "addAnother": "Tambah deui",
+    "howToRelease": "Kumaha cara ngarilisna?",
+    "asOne": "Salaku hiji pilem",
+    "inParts": "Jadi {n} bagian",
+    "optional": "Ngaran (opsional)",
+    "otherTitles": "Judul séjén di AniList"
   },
   "bulk": {
     "done": "Sadayana réngsé",

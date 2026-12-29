@@ -716,6 +716,12 @@ type ExternalSearch {
 	"""
 	titles: ExternalSearchTitle!
 	"""
+	Other titles, only Anilist has them.
+	
+	For a movie in parts, the names of the parts are often in here.
+	"""
+	synonyms: [String!]!
+	"""
 	The format of the media
 	"""
 	format: ProjectTypeGQL!
@@ -2401,6 +2407,12 @@ type ProjectGQL {
 		"""
 		returnLast: Boolean! = true
 	): [ProjectProgressGQL!]!
+	"""
+	Every part of a movie that has 2 to 20 of them, these are worked on at the same time.
+	
+	For everything else this is `null`, see `progress`.
+	"""
+	parts: [ProjectProgressGQL!]
 	"""
 	The project assignees or people that are working on it
 	"""

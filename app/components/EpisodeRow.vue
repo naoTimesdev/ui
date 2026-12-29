@@ -24,7 +24,7 @@
       class="ms-auto flex items-center gap-2"
     >
       <UIButton
-        v-if="!isBulk"
+        v-if="!noEdit"
         size="icon"
         variant="ghost"
         class="size-8"
@@ -52,8 +52,8 @@ const { episode } = defineProps<{
   project: Project;
   episode: Episode;
   pending: boolean;
-  /** Nothing is saved yet, so there is nothing else to open */
-  isBulk: boolean;
+  /** Without the button to edit it */
+  noEdit: boolean;
 }>();
 
 defineEmits<{ mark: [role: string, finished: boolean]; release: []; edit: [] }>();

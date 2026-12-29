@@ -320,7 +320,12 @@
     "open": "Buka projek",
     "chooseOne": "Pilih satu untuk ditambah",
     "added": "{title} sudah ditambah ke {server}",
-    "addAnother": "Tambah lagi"
+    "addAnother": "Tambah lagi",
+    "howToRelease": "Bagaimana anda mengeluarkannya?",
+    "asOne": "Sebagai satu filem",
+    "inParts": "Dalam {n} bahagian",
+    "optional": "Nama (pilihan)",
+    "otherTitles": "Tajuk lain di AniList"
   },
   "bulk": {
     "done": "Semua selesai",

@@ -320,7 +320,12 @@
     "open": "プロジェクトを開く",
     "chooseOne": "追加するものを選んでください",
     "added": "{title} を {server} に追加しました",
-    "addAnother": "続けて追加"
+    "addAnother": "続けて追加",
+    "howToRelease": "どのようにリリースしますか？",
+    "asOne": "1本の映画として",
+    "inParts": "{n}パートに分けて",
+    "optional": "名前（任意）",
+    "otherTitles": "AniListでの別タイトル"
   },
   "bulk": {
     "done": "すべて完了",
