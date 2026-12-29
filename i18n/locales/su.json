@@ -406,7 +406,8 @@
     "name": "Ngaran",
     "search": "Ngaran atawa ID Discord",
     "choose": "Pilih salah sahiji tina hasil téangan, atawa asupkeun ID Discord",
-    "change": "Ganti jalma"
+    "change": "Ganti jalma",
+    "notFoundHint": "Teu aya dina daptar? Témpélkeun ID Discord-na: klik katuhu jalmana di Discord, tuluy Salin ID Pengguna."
   },
   "member": {
     "header": "Anggota",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "Robah staf",
-    "removeRole": "Hapus tugas {name}",
-    "addPerson": "Tambah jalma",
+    "removeRole": "Hapus",
     "addRole": "Tambah tugas",
     "key": "Singgetan",
     "keyHint": "Contona: TL",
     "roleName": "Ngaran tugas {key}",
     "person": "Nu ngagarap {name}",
-    "moveUp": "Gésér {name} ka luhur",
-    "moveDown": "Gésér {name} ka handap",
-    "translations": "Tarjamahan pikeun {name}",
+    "moveUp": "Pindahkeun ka luhur",
+    "moveDown": "Pindahkeun ka handap",
+    "translations": "Tarjamahan",
     "addTranslation": "Tambah tarjamahan",
     "removeTranslation": "Hapus tarjamahan",
     "translationLocale": "Kode basa",
-    "translationName": "Ngaran tarjamahan"
+    "translationName": "Ngaran tarjamahan",
+    "nobody": "Can aya",
+    "rename": "Ngaran jeung tarjamahan",
+    "options": "Pilihan pikeun {name}",
+    "done": "Réngsé"
   },
   "collab": {
     "none": "Tacan aya kolaborasi",

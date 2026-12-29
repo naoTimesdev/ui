@@ -406,7 +406,8 @@
     "name": "名前",
     "search": "名前または Discord ID",
     "choose": "検索結果から選ぶか、Discord ID を入力してください",
-    "change": "ほかの人を選ぶ"
+    "change": "ほかの人を選ぶ",
+    "notFoundHint": "見つかりませんか？Discord で相手を右クリックして「ユーザーIDをコピー」し、ここに貼り付けてください。"
   },
   "member": {
     "header": "メンバー",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "スタッフを編集",
-    "removeRole": "担当「{name}」を削除",
-    "addPerson": "人を追加",
+    "removeRole": "削除",
     "addRole": "担当を追加",
     "key": "略称",
     "keyHint": "例：TL",
     "roleName": "担当 {key} の名前",
     "person": "{name} の担当者",
-    "moveUp": "{name} を上へ移動",
-    "moveDown": "{name} を下へ移動",
-    "translations": "{name} の翻訳",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "translations": "翻訳",
     "addTranslation": "翻訳を追加",
     "removeTranslation": "翻訳を削除",
     "translationLocale": "ロケールタグ",
-    "translationName": "翻訳名"
+    "translationName": "翻訳名",
+    "nobody": "未定",
+    "rename": "名前と翻訳",
+    "options": "{name}のオプション",
+    "done": "完了"
   },
   "collab": {
     "none": "コラボはまだありません",

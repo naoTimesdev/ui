@@ -406,7 +406,8 @@
     "name": "Name",
     "search": "Name or Discord ID",
     "choose": "Choose someone from the results, or enter a Discord ID",
-    "change": "Choose someone else"
+    "change": "Choose someone else",
+    "notFoundHint": "Not in the list? Paste their Discord ID: right-click them in Discord, then Copy User ID."
   },
   "member": {
     "header": "Members",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "Edit staff",
-    "removeRole": "Remove the role {name}",
-    "addPerson": "Add a person",
+    "removeRole": "Remove",
     "addRole": "Add a role",
     "key": "Abbreviation",
     "keyHint": "For example: TL",
     "roleName": "Name of the role {key}",
     "person": "Who does {name}",
-    "moveUp": "Move {name} up",
-    "moveDown": "Move {name} down",
-    "translations": "Translations for {name}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "translations": "Translations",
     "addTranslation": "Add translation",
     "removeTranslation": "Remove translation",
     "translationLocale": "Locale tag",
-    "translationName": "Translated name"
+    "translationName": "Translated name",
+    "nobody": "Nobody",
+    "rename": "Name and translations",
+    "options": "Options for {name}",
+    "done": "Done"
   },
   "collab": {
     "none": "No collaborations yet",

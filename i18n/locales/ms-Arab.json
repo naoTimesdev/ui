@@ -406,7 +406,8 @@
     "name": "نام",
     "search": "نام اتاو ID Discord",
     "choose": "ڤيليه سسأورڠ درڤد حاصيل چارين، اتاو ماسوقکن ID Discord",
-    "change": "توکر اورڠ"
+    "change": "توکر اورڠ",
+    "notFoundHint": "تياد دالم سناراي؟ تمڤل ID Discord مريک: کليک کانن اورڠ ايت د Discord، کمودين Copy User ID."
   },
   "member": {
     "header": "اهلي",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "اوبه ستاف",
-    "removeRole": "ڤادم توݢس {name}",
-    "addPerson": "تمبه اورڠ",
+    "removeRole": "بواڠ",
     "addRole": "تمبه توݢس",
     "key": "سيڠکتن",
     "keyHint": "چونتوه: TL",
     "roleName": "نام توݢس {key}",
     "person": "ڤتوݢس {name}",
-    "moveUp": "اليه {name} ک اتس",
-    "moveDown": "اليه {name} ک باوه",
-    "translations": "ترجمهن اونتوق {name}",
+    "moveUp": "اليه ک اتس",
+    "moveDown": "اليه ک باوه",
+    "translations": "ترجمهن",
     "addTranslation": "تمبه ترجمهن",
     "removeTranslation": "ڤادم ترجمهن",
     "translationLocale": "کود بهاس",
-    "translationName": "نام ترجمهن"
+    "translationName": "نام ترجمهن",
+    "nobody": "تياد سسياڤ",
+    "rename": "نام دان ترجمهن",
+    "options": "ڤيليهن اونتوق {name}",
+    "done": "سلساي"
   },
   "collab": {
     "none": "بلوم اد کولابوراسي",

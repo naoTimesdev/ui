@@ -84,43 +84,11 @@ const { serverId, people } = defineProps<{
 const SOMEONE_NEW = "";
 
 const { t } = useI18n();
-const auth = useAuth();
 const chosen = ref(people[0]?.id ?? SOMEONE_NEW);
 const search = ref("");
 const name = ref("");
-/** `null` if the API cannot look there, then only an ID works */
-const found = shallowRef<DiscordPerson[] | null>();
 const member = shallowRef<DiscordPerson>();
-const isSearching = ref(false);
-let latest = 0;
-
-const isId = computed(() => /^\d{15,20}$/.test(search.value.trim()));
-const needsId = computed(
-  () => !isId.value && (found.value === null || found.value?.length === 0),
-);
-
-async function find() {
-  const query = search.value.trim();
-  const current = ++latest;
-
-  if (!query || isId.value) {
-    found.value = undefined;
-
-    return;
-  }
-
-  isSearching.value = true;
-
-  const answer = await auth
-    .request(DiscordMembersQuery, { id: serverId, search: query })
-    .catch(() => undefined);
-
-  // Typing on makes older answers useless
-  if (current === latest) {
-    found.value = answer?.servers.nodes[0]?.discordMembers ?? null;
-    isSearching.value = false;
-  }
-}
+const { found, isSearching, isId, needsId, ensure } = useDiscordPeople(serverId, search);
 
 /** The chosen person, someone new gets an account that waits for them to log in */
 async function resolve(): Promise<Person> {
@@ -134,19 +102,17 @@ async function resolve(): Promise<Person> {
     throw new Error(t("person.choose"));
   }
 
-  const { ensureDiscordUser } = await auth.request(EnsurePersonMutation, {
-    discordId: member.value?.id ?? search.value.trim(),
-    name: member.value?.username ?? name.value.trim(),
-    serverId,
-  });
+  const person = await ensure(
+    member.value?.id ?? search.value.trim(),
+    member.value?.username ?? name.value.trim(),
+  );
 
   member.value = undefined;
   search.value = "";
   name.value = "";
 
-  return ensureDiscordUser;
+  return person;
 }
 
-watchDebounced(search, find, { debounce: 250 });
 defineExpose({ resolve });
 </script>

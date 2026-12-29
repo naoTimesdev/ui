@@ -406,7 +406,8 @@
     "name": "Nama",
     "search": "Nama atau ID Discord",
     "choose": "Pilih seseorang daripada hasil carian, atau masukkan ID Discord",
-    "change": "Tukar orang"
+    "change": "Tukar orang",
+    "notFoundHint": "Tiada dalam senarai? Tampal ID Discord mereka: klik kanan orang itu di Discord, kemudian Salin ID Pengguna."
   },
   "member": {
     "header": "Ahli",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "Ubah staf",
-    "removeRole": "Padam tugas {name}",
-    "addPerson": "Tambah orang",
+    "removeRole": "Buang",
     "addRole": "Tambah tugas",
     "key": "Singkatan",
     "keyHint": "Contoh: TL",
     "roleName": "Nama tugas {key}",
     "person": "Petugas {name}",
-    "moveUp": "Alih {name} ke atas",
-    "moveDown": "Alih {name} ke bawah",
-    "translations": "Terjemahan untuk {name}",
+    "moveUp": "Alih ke atas",
+    "moveDown": "Alih ke bawah",
+    "translations": "Terjemahan",
     "addTranslation": "Tambah terjemahan",
     "removeTranslation": "Padam terjemahan",
     "translationLocale": "Kod bahasa",
-    "translationName": "Nama terjemahan"
+    "translationName": "Nama terjemahan",
+    "nobody": "Tiada sesiapa",
+    "rename": "Nama dan terjemahan",
+    "options": "Pilihan untuk {name}",
+    "done": "Selesai"
   },
   "collab": {
     "none": "Belum ada kolaborasi",

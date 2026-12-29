@@ -1,180 +1,169 @@
 <template>
-  <UIDialog v-model:open="open" :title="$t('project.staff')">
+  <UIDialog v-model:open="open" :title>
     <template #trigger><slot /></template>
-    <form :id="formId" class="flex flex-col gap-2" @submit.prevent="save.submit">
-      <div
-        v-for="(row, index) in rows"
-        :key="row.key"
-        class="flex flex-col gap-1.5 rounded-md transition-opacity"
-        :class="{ 'opacity-50': dragging === index }"
-        draggable="true"
-        @dragstart="startDrag($event, index)"
-        @dragover.prevent="onDragOver(index)"
-        @dragend="dragging = undefined"
-      >
-        <div class="flex items-center gap-1.5">
-          <div class="flex shrink-0 items-center text-muted-foreground">
-            <Icon
-              name="i-lucide-grip-vertical"
-              class="size-4 cursor-grab active:cursor-grabbing"
-            />
-            <div class="flex flex-col">
-              <button
-                type="button"
-                class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
-                :disabled="index === 0"
-                :aria-label="$t('staff.moveUp', { name: row.label || row.key })"
-                @click="move(index, index - 1)"
-              >
-                <Icon name="i-lucide-chevron-up" class="size-3" />
-              </button>
-              <button
-                type="button"
-                class="rounded p-0.5 hover:bg-accent hover:text-foreground disabled:opacity-30"
-                :disabled="index === rows.length - 1"
-                :aria-label="$t('staff.moveDown', { name: row.label || row.key })"
-                @click="move(index, index + 1)"
-              >
-                <Icon name="i-lucide-chevron-down" class="size-3" />
-              </button>
-            </div>
-          </div>
+
+    <!-- Who does a role -->
+    <template v-if="choosing">
+      <PersonSearch
+        :server-id="project.creator.id"
+        :people
+        :current="choosing.person"
+        @choose="choose"
+      />
+      <UIButton icon="arrow-left" variant="outline" class="self-start" @click="back">
+        {{ $t("common.back") }}
+      </UIButton>
+    </template>
+
+    <!-- A new role, or the names of one -->
+    <form v-else-if="draft" class="flex flex-col gap-4" @submit.prevent="keepRole.submit">
+      <UIField
+        v-model="draft.label"
+        :label="$t('person.name')"
+        :placeholder="defaultRoleName(draft.key)"
+        :required="!defaultRoleName(draft.key)"
+        maxlength="64"
+      />
+      <UIField
+        v-if="!editing"
+        v-model="draft.key"
+        :label="$t('staff.key')"
+        :hint="$t('staff.keyHint')"
+        pattern="[A-Za-z0-9]+"
+        maxlength="8"
+        required
+      />
+      <fieldset class="flex flex-col gap-2">
+        <legend class="mb-2 text-sm font-medium">{{ $t("staff.translations") }}</legend>
+        <div
+          v-for="(entry, index) in draft.translations"
+          :key="index"
+          class="flex items-center gap-2"
+        >
           <UIInput
-            v-model="row.label"
-            class="w-2/5 shrink-0"
-            maxlength="64"
-            :required="!defaultRoleName(row.key)"
-            :placeholder="row.key"
-            :title="row.key"
-            :aria-label="$t('staff.roleName', { key: row.key })"
+            v-model="entry.locale"
+            class="w-20 shrink-0"
+            maxlength="32"
+            placeholder="id"
+            :aria-label="$t('staff.translationLocale')"
           />
-          <div class="relative flex w-full min-w-0 items-center">
-            <UISelect
-              v-model="row.person"
-              class="w-full min-w-0"
-              :aria-busy="loadingPeople"
-              :aria-label="$t('staff.person', { name: row.label || row.key })"
-            >
-              <option value="">-</option>
-              <option v-for="person in people" :key="person.id" :value="person.id">
-                {{ person.username }}
-              </option>
-            </UISelect>
-            <Icon
-              v-if="loadingPeople"
-              name="i-lucide-loader-circle"
-              class="pointer-events-none absolute inset-e-9 size-4 text-muted-foreground motion-safe:animate-spin"
-            />
-          </div>
+          <UIInput
+            v-model="entry.name"
+            class="w-full min-w-0"
+            maxlength="64"
+            :placeholder="$t('staff.translationName')"
+            :aria-label="$t('staff.translationName')"
+          />
           <UIButton
             size="icon"
             variant="ghost"
-            :class="{ 'text-primary': expanded.has(row.key) || row.translations.length }"
-            :aria-expanded="expanded.has(row.key)"
-            :aria-label="$t('staff.translations', { name: row.label || row.key })"
-            :title="$t('staff.translations', { name: row.label || row.key })"
-            @click="toggleTranslations(row.key)"
-          >
-            <Icon name="i-lucide-languages" class="size-4" />
-          </UIButton>
-          <UIButton
-            size="icon"
-            variant="ghost"
-            :aria-label="$t('staff.removeRole', { name: row.label || row.key })"
-            @click="rows = rows.filter((other) => other !== row)"
+            :aria-label="$t('staff.removeTranslation')"
+            @click="draft.translations.splice(index, 1)"
           >
             <Icon name="i-lucide-x" class="size-4" />
           </UIButton>
         </div>
-
-        <div
-          v-if="expanded.has(row.key)"
-          class="ms-8 flex flex-col gap-1.5 border-s ps-3 pb-1"
+        <UIButton
+          icon="plus"
+          size="sm"
+          variant="ghost"
+          class="self-start"
+          @click="draft.translations.push({ locale, name: '' })"
         >
-          <div
-            v-for="(entry, trIndex) in row.translations"
-            :key="trIndex"
-            class="flex items-center gap-1.5"
-          >
-            <UIInput
-              v-model="entry.locale"
-              class="w-24 shrink-0 font-mono text-xs"
-              maxlength="32"
-              placeholder="id"
-              :aria-label="$t('staff.translationLocale')"
-            />
-            <UIInput
-              v-model="entry.name"
-              class="w-full min-w-0"
-              maxlength="64"
-              :placeholder="$t('staff.translationName')"
-              :aria-label="$t('staff.translationName')"
-            />
-            <UIButton
-              size="icon"
-              variant="ghost"
-              :aria-label="$t('staff.removeTranslation')"
-              @click="row.translations.splice(trIndex, 1)"
-            >
-              <Icon name="i-lucide-x" class="size-3.5" />
-            </UIButton>
-          </div>
-          <UIButton
-            type="button"
-            variant="ghost"
-            size="sm"
-            icon="plus"
-            class="self-start"
-            @click="row.translations.push({ locale: locale, name: '' })"
-          >
-            {{ $t("staff.addTranslation") }}
-          </UIButton>
-        </div>
+          {{ $t("staff.addTranslation") }}
+        </UIButton>
+      </fieldset>
+      <FormError :text="keepRole.error.value" />
+      <div class="flex justify-between gap-2">
+        <UIButton icon="arrow-left" variant="outline" @click="back">
+          {{ $t("common.back") }}
+        </UIButton>
+        <UIButton type="submit">
+          {{ $t(editing ? "staff.done" : "common.add") }}
+        </UIButton>
       </div>
     </form>
 
-    <details>
-      <summary class="cursor-pointer text-sm font-medium">
-        {{ $t("staff.addPerson") }}
-      </summary>
-      <form class="mt-3 flex flex-col gap-3" @submit.prevent="addPerson.submit">
-        <PersonPicker ref="picker" :server-id="project.creator.id" :people="[]" />
-        <FormError :text="addPerson.error.value" />
-        <UIButton
-          icon="plus"
-          type="submit"
-          variant="outline"
-          class="self-start"
-          :disabled="addPerson.pending.value"
+    <form v-else class="flex flex-col gap-4" @submit.prevent="save.submit">
+      <ul v-if="rows.length" class="divide-y rounded-md border">
+        <li
+          v-for="(row, index) in rows"
+          :key="row.key"
+          class="flex items-center gap-2 py-2 ps-2 pe-1 transition-opacity"
+          :class="{ 'opacity-50': dragging === index }"
+          draggable="true"
+          @dragstart="startDrag($event, index)"
+          @dragover.prevent="onDragOver(index)"
+          @dragend="dragging = undefined"
         >
-          {{ $t("common.add") }}
-        </UIButton>
-      </form>
-    </details>
-
-    <details>
-      <summary class="cursor-pointer text-sm font-medium">
+          <Icon
+            name="i-lucide-grip-vertical"
+            class="hidden size-4 shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing sm:block"
+          />
+          <span class="min-w-0 grow-[1.2] basis-0 text-sm sm:grow">
+            <span class="block font-medium wrap-anywhere">{{ nameOf(row) }}</span>
+            <span class="block text-xs text-muted-foreground">{{ row.key }}</span>
+          </span>
+          <UIButton
+            :id="`${id}-${row.key}`"
+            size="sm"
+            variant="outline"
+            class="min-w-0 shrink grow basis-0 justify-start"
+            :class="{ 'border-dashed text-muted-foreground': !row.person }"
+            :aria-label="`${$t('staff.person', { name: nameOf(row) })}: ${personName(row)}`"
+            @click="choosing = row"
+          >
+            <Icon
+              :name="row.person ? 'i-lucide-user' : 'i-lucide-user-plus'"
+              class="hidden size-4 shrink-0 sm:block"
+            />
+            <span class="truncate">{{ personName(row) }}</span>
+          </UIButton>
+          <UIDropdownMenu>
+            <UIDropdownMenuTrigger as-child>
+              <UIButton
+                size="icon"
+                variant="ghost"
+                class="size-9"
+                :aria-label="$t('staff.options', { name: nameOf(row) })"
+              >
+                <Icon name="i-lucide-ellipsis-vertical" class="size-4" />
+              </UIButton>
+            </UIDropdownMenuTrigger>
+            <UIDropdownMenuContent align="end">
+              <UIDropdownMenuItem @select="edit(row)">
+                <Icon name="i-lucide-pencil" class="size-4" />
+                {{ $t("staff.rename") }}
+              </UIDropdownMenuItem>
+              <UIDropdownMenuItem
+                :disabled="index === 0"
+                @select="move(index, index - 1)"
+              >
+                <Icon name="i-lucide-arrow-up" class="size-4" />
+                {{ $t("staff.moveUp") }}
+              </UIDropdownMenuItem>
+              <UIDropdownMenuItem
+                :disabled="index === rows.length - 1"
+                @select="move(index, index + 1)"
+              >
+                <Icon name="i-lucide-arrow-down" class="size-4" />
+                {{ $t("staff.moveDown") }}
+              </UIDropdownMenuItem>
+              <UIDropdownMenuSeparator />
+              <UIDropdownMenuItem @select="rows = rows.filter((other) => other !== row)">
+                <Icon name="i-lucide-trash-2" class="size-4" />
+                {{ $t("staff.removeRole") }}
+              </UIDropdownMenuItem>
+            </UIDropdownMenuContent>
+          </UIDropdownMenu>
+        </li>
+      </ul>
+      <UIButton icon="plus" size="sm" variant="ghost" class="self-start" @click="edit()">
         {{ $t("staff.addRole") }}
-      </summary>
-      <form class="mt-3 flex flex-col gap-3" @submit.prevent="addRole.submit">
-        <UIField v-model="newName" :label="$t('person.name')" maxlength="64" required />
-        <UIField
-          v-model="newKey"
-          :label="$t('staff.key')"
-          :hint="$t('staff.keyHint')"
-          pattern="[A-Za-z0-9]+"
-          maxlength="8"
-          required
-        />
-        <FormError :text="addRole.error.value" />
-        <UIButton icon="plus" type="submit" variant="outline" class="self-start">
-          {{ $t("common.add") }}
-        </UIButton>
-      </form>
-    </details>
-
-    <FormError :text="save.error.value" />
-    <DialogActions :form="formId" :pending="save.pending.value" @cancel="open = false" />
+      </UIButton>
+      <FormError :text="save.error.value" />
+      <DialogActions :pending="save.pending.value" @cancel="open = false" />
+    </form>
   </UIDialog>
 </template>
 
@@ -203,17 +192,35 @@ const { t, locale } = useI18n();
 const auth = useAuth();
 const roleName = useRoleName();
 const { fail } = useNotice();
-const formId = useId();
+const id = useId();
 
 const open = defineModel<boolean>("open", { default: false });
 const rows = ref<Row[]>([]);
-const expanded = ref(new Set<string>());
 const people = shallowRef<Person[]>([]);
-const picker = useTemplateRef<{ resolve: () => Promise<Person> }>("picker");
-const newName = ref("");
-const newKey = ref("");
 const dragging = ref<number>();
-const loadingPeople = ref(false);
+// One thing at a time: the list, who does a role, or the names of a role
+const choosing = ref<Row>();
+const editing = ref<Row>();
+const draft = ref<Row>();
+
+const nameOf = (row: Row) => row.label.trim() || (defaultRoleName(row.key) ?? row.key);
+const personName = ({ person }: Row) =>
+  people.value.find((other) => other.id === person)?.username ?? t("staff.nobody");
+
+const title = computed(() => {
+  if (choosing.value) {
+    return t("staff.person", { name: nameOf(choosing.value) });
+  }
+
+  if (editing.value) {
+    return t("staff.roleName", { key: editing.value.key });
+  }
+
+  return t(draft.value ? "staff.addRole" : "project.staff");
+});
+
+const copyTranslations = (items: readonly TranslationRow[]) =>
+  items.map((item) => ({ locale: item.locale, name: item.name }));
 
 const normalizeTranslations = (items: TranslationRow[]) =>
   items
@@ -227,29 +234,58 @@ const current = (): Row[] =>
     label: roleName(role),
     originalName: role.name,
     person: user?.id ?? "",
-    translations: role.translations.map(({ locale: tag, name }) => ({
-      locale: tag,
-      name,
-    })),
+    translations: copyTranslations(role.translations),
   }));
 
-function toggleTranslations(key: string) {
-  const next = new Set(expanded.value);
+/** Back to the list, to where someone was in it */
+async function back() {
+  const key = (choosing.value ?? editing.value ?? draft.value)?.key;
 
-  if (next.has(key)) {
-    next.delete(key);
-  } else {
-    next.add(key);
-  }
-
-  expanded.value = next;
+  choosing.value = editing.value = draft.value = undefined;
+  await nextTick();
+  document.getElementById(`${id}-${key}`)?.focus();
 }
 
-function move(from: number, to: number) {
-  if (from === to || to < 0 || to >= rows.value.length) {
+function choose(person?: Person) {
+  if (choosing.value) {
+    know(person ? [person] : []);
+    choosing.value.person = person?.id ?? "";
+    back();
+  }
+}
+
+/** Nothing changes in the list before it is confirmed */
+function edit(row?: Row) {
+  keepRole.error.value = undefined;
+  editing.value = row;
+  draft.value = row
+    ? { ...row, translations: copyTranslations(row.translations) }
+    : { key: "", label: "", originalName: "", person: "", translations: [] };
+}
+
+const keepRole = useSubmit(async () => {
+  if (!draft.value) {
     return;
   }
 
+  if (editing.value) {
+    Object.assign(editing.value, draft.value);
+  } else {
+    const key = draft.value.key.toUpperCase();
+    const label = draft.value.label.trim();
+
+    if (rows.value.some((row) => row.key === key)) {
+      throw new Error(t("errors.3007"));
+    }
+
+    draft.value = { ...draft.value, key, label, originalName: label };
+    rows.value.push(draft.value);
+  }
+
+  await back();
+});
+
+function move(from: number, to: number) {
   const [item] = rows.value.splice(from, 1);
 
   if (item) {
@@ -282,41 +318,6 @@ function know(found: Person[]) {
     a.username.localeCompare(b.username),
   );
 }
-
-const addPerson = useSubmit(async () => {
-  const person = await picker.value?.resolve();
-
-  if (person) {
-    know([person]);
-
-    // Most likely added for a role that nobody has yet
-    const free = rows.value.find((row) => !row.person);
-
-    if (free) {
-      free.person = person.id;
-    }
-  }
-});
-
-const addRole = useSubmit(async () => {
-  const key = newKey.value.toUpperCase();
-
-  if (rows.value.some((row) => row.key === key)) {
-    throw new Error(t("errors.3007"));
-  }
-
-  const label = newName.value.trim();
-
-  rows.value.push({
-    key,
-    label,
-    originalName: label,
-    person: "",
-    translations: [],
-  });
-  newName.value = "";
-  newKey.value = "";
-});
 
 const save = useSubmit(async () => {
   const original = current();
@@ -375,26 +376,32 @@ const save = useSubmit(async () => {
   open.value = false;
 });
 
+// `autofocus` only works once per page
+watch(
+  [choosing, draft],
+  () => {
+    if (choosing.value || draft.value) {
+      document.querySelector<HTMLElement>("[role=dialog] input")?.focus();
+    }
+  },
+  { flush: "post" },
+);
 watch(open, async (isOpen) => {
   if (!isOpen) {
     return;
   }
 
   save.error.value = undefined;
-  dragging.value = undefined;
-  expanded.value = new Set();
+  dragging.value = choosing.value = editing.value = draft.value = undefined;
   rows.value = current();
   know(project.assignees.flatMap(({ user }) => (user ? [user] : [])));
 
-  loadingPeople.value = true;
   try {
     const { servers } = await auth.request(PeopleQuery, { id: project.creator.id });
 
     know(servers.nodes[0]?.people ?? []);
   } catch (error) {
     fail(error);
-  } finally {
-    loadingPeople.value = false;
   }
 });
 </script>

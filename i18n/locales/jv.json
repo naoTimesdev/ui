@@ -406,7 +406,8 @@
     "name": "Jeneng",
     "search": "Jeneng utawa ID Discord",
     "choose": "Pilih salah siji saka asil goleki, utawa lebokna ID Discord",
-    "change": "Ganti wong"
+    "change": "Ganti wong",
+    "notFoundHint": "Ora ana ing dhaptar? Tempel ID Discord-e: klik tengen wonge ing Discord, banjur Salin ID Pengguna."
   },
   "member": {
     "header": "Anggota",
@@ -467,20 +468,23 @@
   },
   "staff": {
     "edit": "Owahi staf",
-    "removeRole": "Busak tugas {name}",
-    "addPerson": "Tambah wong",
+    "removeRole": "Busak",
     "addRole": "Tambah tugas",
     "key": "Cekakan",
     "keyHint": "Contone: TL",
     "roleName": "Jeneng tugas {key}",
     "person": "Sing nggarap {name}",
-    "moveUp": "Geser {name} munggah",
-    "moveDown": "Geser {name} mudhun",
-    "translations": "Terjemahan kanggo {name}",
+    "moveUp": "Pindhah munggah",
+    "moveDown": "Pindhah mudhun",
+    "translations": "Terjemahan",
     "addTranslation": "Tambah terjemahan",
     "removeTranslation": "Busak terjemahan",
     "translationLocale": "Kode basa",
-    "translationName": "Jeneng terjemahan"
+    "translationName": "Jeneng terjemahan",
+    "nobody": "Durung ana",
+    "rename": "Jeneng lan terjemahan",
+    "options": "Opsi kanggo {name}",
+    "done": "Rampung"
   },
   "collab": {
     "none": "Durung ana kolaborasi",
