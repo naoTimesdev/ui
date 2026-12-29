@@ -694,7 +694,9 @@
       "progress_rescheduled": "تاريخ کلوارن دأوبه",
       "progress_delay_changed": "کليواتن دأوبه",
       "progress_renamed": "نام ايڤيسود دأوبه"
-    }
+    },
+    "bot": "بوت naoTimes",
+    "viaBot": "{name} ملالوءي بوت"
   },
   "page": {
     "header": "هلامن",

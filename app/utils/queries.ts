@@ -803,6 +803,7 @@ const EventPage = graphql(`
       timestamp
       actor
       byOutsider
+      orchestrated
       actorUser {
         username
       }

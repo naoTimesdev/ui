@@ -611,15 +611,20 @@ type EventLogGQL {
 	"""
 	timestamp: DateTimeGQL!
 	"""
-	The ID of who caused the event, `null` for the system/Owner, or if `byOutsider`
+	The ID of who caused the event, `null` for the system and the master key, or if `byOutsider`
 	"""
 	actor: String
+	"""
+	If it came from a service with the master key, like the bot. With an actor it did that for them, without one
+	by itself. Always `false` for events that were saved before this was known.
+	"""
+	orchestrated: Boolean!
 	"""
 	Someone who is not in the server caused the event, so it is not shown who. Only in the log of a server.
 	"""
 	byOutsider: Boolean!
 	"""
-	Who caused the event, `null` for the system/Owner, a deleted user, or if `byOutsider`
+	Who caused the event, `null` for the system and the master key, a deleted user, or if `byOutsider`
 	"""
 	actorUser: UserGQL
 	"""
@@ -639,7 +644,8 @@ type EventLogGQL {
 	"""
 	server: ServerGQL
 	"""
-	Everything that was saved about it, but not the hashes of API keys
+	Everything that was saved about it, without the hashes of API keys. In the log of a server, the ID of someone
+	with a role who is not in there is `hidden`.
 	"""
 	data: JSON!
 }

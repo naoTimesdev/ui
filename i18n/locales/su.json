@@ -694,7 +694,9 @@
       "progress_rescheduled": "Tanggal rilis dirobah",
       "progress_delay_changed": "Tunda dirobah",
       "progress_renamed": "Ngaran episode dirobah"
-    }
+    },
+    "bot": "Bot naoTimes",
+    "viaBot": "{name} ngaliwatan bot"
   },
   "page": {
     "header": "Kaca",

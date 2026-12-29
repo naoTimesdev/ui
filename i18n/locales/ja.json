@@ -694,7 +694,9 @@
       "progress_rescheduled": "公開日を変更",
       "progress_delay_changed": "遅延を変更",
       "progress_renamed": "エピソード名を変更"
-    }
+    },
+    "bot": "naoTimes ボット",
+    "viaBot": "{name}（ボット経由）"
   },
   "page": {
     "header": "ページ",

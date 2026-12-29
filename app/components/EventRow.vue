@@ -116,11 +116,17 @@ const subject = computed(() => {
     : (about ?? event.server?.name ?? event.user?.username ?? name ?? username ?? id);
 });
 
-const actor = computed(() =>
-  event.byOutsider
+const actor = computed(() => {
+  const name = event.byOutsider
     ? t("event.outsider")
-    : (event.actorUser?.username ?? event.actor ?? t("event.system")),
-);
+    : (event.actorUser?.username ?? event.actor);
+
+  if (event.orchestrated) {
+    return name ? t("event.viaBot", { name }) : t("event.bot");
+  }
+
+  return name ?? t("event.system");
+});
 
 /** Mostly called the same as where it is changed */
 const FIELDS: Record<string, string> = {

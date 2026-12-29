@@ -694,7 +694,9 @@
       "progress_rescheduled": "Release date changed",
       "progress_delay_changed": "Delay changed",
       "progress_renamed": "Episode renamed"
-    }
+    },
+    "bot": "naoTimes bot",
+    "viaBot": "{name} via the bot"
   },
   "page": {
     "header": "Pages",

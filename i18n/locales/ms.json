@@ -694,7 +694,9 @@
       "progress_rescheduled": "Tarikh keluaran diubah",
       "progress_delay_changed": "Kelewatan diubah",
       "progress_renamed": "Nama episod diubah"
-    }
+    },
+    "bot": "Bot naoTimes",
+    "viaBot": "{name} melalui bot"
   },
   "page": {
     "header": "Halaman",

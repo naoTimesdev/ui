@@ -694,7 +694,9 @@
       "progress_rescheduled": "Tanggal rilis diowahi",
       "progress_delay_changed": "Tundhan diowahi",
       "progress_renamed": "Jeneng episode diowahi"
-    }
+    },
+    "bot": "Bot naoTimes",
+    "viaBot": "{name} liwat bot"
   },
   "page": {
     "header": "Kaca",
