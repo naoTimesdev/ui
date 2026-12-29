@@ -1,7 +1,7 @@
 <template>
   <header class="sticky top-0 z-30 border-b bg-card">
     <nav
-      class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-3 px-4 sm:px-8"
+      class="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-x-1 px-4 sm:gap-x-3 sm:px-8"
     >
       <NuxtLink to="/dashboard" class="flex h-14 shrink-0 items-center">
         <AppLogo />
@@ -54,7 +54,7 @@
       <!-- Under the rest if there is no space next to it -->
       <div
         v-if="servers.servers.length > 0"
-        class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-0 lg:ms-4 lg:w-auto"
+        class="order-last flex w-full scrollbar-none justify-between gap-4 overflow-x-auto text-sm sm:justify-start sm:gap-6 lg:order-0 lg:ms-4 lg:w-auto lg:gap-5 2xl:gap-6"
       >
         <NuxtLink
           v-for="tab in tabs"
@@ -71,7 +71,8 @@
           {{ tab.name }}
         </NuxtLink>
       </div>
-      <div class="ms-auto flex items-center gap-2">
+      <div class="ms-auto flex items-center gap-1 sm:gap-2">
+        <CommandPalette v-if="auth.user" :pages="[...tabs, ...account, ...others]" />
         <div v-if="auth.user" class="hidden sm:block"><NewsMenu /></div>
         <DarkToggle />
         <UIDropdownMenu v-if="auth.user">
@@ -93,37 +94,13 @@
               auth.user.username
             }}</UIDropdownMenuLabel>
             <UIDropdownMenuSeparator />
-            <UIDropdownMenuItem @select="navigateTo('/dashboard/profile')">
-              <Icon name="i-lucide-user" class="size-4" />
-              {{ $t("nav.account") }}
-            </UIDropdownMenuItem>
             <UIDropdownMenuItem
-              v-if="auth.user.kind !== 'USER'"
-              @select="navigateTo('/dashboard/servers')"
+              v-for="page in account"
+              :key="page.to"
+              @select="navigateTo(page.to)"
             >
-              <Icon name="i-lucide-server" class="size-4" />
-              {{ $t("nav.allServers") }}
-            </UIDropdownMenuItem>
-            <UIDropdownMenuItem
-              v-if="auth.user.kind !== 'USER'"
-              @select="navigateTo('/dashboard/users')"
-            >
-              <Icon name="i-lucide-users" class="size-4" />
-              {{ $t("nav.users") }}
-            </UIDropdownMenuItem>
-            <UIDropdownMenuItem
-              v-if="auth.user.kind !== 'USER'"
-              @select="navigateTo('/dashboard/events')"
-            >
-              <Icon name="i-lucide-scroll-text" class="size-4" />
-              {{ $t("nav.events") }}
-            </UIDropdownMenuItem>
-            <UIDropdownMenuItem
-              v-if="auth.user.kind !== 'USER'"
-              @select="navigateTo('/dashboard/status')"
-            >
-              <Icon name="i-lucide-activity" class="size-4" />
-              {{ $t("nav.status") }}
+              <Icon :name="page.icon" class="size-4" />
+              {{ page.name }}
             </UIDropdownMenuItem>
             <!-- Next to this menu on a wider screen -->
             <UIDropdownMenuItem class="sm:hidden" @select="navigateTo('/dashboard/news')">
@@ -246,6 +223,42 @@ const tabs = computed(() => {
       : []),
   ];
 });
+
+const account = computed(() => [
+  { to: "/dashboard/profile", name: t("nav.account"), icon: "i-lucide-user" },
+  ...(auth.user && auth.user.kind !== "USER"
+    ? [
+        {
+          to: "/dashboard/servers",
+          name: t("nav.allServers"),
+          icon: "i-lucide-server",
+        },
+        { to: "/dashboard/users", name: t("nav.users"), icon: "i-lucide-users" },
+        { to: "/dashboard/events", name: t("nav.events"), icon: "i-lucide-scroll-text" },
+        { to: "/dashboard/status", name: t("nav.status"), icon: "i-lucide-activity" },
+      ]
+    : []),
+]);
+/** What else can be opened from the command palette */
+const others = computed(() => [
+  ...(servers.servers.some(({ id }) => servers.isAtLeast(id, "MANAGER"))
+    ? [
+        {
+          to: "/dashboard/projects/new",
+          name: t("project.add"),
+          icon: "i-lucide-plus",
+        },
+      ]
+    : []),
+  { to: "/dashboard/new", name: t("server.add"), icon: "i-lucide-plus" },
+  { to: "/dashboard/news", name: t("news.header"), icon: "i-lucide-megaphone" },
+  {
+    to: "/dashboard/changelog",
+    name: t("changelog.header"),
+    icon: "i-lucide-sparkles",
+  },
+  { to: "/about", name: t("about.header"), icon: "i-lucide-info" },
+]);
 
 function toProjects() {
   // These have the same list for one server and for all of them
