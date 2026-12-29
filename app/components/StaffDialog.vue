@@ -33,23 +33,29 @@
         maxlength="8"
         required
       />
-      <fieldset class="flex flex-col gap-2">
+      <fieldset class="flex min-w-0 flex-col gap-2">
         <legend class="mb-2 text-sm font-medium">{{ $t("staff.translations") }}</legend>
         <div
           v-for="(entry, index) in draft.translations"
           :key="index"
           class="flex items-center gap-2"
         >
-          <UIInput
+          <UISelect
             v-model="entry.locale"
-            class="w-20 shrink-0"
-            maxlength="32"
-            placeholder="id"
-            :aria-label="$t('staff.translationLocale')"
-          />
+            class="min-w-0 grow basis-0"
+            :aria-label="$t('common.language')"
+          >
+            <option
+              v-for="item in languagesFor(entry)"
+              :key="item.code"
+              :value="item.code"
+            >
+              {{ item.name }}
+            </option>
+          </UISelect>
           <UIInput
             v-model="entry.name"
-            class="w-full min-w-0"
+            class="w-auto min-w-0 grow-[1.5] basis-0"
             maxlength="64"
             :placeholder="$t('staff.translationName')"
             :aria-label="$t('staff.translationName')"
@@ -64,11 +70,12 @@
           </UIButton>
         </div>
         <UIButton
+          v-if="nextLanguage"
           icon="plus"
           size="sm"
           variant="ghost"
           class="self-start"
-          @click="draft.translations.push({ locale, name: '' })"
+          @click="draft.translations.push({ locale: nextLanguage, name: '' })"
         >
           {{ $t("staff.addTranslation") }}
         </UIButton>
@@ -175,7 +182,7 @@ interface TranslationRow {
 
 interface Row {
   key: string;
-  /** The name as it is shown, without one it goes back to what it was called at first */
+  /** The name without its translations, if empty it goes back to what it was called at first */
   label: string;
   /** The stored name before editing, kept when only the order changes */
   originalName: string;
@@ -188,7 +195,7 @@ interface Row {
 const { project } = defineProps<{ project: ProjectDetail }>();
 const emit = defineEmits<{ change: [project: ProjectDetail] }>();
 
-const { t, locale } = useI18n();
+const { t, locale, locales } = useI18n();
 const auth = useAuth();
 const roleName = useRoleName();
 const { fail } = useNotice();
@@ -203,7 +210,12 @@ const choosing = ref<Row>();
 const editing = ref<Row>();
 const draft = ref<Row>();
 
-const nameOf = (row: Row) => row.label.trim() || (defaultRoleName(row.key) ?? row.key);
+const nameOf = ({ key, label, translations }: Row) =>
+  roleName({
+    key,
+    name: label.trim() || (defaultRoleName(key) ?? key),
+    translations: normalizeTranslations(translations),
+  });
 const personName = ({ person }: Row) =>
   people.value.find((other) => other.id === person)?.username ?? t("staff.nobody");
 
@@ -219,6 +231,22 @@ const title = computed(() => {
   return t(draft.value ? "staff.addRole" : "project.staff");
 });
 
+const isUsed = (code: string) =>
+  draft.value?.translations.some((entry) => entry.locale === code);
+
+/** What Showtimes is translated to, once each. Another one that was saved before stays */
+function languagesFor(entry: TranslationRow) {
+  const free = locales.value.filter(({ code }) => code === entry.locale || !isUsed(code));
+
+  return free.some(({ code }) => code === entry.locale)
+    ? free
+    : [...free, { code: entry.locale, name: entry.locale }];
+}
+
+const nextLanguage = computed(() =>
+  [locale.value, ...locales.value.map(({ code }) => code)].find((code) => !isUsed(code)),
+);
+
 const copyTranslations = (items: readonly TranslationRow[]) =>
   items.map((item) => ({ locale: item.locale, name: item.name }));
 
@@ -231,7 +259,7 @@ const normalizeTranslations = (items: TranslationRow[]) =>
 const current = (): Row[] =>
   project.assignees.map(({ role, user }) => ({
     key: role.key,
-    label: roleName(role),
+    label: roleName({ key: role.key, name: role.name }),
     originalName: role.name,
     person: user?.id ?? "",
     translations: copyTranslations(role.translations),

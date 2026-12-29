@@ -481,7 +481,6 @@
     "translations": "Translations",
     "addTranslation": "Add translation",
     "removeTranslation": "Remove translation",
-    "translationLocale": "Locale tag",
     "translationName": "Translated name",
     "nobody": "Nobody",
     "rename": "Name and translations",
