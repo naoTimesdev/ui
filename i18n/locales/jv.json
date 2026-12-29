@@ -6,7 +6,8 @@
       "message": "Peladen sing ngladeni naoTimes lagi offline, mangga dienteni..."
     },
     "notFound": "Kaca ora ditemokake.",
-    "failed": "Ana sing salah, cobanen maneh mengko."
+    "failed": "Ana sing salah, cobanen maneh mengko.",
+    "captchaFailed": "Pamriksan bot ora mlaku. Patenana pamblokir iklan kanggo kaca iki, banjur muat maneh"
   },
   "login": {
     "header": "Mlebu menyang naoTimes",
@@ -330,6 +331,8 @@
     "offline": "Server ora bisa dihubungi, cobanen maneh",
     "101": "Sesi wis entek, mlebua maneh",
     "105": "Kakehan nyoba, entenana sawetara menit",
+    "106": "Pamriksan bot gagal utawa wis kadaluwarsa, coba maneh",
+    "107": "Pamriksan bot lagi ora mlaku, coba maneh mengko",
     "130": "Pranala ora sah utawa wis dienggo",
     "131": "Pranala wis kadaluwarsa",
     "1002": "Email iki wis kadhaftar",

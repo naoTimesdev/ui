@@ -6,7 +6,8 @@
       "message": "Peladen yang melayani naoTimes sedang offline, mohon tunggu..."
     },
     "notFound": "Laman tidak ditemukan.",
-    "failed": "Terjadi kesalahan, coba lagi nanti."
+    "failed": "Terjadi kesalahan, coba lagi nanti.",
+    "captchaFailed": "Pemeriksaan bot gagal dimuat. Matikan pemblokir iklan untuk halaman ini, lalu muat ulang"
   },
   "login": {
     "header": "Masuk ke naoTimes",
@@ -330,6 +331,8 @@
     "offline": "Server tidak dapat dihubungi, coba lagi",
     "101": "Sesi berakhir, silakan masuk lagi",
     "105": "Terlalu banyak percobaan, tunggu beberapa menit",
+    "106": "Pemeriksaan bot gagal atau sudah kedaluwarsa, coba lagi",
+    "107": "Pemeriksaan bot sedang tidak berfungsi, coba lagi nanti",
     "130": "Tautan tidak berlaku atau sudah dipakai",
     "131": "Tautan sudah kedaluwarsa",
     "1002": "Email ini sudah terdaftar",

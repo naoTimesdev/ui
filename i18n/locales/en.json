@@ -6,7 +6,8 @@
       "message": "The API serving naoTimes is currently offline, please wait..."
     },
     "notFound": "Page not found.",
-    "failed": "Something went wrong, try again later."
+    "failed": "Something went wrong, try again later.",
+    "captchaFailed": "The check for bots did not work. Turn off ad blockers for this page and load it again"
   },
   "login": {
     "header": "Log in to naoTimes",
@@ -330,6 +331,8 @@
     "offline": "The server cannot be reached, try again",
     "101": "The session has ended, log in again",
     "105": "Too many attempts, wait a few minutes",
+    "106": "The check for bots failed or has expired, try again",
+    "107": "The check for bots does not work right now, try again later",
     "130": "The link is wrong or was used already",
     "131": "The link has expired",
     "1002": "This email has an account already",

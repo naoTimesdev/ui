@@ -6,7 +6,8 @@
       "message": "Pelayan yang menjalankan naoTimes sedang luar talian, sila tunggu..."
     },
     "notFound": "Halaman tidak ditemui.",
-    "failed": "Ada masalah, cuba lagi nanti."
+    "failed": "Ada masalah, cuba lagi nanti.",
+    "captchaFailed": "Semakan bot tidak berfungsi. Matikan penyekat iklan untuk halaman ini, kemudian muat semula"
   },
   "login": {
     "header": "Log masuk ke naoTimes",
@@ -330,6 +331,8 @@
     "offline": "Pelayan tidak dapat dihubungi, cuba lagi",
     "101": "Sesi sudah tamat, log masuk semula",
     "105": "Terlalu banyak percubaan, tunggu beberapa minit",
+    "106": "Semakan bot gagal atau sudah tamat tempoh, cuba lagi",
+    "107": "Semakan bot tidak berfungsi sekarang, cuba lagi nanti",
     "130": "Pautan tidak sah atau sudah digunakan",
     "131": "Pautan sudah tamat tempoh",
     "1002": "E-mel ini sudah mempunyai akaun",

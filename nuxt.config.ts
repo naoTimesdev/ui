@@ -219,6 +219,10 @@ export default defineNuxtConfig({
           href: "/assets/favicons/safari-pinned-tab.svg",
           color: "#b24b6b",
         },
+        {
+          rel: "preconnect",
+          href: "https://challenges.cloudflare.com",
+        },
       ],
     },
   },

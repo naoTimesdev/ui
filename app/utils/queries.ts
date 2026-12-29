@@ -74,6 +74,12 @@ export const LoginMutation = graphql(
   `,
   [Session],
 );
+/** The key for the captcha, if the API has one */
+export const TurnstileQuery = graphql(`
+  query Turnstile {
+    turnstileSiteKey
+  }
+`);
 export const RegisterMutation = graphql(
   `
     mutation Register($input: UserRegisterInputGQL!) {
@@ -102,8 +108,8 @@ export const LogoutMutation = graphql(`
   }
 `);
 export const RequestResetMutation = graphql(`
-  mutation RequestReset($email: String!) {
-    requestPasswordReset(email: $email) {
+  mutation RequestReset($email: String!, $captcha: String) {
+    requestPasswordReset(email: $email, captcha: $captcha) {
       success
     }
   }

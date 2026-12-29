@@ -1028,7 +1028,11 @@ type MutationRoot {
 		"""
 		Optional locale for the email (defaults to Indonesian)
 		"""
-		locale: String
+		locale: String,
+		"""
+		The token from the Turnstile widget, needed if there is a `turnstileSiteKey`
+		"""
+		captcha: String
 	): OkResponse!
 	"""
 	Choose a new password with the token from the email, and log in
@@ -1747,6 +1751,10 @@ input PasskeySignupInputGQL {
 	Optional locale for account emails (defaults to Indonesian)
 	"""
 	locale: String
+	"""
+	The token from the Turnstile widget, needed if there is a `turnstileSiteKey`
+	"""
+	captcha: String
 }
 
 """
@@ -3079,6 +3087,10 @@ type QueryRoot {
 		"""
 		upcoming: Boolean! = false
 	): [NewsGQL!]!
+	"""
+	The key for the widget of Cloudflare Turnstile, `null` if this server has no captcha
+	"""
+	turnstileSiteKey: String
 	"""
 	Version and startup information for the running server (admins only)
 	"""
@@ -4658,6 +4670,10 @@ input UserRegisterInputGQL {
 	Optional locale for account emails (defaults to Indonesian)
 	"""
 	locale: String
+	"""
+	The token from the Turnstile widget, needed if there is a `turnstileSiteKey`
+	"""
+	captcha: String
 }
 
 """

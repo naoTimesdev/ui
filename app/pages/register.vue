@@ -53,8 +53,13 @@
       maxlength="128"
       required
     />
+    <CaptchaCheck v-model="captcha" />
     <FormError :text="passwordForm.error.value" />
-    <UIButton type="submit" size="lg" :disabled="passwordForm.pending.value">
+    <UIButton
+      type="submit"
+      size="lg"
+      :disabled="passwordForm.pending.value || captcha === undefined"
+    >
       {{ $t("register.submit") }}
     </UIButton>
   </form>
@@ -81,12 +86,13 @@
       :placeholder="$t('passkey.defaultName')"
       maxlength="64"
     />
+    <CaptchaCheck v-model="captcha" />
     <FormError :text="passkeyForm.error.value" />
     <UIButton
       type="submit"
       size="lg"
       icon="key-round"
-      :disabled="passkeyForm.pending.value"
+      :disabled="passkeyForm.pending.value || captcha === undefined"
     >
       {{ $t("register.submitPasskey") }}
     </UIButton>
@@ -112,12 +118,14 @@ const username = ref("");
 const email = ref("");
 const password = ref("");
 const passkeyName = ref("");
+const { token: captcha, take: takeCaptcha } = useCaptcha();
 
 const passwordForm = useSubmit(async () => {
   const input = {
     username: username.value,
     email: email.value,
     password: password.value,
+    captcha: takeCaptcha(),
   };
   const { session } = await auth.request(RegisterMutation, { input });
 
@@ -132,6 +140,7 @@ const passkeyForm = useSubmit(async () => {
       username: username.value.trim(),
       email: trimmedEmail || null,
       locale: locale.value,
+      captcha: takeCaptcha(),
     },
   });
 

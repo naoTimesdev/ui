@@ -6,7 +6,8 @@
       "message": "Peladén nu ngaladénan naoTimes keur offline, mangga antosan..."
     },
     "notFound": "Kaca teu kapanggih.",
-    "failed": "Aya nu salah, cobian deui engké."
+    "failed": "Aya nu salah, cobian deui engké.",
+    "captchaFailed": "Pamariksaan bot teu jalan. Pareuman pameungpeuk iklan pikeun kaca ieu, tuluy muat deui"
   },
   "login": {
     "header": "Asup ka naoTimes",
@@ -330,6 +331,8 @@
     "offline": "Server teu bisa dihubungi, cobian deui",
     "101": "Sési geus béak, mangga asup deui",
     "105": "Loba teuing nyobaan, antosan sababaraha menit",
+    "106": "Pamariksaan bot gagal atawa geus kadaluwarsa, cobian deui",
+    "107": "Pamariksaan bot keur teu jalan, cobian deui engké",
     "130": "Tutumbu teu sah atawa geus dipaké",
     "131": "Tutumbu geus kadaluwarsa",
     "1002": "Surélék ieu geus kadaptar",

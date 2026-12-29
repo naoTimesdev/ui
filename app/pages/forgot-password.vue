@@ -11,8 +11,9 @@
       autocomplete="username"
       required
     />
+    <CaptchaCheck v-model="captcha" />
     <FormError :text="error" />
-    <UIButton type="submit" size="lg" :disabled="pending">
+    <UIButton type="submit" size="lg" :disabled="pending || captcha === undefined">
       {{ $t("forgot.submit") }}
     </UIButton>
   </form>
@@ -28,9 +29,13 @@ const { t } = useI18n();
 const auth = useAuth();
 const email = ref("");
 const sent = ref(false);
+const { token: captcha, take: takeCaptcha } = useCaptcha();
 
 const { pending, error, submit } = useSubmit(async () => {
-  await auth.request(RequestResetMutation, { email: email.value });
+  await auth.request(RequestResetMutation, {
+    email: email.value,
+    captcha: takeCaptcha(),
+  });
   sent.value = true;
 });
 
