@@ -16,6 +16,21 @@ export function foundKind({ source, format }: Pick<FoundMedia, "source" | "forma
   return ["MANGA", "LIGHT_NOVEL", "BOOKS"].includes(format) ? "MANGA" : "ANIME";
 }
 
+/** The page about it, where it was found */
+export function sourcePage(media: Pick<FoundMedia, "source" | "format" | "id">) {
+  switch (media.source) {
+    case "ANILIST":
+      return {
+        name: "AniList",
+        url: `https://anilist.co/${foundKind(media).toLowerCase()}/${media.id}`,
+      };
+    case "TMDB":
+      return { name: "TMDB", url: `https://www.themoviedb.org/movie/${media.id}` };
+    case "VNDB":
+      return { name: "VNDB", url: `https://vndb.org/${media.id}` };
+  }
+}
+
 /** The kind that decides which roles a new project starts with */
 export function roleKind(format: FoundMedia["format"]) {
   switch (format) {

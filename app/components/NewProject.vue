@@ -54,6 +54,15 @@
           >
             {{ title }}
           </p>
+          <a
+            :href="page.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 self-start py-1 text-xs font-medium underline underline-offset-4"
+          >
+            {{ page.name }}
+            <Icon name="i-lucide-external-link" class="size-3.5" />
+          </a>
         </div>
       </div>
       <p v-if="known" class="rounded-md bg-muted px-3 py-2 text-sm">
@@ -212,6 +221,7 @@ const roleName = useRoleName();
 const { fail } = useNotice();
 const { unit, unitInText } = useUnit(() => ({ kind: media.format }));
 
+const page = sourcePage(media);
 const heading = useTemplateRef("heading");
 const created = ref<string>();
 const knownDate = firstDay(media.releaseDate);

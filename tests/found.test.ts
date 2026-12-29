@@ -6,6 +6,7 @@ import {
   otherTitles,
   partNames,
   roleKind,
+  sourcePage,
 } from "../app/utils/found.ts";
 
 test("what Anilist finds is split in two", () => {
@@ -13,6 +14,25 @@ test("what Anilist finds is split in two", () => {
   assert.equal(foundKind({ source: "ANILIST", format: "LIGHT_NOVEL" }), "MANGA");
   assert.equal(foundKind({ source: "TMDB", format: "MOVIES" }), "MOVIE");
   assert.equal(foundKind({ source: "VNDB", format: "VISUAL_NOVEL" }), "VISUAL_NOVEL");
+});
+
+test("everything found links to its page", () => {
+  assert.equal(
+    sourcePage({ source: "ANILIST", format: "MOVIES", id: "178972" }).url,
+    "https://anilist.co/anime/178972",
+  );
+  assert.equal(
+    sourcePage({ source: "ANILIST", format: "LIGHT_NOVEL", id: "1" }).url,
+    "https://anilist.co/manga/1",
+  );
+  assert.equal(
+    sourcePage({ source: "TMDB", format: "MOVIES", id: "129" }).url,
+    "https://www.themoviedb.org/movie/129",
+  );
+  assert.equal(
+    sourcePage({ source: "VNDB", format: "VISUAL_NOVEL", id: "v17" }).url,
+    "https://vndb.org/v17",
+  );
 });
 
 test("roles follow the kind of the project", () => {
