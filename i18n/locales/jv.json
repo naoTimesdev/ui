@@ -400,13 +400,8 @@
     "guide": "Pandhuan"
   },
   "person": {
-    "label": "Wong",
-    "new": "Wong liya…",
-    "discordIdHint": "Klik tengen wonge ing Discord, banjur Salin ID Pengguna",
     "name": "Jeneng",
     "search": "Jeneng utawa ID Discord",
-    "choose": "Pilih salah siji saka asil goleki, utawa lebokna ID Discord",
-    "change": "Ganti wong",
     "notFoundHint": "Ora ana ing dhaptar? Tempel ID Discord-e: klik tengen wonge ing Discord, banjur Salin ID Pengguna."
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "Tugase ing proyek tetep ana, nanging ora bisa ngurus peladen iki maneh.",
     "leave": "Metu",
     "leaveTitle": "Metu saka {name}?",
-    "leaveText": "Mung admin peladen sing bisa nambahake kowe maneh."
+    "leaveText": "Mung admin peladen sing bisa nambahake kowe maneh.",
+    "can": {
+      "PROJECT_MANAGER": "Ngowahi proyek sing dipilih ing ngisor.",
+      "MANAGER": "Nambah, ngowahi, lan mbusak kabeh proyek, uga ngurus kolaborasi.",
+      "ADMIN": "Kabeh hak pangurus, ditambah setelan, anggota, RSS, lan log peladen."
+    },
+    "exists": "{name} wis dadi anggota",
+    "added": "{name} ditambahake"
   },
   "user": {
     "search": "Goleki jeneng utawa ID Discord",

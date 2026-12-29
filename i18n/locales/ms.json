@@ -400,13 +400,8 @@
     "guide": "Panduan"
   },
   "person": {
-    "label": "Orang",
-    "new": "Orang lain…",
-    "discordIdHint": "Klik kanan orangnya di Discord, kemudian Salin ID Pengguna",
     "name": "Nama",
     "search": "Nama atau ID Discord",
-    "choose": "Pilih seseorang daripada hasil carian, atau masukkan ID Discord",
-    "change": "Tukar orang",
     "notFoundHint": "Tiada dalam senarai? Tampal ID Discord mereka: klik kanan orang itu di Discord, kemudian Salin ID Pengguna."
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "Tugasnya dalam projek kekal, tetapi dia tidak lagi boleh mengurus pelayan ini.",
     "leave": "Keluar",
     "leaveTitle": "Keluar dari {name}?",
-    "leaveText": "Hanya pentadbir pelayan boleh menambah anda semula."
+    "leaveText": "Hanya pentadbir pelayan boleh menambah anda semula.",
+    "can": {
+      "PROJECT_MANAGER": "Mengubah projek yang dipilih di bawah.",
+      "MANAGER": "Menambah, mengubah dan memadam semua projek, serta mengurus kolaborasi.",
+      "ADMIN": "Semua hak pengurus, serta tetapan, ahli, RSS dan log pelayan."
+    },
+    "exists": "{name} sudah menjadi ahli",
+    "added": "{name} telah ditambah"
   },
   "user": {
     "search": "Cari nama atau ID Discord",

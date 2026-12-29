@@ -400,13 +400,8 @@
     "guide": "Panduan"
   },
   "person": {
-    "label": "Orang",
-    "new": "Orang lain…",
-    "discordIdHint": "Klik kanan orangnya di Discord, lalu Salin ID Pengguna",
     "name": "Nama",
     "search": "Nama atau ID Discord",
-    "choose": "Pilih salah satu dari hasil pencarian, atau masukkan ID Discord",
-    "change": "Ganti orang",
     "notFoundHint": "Tidak ada di daftar? Tempel ID Discord-nya: klik kanan orangnya di Discord, lalu Salin ID Pengguna."
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "Tugasnya di proyek tetap ada, tapi peladen ini tidak bisa dikelola lagi olehnya.",
     "leave": "Keluar",
     "leaveTitle": "Keluar dari {name}?",
-    "leaveText": "Hanya admin peladen yang bisa menambahkanmu lagi."
+    "leaveText": "Hanya admin peladen yang bisa menambahkanmu lagi.",
+    "can": {
+      "PROJECT_MANAGER": "Mengubah proyek yang dipilih di bawah.",
+      "MANAGER": "Menambah, mengubah, dan menghapus semua proyek, serta mengurus kolaborasi.",
+      "ADMIN": "Semua hak pengelola, ditambah pengaturan, anggota, RSS, dan log peladen."
+    },
+    "exists": "{name} sudah menjadi anggota",
+    "added": "{name} ditambahkan"
   },
   "user": {
     "search": "Cari nama atau ID Discord",

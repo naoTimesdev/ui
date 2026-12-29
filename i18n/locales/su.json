@@ -400,13 +400,8 @@
     "guide": "Pituduh"
   },
   "person": {
-    "label": "Jalma",
-    "new": "Jalma séjén…",
-    "discordIdHint": "Klik katuhu jalmana dina Discord, tuluy Salin ID Pengguna",
     "name": "Ngaran",
     "search": "Ngaran atawa ID Discord",
-    "choose": "Pilih salah sahiji tina hasil téangan, atawa asupkeun ID Discord",
-    "change": "Ganti jalma",
     "notFoundHint": "Teu aya dina daptar? Témpélkeun ID Discord-na: klik katuhu jalmana di Discord, tuluy Salin ID Pengguna."
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "Tugasna dina proyék tetep aya, tapi teu bisa ngurus deui peladén ieu.",
     "leave": "Kaluar",
     "leaveTitle": "Kaluar ti {name}?",
-    "leaveText": "Ngan admin peladén nu bisa nambahkeun deui anjeun."
+    "leaveText": "Ngan admin peladén nu bisa nambahkeun deui anjeun.",
+    "can": {
+      "PROJECT_MANAGER": "Ngarobah proyék nu dipilih di handap.",
+      "MANAGER": "Nambahkeun, ngarobah, jeung mupus sadaya proyék, ogé ngurus kolaborasi.",
+      "ADMIN": "Sadaya hak pangurus, ditambah setélan, anggota, RSS, jeung log peladén."
+    },
+    "exists": "{name} geus jadi anggota",
+    "added": "{name} ditambahkeun"
   },
   "user": {
     "search": "Téangan ngaran atawa ID Discord",

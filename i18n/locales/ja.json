@@ -400,13 +400,8 @@
     "guide": "ガイド"
   },
   "person": {
-    "label": "担当者",
-    "new": "ほかの人…",
-    "discordIdHint": "Discord で相手を右クリックし、「ユーザー ID をコピー」を選んでください",
     "name": "名前",
     "search": "名前または Discord ID",
-    "choose": "検索結果から選ぶか、Discord ID を入力してください",
-    "change": "ほかの人を選ぶ",
     "notFoundHint": "見つかりませんか？Discord で相手を右クリックして「ユーザーIDをコピー」し、ここに貼り付けてください。"
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "プロジェクトでの担当は残りますが、このサーバーを管理できなくなります。",
     "leave": "退出",
     "leaveTitle": "{name} から退出しますか？",
-    "leaveText": "再び追加できるのはサーバーの管理者だけです。"
+    "leaveText": "再び追加できるのはサーバーの管理者だけです。",
+    "can": {
+      "PROJECT_MANAGER": "下で選んだプロジェクトを編集できます。",
+      "MANAGER": "すべてのプロジェクトの追加・編集・削除と、共同制作の管理ができます。",
+      "ADMIN": "マネージャーの権限に加えて、サーバーの設定、メンバー、RSS、ログを管理できます。"
+    },
+    "exists": "{name}はすでにメンバーです",
+    "added": "{name}を追加しました"
   },
   "user": {
     "search": "名前または Discord ID で検索",

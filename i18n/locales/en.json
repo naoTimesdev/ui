@@ -400,13 +400,8 @@
     "guide": "Guide"
   },
   "person": {
-    "label": "Person",
-    "new": "Someone else…",
-    "discordIdHint": "Right-click them in Discord, then Copy User ID",
     "name": "Name",
     "search": "Name or Discord ID",
-    "choose": "Choose someone from the results, or enter a Discord ID",
-    "change": "Choose someone else",
     "notFoundHint": "Not in the list? Paste their Discord ID: right-click them in Discord, then Copy User ID."
   },
   "member": {
@@ -428,7 +423,14 @@
     "removeText": "They keep their roles in projects, but can no longer manage this server.",
     "leave": "Leave",
     "leaveTitle": "Leave {name}?",
-    "leaveText": "Only an admin of the server can add you again."
+    "leaveText": "Only an admin of the server can add you again.",
+    "can": {
+      "PROJECT_MANAGER": "Edits the projects chosen below.",
+      "MANAGER": "Adds, edits and deletes every project, and handles collaborations.",
+      "ADMIN": "Everything a manager can do, and also the settings, members, RSS and log of the server."
+    },
+    "exists": "{name} is a member already",
+    "added": "{name} was added"
   },
   "user": {
     "search": "Search name or Discord ID",
