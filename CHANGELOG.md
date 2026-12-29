@@ -16,7 +16,7 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 📰 Pratinjau umpan RSS sebelum ditambahkan, seperti yang akan tampil di Discord
 - 🔐 Hak akses untuk setiap anggota, dan kunci API untuk program lain
 - 📢 Berita naoTimes langsung di dasbor
-- 📜 Log kejadian untuk admin: siapa mengubah apa, dan kapan
+- 📜 Log untuk admin setiap peladen: siapa mengubah apa, dan kapan
 - 🌏 Tampilan baru dalam tujuh bahasa, dengan mode terang dan gelap
 - 🌸 Logo baru
 

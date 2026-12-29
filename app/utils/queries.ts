@@ -794,45 +794,66 @@ export const DeleteUserMutation = graphql(`
   }
 `);
 
-// The event log, only for admins
-export const EventLogQuery = graphql(`
-  query EventLog($kind: EventKindGQL, $cursor: UlidGQL) {
-    events {
-      log(kind: $kind, cursor: $cursor, perPage: 10) {
-        nodes {
-          id
-          kind
-          timestamp
-          actor
-          actorUser {
-            username
-          }
-          user {
-            username
-          }
-          project {
-            id
-            title
-          }
-          server {
-            id
-            name
-          }
-          data
-        }
-        pageInfo {
-          total
-          perPage
-          nextCursor
-        }
+// The event log. All of it is only for admins, and the one of a server for its own
+const EventPage = graphql(`
+  fragment EventPage on EventLogPaginatedGQL {
+    nodes {
+      id
+      kind
+      timestamp
+      actor
+      byOutsider
+      actorUser {
+        username
       }
+      user {
+        username
+      }
+      people {
+        id
+        username
+      }
+      project {
+        id
+        title
+      }
+      server {
+        id
+        name
+      }
+      data
+    }
+    pageInfo {
+      total
+      perPage
+      nextCursor
     }
   }
 `);
-export type LoggedEvent = ResultOf<
-  typeof EventLogQuery
->["events"]["log"]["nodes"][number];
+export type LoggedEvent = ResultOf<typeof EventPage>["nodes"][number];
 export type EventKind = LoggedEvent["kind"];
+export const EventLogQuery = graphql(
+  `
+    query EventLog($kind: EventKindGQL, $cursor: UlidGQL) {
+      events {
+        log(kind: $kind, cursor: $cursor, perPage: 10) {
+          ...EventPage
+        }
+      }
+    }
+  `,
+  [EventPage],
+);
+export const ServerEventsQuery = graphql(
+  `
+    query ServerEvents($id: UlidGQL!, $kind: EventKindGQL, $cursor: UlidGQL) {
+      serverEvents(id: $id, kind: $kind, cursor: $cursor, perPage: 10) {
+        ...EventPage
+      }
+    }
+  `,
+  [EventPage],
+);
 export const EVENT_KINDS: EventKind[] = [
   "USER_CREATED",
   "USER_UPDATED",

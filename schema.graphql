@@ -611,17 +611,25 @@ type EventLogGQL {
 	"""
 	timestamp: DateTimeGQL!
 	"""
-	The ID of who caused the event, `null` for the system/Owner
+	The ID of who caused the event, `null` for the system/Owner, or if `byOutsider`
 	"""
 	actor: String
 	"""
-	Who caused the event, `null` for the system/Owner or a deleted user
+	Someone who is not in the server caused the event, so it is not shown who. Only in the log of a server.
+	"""
+	byOutsider: Boolean!
+	"""
+	Who caused the event, `null` for the system/Owner, a deleted user, or if `byOutsider`
 	"""
 	actorUser: UserGQL
 	"""
 	The user that the event is about, `null` if it is about something else or they are deleted
 	"""
 	user: UserGQL
+	"""
+	The people whose IDs are in `data`, like who got a role. Without those who are deleted.
+	"""
+	people: [UserGQL!]!
 	"""
 	The project that the event is about, `null` if there is none or it is deleted
 	"""
@@ -3173,6 +3181,29 @@ type QueryRoot {
 	Do a external searvice metadata search
 	"""
 	search: QuerySearchRoot!
+	"""
+	What happened in one server, the newest first, only for its admins.
+	
+	Only what belongs to that server, and without who did it if they are not in there.
+	"""
+	serverEvents(
+		"""
+		The server ID
+		"""
+		id: UlidGQL!,
+		"""
+		Only events of this kind
+		"""
+		kind: EventKindGQL,
+		"""
+		The number of events to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL
+	): EventLogPaginatedGQL!
 	"""
 	Query events updates from specific IDs
 	

@@ -214,6 +214,12 @@ const tabs = computed(() => {
             icon: "i-lucide-rss",
             active: route.path.startsWith(`${settings}/rss`),
           },
+          {
+            to: `${settings}/events`,
+            name: t("event.header"),
+            icon: "i-lucide-scroll-text",
+            active: route.path === `${settings}/events`,
+          },
         ]
       : []),
     {

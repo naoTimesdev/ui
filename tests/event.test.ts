@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { eventChanges } from "../app/utils/event.ts";
+
+const reason = (old_reason: string | null, new_reason: string | null) =>
+  eventChanges({ type: "progress_delay_changed", number: 1, old_reason, new_reason });
+
+test("only what changed in a list is shown", () => {
+  const [bob, eve] = [
+    { id: "bob", privilege: "admin", extras: [] },
+    { id: "eve", privilege: "owner", extras: [] },
+  ];
+
+  assert.deepEqual(
+    eventChanges({ id: "x", before: { owners: [eve] }, after: { owners: [eve, bob] } }),
+    [{ field: "owners", before: [], after: [bob] }],
+  );
+  assert.deepEqual(
+    eventChanges({
+      type: "aliases_changed",
+      batch: "x",
+      old_aliases: ["a", "b"],
+      new_aliases: ["b", "c"],
+    }),
+    [{ field: "aliases", before: ["a"], after: ["c"] }],
+  );
+});
+
+test("something can be new, gone or replaced", () => {
+  assert.deepEqual(reason(null, "late"), [
+    { field: "reason", before: [], after: ["late"] },
+  ]);
+  assert.deepEqual(reason("late", null), [
+    { field: "reason", before: ["late"], after: [] },
+  ]);
+  assert.deepEqual(eventChanges({ before: {}, after: { avatar: { key: "x" } } }), [
+    { field: "avatar", before: [], after: [{ key: "x" }] },
+  ]);
+});
+
+test("the rest is only told, without what the title says already", () => {
+  assert.deepEqual(eventChanges({ id: "x", name: "A server" }), []);
+  assert.deepEqual(eventChanges({ type: "role_added", key: "TS", name: "Typesetter" }), [
+    { field: "key", after: ["TS"] },
+    { field: "name", after: ["Typesetter"] },
+  ]);
+  assert.deepEqual(
+    eventChanges({ id: "x", premium: "y", added_seconds: null, ends_at: null }),
+    [],
+  );
+});
