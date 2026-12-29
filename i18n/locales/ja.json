@@ -446,7 +446,24 @@
     "deleteOwnTitle": "自分のアカウントを削除しますか？",
     "deleteOwnText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。",
     "filter": "絞り込み",
-    "registered": "登録済み"
+    "registered": "登録済み",
+    "unused": "未使用",
+    "unusedHint": "一度もログインせず、どのサーバーやプロジェクトにも参加していません。",
+    "deleteUnused": "すべて削除 ({n})",
+    "deleteUnusedText": "あとでログインした人には新しいアカウントが作られます。この操作は元に戻せません。",
+    "unusedDeleted": "{n} 件のアカウントを削除しました",
+    "sort": "並び順",
+    "sorts": {
+      "NAME_ASC": "名前順",
+      "CREATED_AT_DESC": "新しい順"
+    },
+    "lastActive": "最終利用 {date}",
+    "work": "サーバー {servers}、プロジェクト {projects}",
+    "servers": "サーバー",
+    "noServers": "どのサーバーにもいません",
+    "noProjects": "どのプロジェクトでも担当がありません",
+    "missing": "ユーザーが見つかりません",
+    "logins": "ログイン方法"
   },
   "episode": {
     "add": "{unit}を追加",

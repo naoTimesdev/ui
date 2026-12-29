@@ -754,53 +754,130 @@ export const EndPremiumMutation = graphql(`
 `);
 
 // Users, only for admins
-export const UsersQuery = graphql(`
-  query Users($search: String, $registered: Boolean, $admin: Boolean, $cursor: UlidGQL) {
-    all: users(search: $search, perPage: 2) {
-      pageInfo {
-        total
-      }
+const ListedUser = graphql(`
+  fragment ListedUser on UserGQL {
+    id
+    username
+    kind
+    registered
+    created
+    lastActive
+    hasPassword
+    passkeys {
+      id
     }
-    registered: users(search: $search, registered: true, perPage: 2) {
-      pageInfo {
-        total
-      }
+    work {
+      servers
+      projects
     }
-    admins: users(search: $search, admin: true, perPage: 2) {
-      pageInfo {
-        total
-      }
+    discord {
+      id
     }
-    users(
-      search: $search
-      registered: $registered
-      admin: $admin
-      cursor: $cursor
-      perPage: 10
-      sort: NAME_ASC
-    ) {
-      nodes {
-        id
-        username
-        kind
-        registered
-        created
-        discord {
-          id
-        }
-        avatar {
-          url
-        }
-      }
-      pageInfo {
-        total
-        perPage
-        nextCursor
-      }
+    avatar {
+      url
     }
   }
 `);
-export type ListedUser = ResultOf<typeof UsersQuery>["users"]["nodes"][number];
+export type ListedUser = ResultOf<typeof ListedUser>;
+export type UserSort = "NAME_ASC" | "CREATED_AT_DESC";
+export const UsersQuery = graphql(
+  `
+    query Users(
+      $search: String
+      $registered: Boolean
+      $admin: Boolean
+      $unused: Boolean
+      $sort: SortOrderGQL
+      $cursor: UlidGQL
+    ) {
+      all: users(search: $search, perPage: 2) {
+        pageInfo {
+          total
+        }
+      }
+      registered: users(search: $search, registered: true, perPage: 2) {
+        pageInfo {
+          total
+        }
+      }
+      admins: users(search: $search, admin: true, perPage: 2) {
+        pageInfo {
+          total
+        }
+      }
+      unused: users(search: $search, unused: true, perPage: 2) {
+        pageInfo {
+          total
+        }
+      }
+      users(
+        search: $search
+        registered: $registered
+        admin: $admin
+        unused: $unused
+        cursor: $cursor
+        perPage: 10
+        sort: $sort
+      ) {
+        nodes {
+          ...ListedUser
+        }
+        pageInfo {
+          total
+          perPage
+          nextCursor
+        }
+      }
+    }
+  `,
+  [ListedUser],
+);
+export const UserQuery = graphql(
+  `
+    query User($id: UlidGQL!) {
+      users(ids: [$id]) {
+        nodes {
+          ...ListedUser
+        }
+      }
+      servers(member: $id, perPage: 100, sort: NAME_ASC) {
+        nodes {
+          id
+          name
+          avatar {
+            url
+          }
+          owners {
+            privilege
+            user {
+              id
+            }
+          }
+        }
+      }
+      projects(staff: $id, perPage: 100, sort: UPDATED_AT_DESC) {
+        nodes {
+          id
+          title
+          assignees {
+            role {
+              key
+            }
+            user {
+              id
+            }
+          }
+        }
+      }
+    }
+  `,
+  [ListedUser],
+);
+export const DeleteUnusedUsersMutation = graphql(`
+  mutation DeleteUnusedUsers {
+    deleteUnusedUsers
+  }
+`);
 export const RenameOtherUserMutation = graphql(`
   mutation RenameOtherUser($id: UlidGQL!, $username: String!) {
     updateUser(id: $id, input: { username: $username }) {
@@ -858,9 +935,9 @@ export type LoggedEvent = ResultOf<typeof EventPage>["nodes"][number];
 export type EventKind = LoggedEvent["kind"];
 export const EventLogQuery = graphql(
   `
-    query EventLog($kind: EventKindGQL, $cursor: UlidGQL) {
+    query EventLog($user: UlidGQL, $kind: EventKindGQL, $cursor: UlidGQL) {
       events {
-        log(kind: $kind, cursor: $cursor, perPage: 10) {
+        log(user: $user, kind: $kind, cursor: $cursor, perPage: 10) {
           ...EventPage
         }
       }

@@ -1279,6 +1279,12 @@ type MutationRoot {
 		currentPassword: String
 	): OkResponse!
 	"""
+	Delete everyone who never logged in and is in no server or project, this cannot be undone
+	
+	The same ones as `users(unused: true)`, and the answer is how many.
+	"""
+	deleteUnusedUsers: Int!
+	"""
 	Disconnect/logout from Showtimes, this can also be used to revoke OAuth2 token
 	"""
 	disconnect(
@@ -2973,6 +2979,10 @@ type QueryEventsRoot {
 	"""
 	log(
 		"""
+		Only what this user did, and what is about their account
+		"""
+		user: UlidGQL,
+		"""
 		Only events of this kind
 		"""
 		kind: EventKindGQL,
@@ -3182,6 +3192,10 @@ type QueryRoot {
 		"""
 		search: String,
 		"""
+		Only servers of this member, only admins can ask for someone else
+		"""
+		member: UlidGQL,
+		"""
 		The number of servers to return, default to 20
 		"""
 		perPage: Int,
@@ -3231,6 +3245,10 @@ type QueryRoot {
 		"""
 		todo: ProjectTodoGQL,
 		"""
+		Only projects where this user has a role
+		"""
+		staff: UlidGQL,
+		"""
 		Remove pagination limit, this only works if you're an Admin
 		"""
 		unpaged: Boolean! = false
@@ -3255,6 +3273,10 @@ type QueryRoot {
 		Only users who are more than a normal one, or only normal ones
 		"""
 		admin: Boolean,
+		"""
+		Only users who never logged in and are in no server or project, added more than a day ago
+		"""
+		unused: Boolean! = false,
 		"""
 		The number of users to return, default to 20
 		"""
@@ -4689,6 +4711,7 @@ type UserGQL {
 	emailVerified: Boolean
 	"""
 	If there is a password to log in with, this will be `null` if you're not *this* user.
+	Admins can see it too.
 	"""
 	hasPassword: Boolean
 	"""
@@ -4700,7 +4723,18 @@ type UserGQL {
 	"""
 	registered: Boolean!
 	"""
+	When they used Showtimes the last time, about a day exact. This will be `null` if you're not *this* user.
+	Admins can see it too.
+	"""
+	lastActive: DateTimeGQL
+	"""
+	In how many servers and projects they are, this will be `null` if you're not *this* user.
+	Admins can see it too.
+	"""
+	work: UserWorkGQL
+	"""
 	The passkeys to log in with, this will be `null` if you're not *this* user.
+	Admins can see them too.
 	"""
 	passkeys: [PasskeyGQL!]
 	"""
@@ -5006,6 +5040,20 @@ type UserUpdatedEventGQL {
 	The timestamp of the event
 	"""
 	timestamp: DateTimeGQL!
+}
+
+"""
+How much someone is part of
+"""
+type UserWorkGQL {
+	"""
+	The number of servers they are a member of
+	"""
+	servers: Int!
+	"""
+	The number of projects they have a role in
+	"""
+	projects: Int!
 }
 
 """

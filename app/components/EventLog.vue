@@ -1,6 +1,8 @@
 <template>
   <div class="flex flex-wrap items-center gap-3">
-    <h1 class="me-auto text-xl font-semibold">{{ $t("nav.events") }}</h1>
+    <component :is="userId ? 'h2' : 'h1'" class="me-auto text-xl font-semibold">
+      {{ $t("nav.events") }}
+    </component>
     <UISelect v-model="kind" :aria-label="$t('event.kind')">
       <option value="">{{ $t("event.all") }}</option>
       <option v-for="item in kinds" :key="item" :value="item">
@@ -34,8 +36,8 @@
 </template>
 
 <script setup lang="ts">
-/** Without a server everything is shown, that is only for admins of Showtimes */
-const { serverId } = defineProps<{ serverId?: string }>();
+/** Of one server, or of one user. Everything but the log of a server is only for admins of Showtimes */
+const { serverId, userId } = defineProps<{ serverId?: string; userId?: string }>();
 
 const { t } = useI18n();
 const auth = useAuth();
@@ -56,10 +58,13 @@ const {
 
   return serverId
     ? (await auth.request(ServerEventsQuery, { id: serverId, ...filter })).serverEvents
-    : (await auth.request(EventLogQuery, filter)).events.log;
+    : (await auth.request(EventLogQuery, { user: userId, ...filter })).events.log;
 });
 
 watch(kind, () => open());
 onMounted(() => open());
-useHead({ title: () => t("nav.events") });
+
+if (!userId) {
+  useHead({ title: () => t("nav.events") });
+}
 </script>

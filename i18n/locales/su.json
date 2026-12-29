@@ -446,7 +446,24 @@
     "deleteOwnTitle": "Hapus akun anjeun?",
     "deleteOwnText": "Hak aksés jeung tugas anjeun di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun.",
     "filter": "Saring",
-    "registered": "Kadaptar"
+    "registered": "Kadaptar",
+    "unused": "Teu dipaké",
+    "unusedHint": "Maranéhna can kungsi asup jeung teu aya di peladén atawa proyék mana waé.",
+    "deleteUnused": "Hapus kabéh ({n})",
+    "deleteUnusedText": "Lamun engké aya nu asup, akunna dijieun anyar. Ieu teu bisa dibolaykeun.",
+    "unusedDeleted": "{n} akun dihapus",
+    "sort": "Urutan",
+    "sorts": {
+      "NAME_ASC": "Dumasar ngaran",
+      "CREATED_AT_DESC": "Nu anyar heula"
+    },
+    "lastActive": "Aktif {date}",
+    "work": "{servers} peladén, {projects} proyék",
+    "servers": "Peladén",
+    "noServers": "Teu aya di peladén mana waé",
+    "noProjects": "Teu boga tugas di proyék mana waé",
+    "missing": "Pamaké teu kapanggih",
+    "logins": "Bisa asup ku"
   },
   "episode": {
     "add": "Tambah {unit}",

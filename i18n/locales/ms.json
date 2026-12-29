@@ -446,7 +446,24 @@
     "deleteOwnTitle": "Padam akaun anda?",
     "deleteOwnText": "Hak akses dan tugas anda di semua pelayan turut hilang. Ini tidak boleh dibuat asal.",
     "filter": "Tapis",
-    "registered": "Berdaftar"
+    "registered": "Berdaftar",
+    "unused": "Tidak digunakan",
+    "unusedHint": "Mereka belum pernah log masuk dan tiada dalam mana-mana pelayan atau projek.",
+    "deleteUnused": "Padam semuanya ({n})",
+    "deleteUnusedText": "Sesiapa yang log masuk nanti mendapat akaun baharu. Ini tidak boleh dibuat asal.",
+    "unusedDeleted": "{n} akaun dipadam",
+    "sort": "Susunan",
+    "sorts": {
+      "NAME_ASC": "Mengikut nama",
+      "CREATED_AT_DESC": "Terbaharu dahulu"
+    },
+    "lastActive": "Aktif {date}",
+    "work": "{servers} pelayan, {projects} projek",
+    "servers": "Pelayan",
+    "noServers": "Tiada dalam mana-mana pelayan",
+    "noProjects": "Tiada tugas dalam mana-mana projek",
+    "missing": "Pengguna tidak ditemui",
+    "logins": "Boleh log masuk dengan"
   },
   "episode": {
     "add": "Tambah {unit}",

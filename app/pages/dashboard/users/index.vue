@@ -3,6 +3,29 @@
   <div class="flex flex-wrap items-center gap-3">
     <SearchInput v-model="search" :loading="pending" :label="$t('user.search')" />
     <FilterButtons v-model="filter" :label="$t('user.filter')" :options="filters" />
+    <UISelect v-model="sort" :aria-label="$t('user.sort')">
+      <option v-for="item in SORTS" :key="item" :value="item">
+        {{ $t(`user.sorts.${item}`) }}
+      </option>
+    </UISelect>
+  </div>
+  <div
+    v-if="filter === 'UNUSED' && users.length"
+    class="flex flex-wrap items-center gap-3 text-sm"
+  >
+    <p class="me-auto">{{ $t("user.unusedHint") }}</p>
+    <!-- Always all of them, so not while looking for someone -->
+    <ConfirmDialog
+      v-if="!search.trim()"
+      :title="$t('user.deleteUnused', { n: counts?.UNUSED })"
+      :text="$t('user.deleteUnusedText')"
+      :action="$t('user.deleteUnused', { n: counts?.UNUSED })"
+      :run="removeUnused"
+    >
+      <UIButton icon="trash-2" size="sm" variant="danger">
+        {{ $t("user.deleteUnused", { n: counts?.UNUSED }) }}
+      </UIButton>
+    </ConfirmDialog>
   </div>
   <LoadingBlocks v-if="pending && users.length === 0" :count="6" block="h-16" />
   <ul
@@ -19,19 +42,14 @@
       <NameAvatar :name="user.username" :image="user.avatar" />
       <div class="min-w-0 grow basis-28 text-sm">
         <p class="font-semibold wrap-anywhere">
-          {{ user.username }}
+          <NuxtLink :to="`/dashboard/users/${user.id}`" class="hover:underline">
+            {{ user.username }}
+          </NuxtLink>
           <UIBadge v-if="user.kind !== 'USER'" accent class="ms-1">
             {{ $t("user.admin") }}
           </UIBadge>
         </p>
-        <p class="text-xs wrap-anywhere text-muted-foreground">
-          <template v-if="user.discord">{{ user.discord.id }} · </template>
-          {{
-            $t(user.registered ? "user.joined" : "user.ghost", {
-              date: new Date(user.created).toLocaleDateString(locale),
-            })
-          }}
-        </p>
+        <UserFacts :user />
       </div>
       <div class="ms-auto flex gap-1">
         <UIButton
@@ -88,13 +106,16 @@
 <script setup lang="ts">
 definePageMeta({ layout: "dashboard" });
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const auth = useAuth();
+const { tell } = useNotice();
 
-type UserFilter = "ALL" | "REGISTERED" | "GHOST" | "ADMIN";
+type UserFilter = "ALL" | "REGISTERED" | "GHOST" | "UNUSED" | "ADMIN";
+const SORTS: UserSort[] = ["NAME_ASC", "CREATED_AT_DESC"];
 
 const search = ref("");
 const filter = ref<UserFilter>("ALL");
+const sort = ref<UserSort>("NAME_ASC");
 const counts = ref<Record<UserFilter, number>>();
 const filters = computed(() =>
   (
@@ -102,6 +123,7 @@ const filters = computed(() =>
       ["ALL", t("project.quickFilters.ALL")],
       ["REGISTERED", t("user.registered")],
       ["GHOST", t("user.ghost")],
+      ["UNUSED", t("user.unused")],
       ["ADMIN", t("user.admin")],
     ] as const
   ).map(([value, text]) => ({ value, text, count: counts.value?.[value] })),
@@ -117,8 +139,10 @@ const {
 } = usePages(async (cursor) => {
   const found = await auth.request(UsersQuery, {
     search: search.value,
-    registered: { REGISTERED: true, GHOST: false, ALL: null, ADMIN: null }[filter.value],
+    registered: { REGISTERED: true, GHOST: false }[filter.value as string],
     admin: filter.value === "ADMIN" || null,
+    unused: filter.value === "UNUSED",
+    sort: sort.value,
     cursor,
   });
   const [all, registered] = [found.all.pageInfo.total, found.registered.pageInfo.total];
@@ -127,6 +151,7 @@ const {
     ALL: all,
     REGISTERED: registered,
     GHOST: all - registered,
+    UNUSED: found.unused.pageInfo.total,
     ADMIN: found.admins.pageInfo.total,
   };
 
@@ -160,8 +185,15 @@ async function remove(id: string) {
   await reloadWithout(id);
 }
 
+async function removeUnused() {
+  const { deleteUnusedUsers: n } = await auth.request(DeleteUnusedUsersMutation);
+
+  tell(t("user.unusedDeleted", { n }));
+  await open();
+}
+
 watchDebounced(search, () => open(), { debounce: 250 });
-watch(filter, () => open());
+watch([filter, sort], () => open());
 onMounted(() => open());
 useHead({ title: () => t("nav.users") });
 </script>

@@ -446,7 +446,24 @@
     "deleteOwnTitle": "Busak akunmu?",
     "deleteOwnText": "Hak akses lan tugasmu ing kabeh peladen melu ilang. Iki ora bisa dibatalake.",
     "filter": "Saring",
-    "registered": "Kadhaftar"
+    "registered": "Kadhaftar",
+    "unused": "Ora kanggo",
+    "unusedHint": "Dheweke durung tau mlebu lan ora ana ing peladen utawa proyek apa wae.",
+    "deleteUnused": "Busak kabeh ({n})",
+    "deleteUnusedText": "Yen mengko ana sing mlebu, akune digawe anyar. Iki ora bisa dibatalake.",
+    "unusedDeleted": "{n} akun dibusak",
+    "sort": "Urutan",
+    "sorts": {
+      "NAME_ASC": "Miturut jeneng",
+      "CREATED_AT_DESC": "Sing anyar dhisik"
+    },
+    "lastActive": "Aktif {date}",
+    "work": "{servers} peladen, {projects} proyek",
+    "servers": "Peladen",
+    "noServers": "Ora ana ing peladen apa wae",
+    "noProjects": "Ora duwe tugas ing proyek apa wae",
+    "missing": "Panganggo ora ditemokake",
+    "logins": "Bisa mlebu nganggo"
   },
   "episode": {
     "add": "Tambah {unit}",

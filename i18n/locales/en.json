@@ -446,7 +446,24 @@
     "deleteOwnTitle": "Delete your account?",
     "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone.",
     "filter": "Filter",
-    "registered": "Registered"
+    "registered": "Registered",
+    "unused": "Unused",
+    "unusedHint": "They never logged in, and are in no server or project.",
+    "deleteUnused": "Delete all of them ({n})",
+    "deleteUnusedText": "Someone who logs in later gets a new account. This cannot be undone.",
+    "unusedDeleted": "{n} accounts deleted",
+    "sort": "Order",
+    "sorts": {
+      "NAME_ASC": "By name",
+      "CREATED_AT_DESC": "Newest first"
+    },
+    "lastActive": "Active {date}",
+    "work": "Servers: {servers}, projects: {projects}",
+    "servers": "Servers",
+    "noServers": "In no server",
+    "noProjects": "No role in any project",
+    "missing": "User not found",
+    "logins": "Can log in with"
   },
   "episode": {
     "add": "Add {unit}",

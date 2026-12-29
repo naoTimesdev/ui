@@ -446,7 +446,24 @@
     "deleteOwnTitle": "Hapus akunmu?",
     "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan.",
     "filter": "Saring",
-    "registered": "Terdaftar"
+    "registered": "Terdaftar",
+    "unused": "Tidak terpakai",
+    "unusedHint": "Mereka belum pernah masuk dan tidak ada di peladen atau proyek mana pun.",
+    "deleteUnused": "Hapus semuanya ({n})",
+    "deleteUnusedText": "Kalau nanti ada yang masuk, akunnya dibuat baru. Ini tidak bisa dibatalkan.",
+    "unusedDeleted": "{n} akun dihapus",
+    "sort": "Urutan",
+    "sorts": {
+      "NAME_ASC": "Menurut nama",
+      "CREATED_AT_DESC": "Terbaru dulu"
+    },
+    "lastActive": "Aktif {date}",
+    "work": "{servers} peladen, {projects} proyek",
+    "servers": "Peladen",
+    "noServers": "Tidak ada di peladen mana pun",
+    "noProjects": "Tidak punya tugas di proyek mana pun",
+    "missing": "Pengguna tidak ditemukan",
+    "logins": "Bisa masuk dengan"
   },
   "episode": {
     "add": "Tambah {unit}",
