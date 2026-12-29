@@ -755,8 +755,30 @@ export const EndPremiumMutation = graphql(`
 
 // Users, only for admins
 export const UsersQuery = graphql(`
-  query Users($search: String, $cursor: UlidGQL) {
-    users(search: $search, cursor: $cursor, perPage: 10, sort: NAME_ASC) {
+  query Users($search: String, $registered: Boolean, $admin: Boolean, $cursor: UlidGQL) {
+    all: users(search: $search, perPage: 2) {
+      pageInfo {
+        total
+      }
+    }
+    registered: users(search: $search, registered: true, perPage: 2) {
+      pageInfo {
+        total
+      }
+    }
+    admins: users(search: $search, admin: true, perPage: 2) {
+      pageInfo {
+        total
+      }
+    }
+    users(
+      search: $search
+      registered: $registered
+      admin: $admin
+      cursor: $cursor
+      perPage: 10
+      sort: NAME_ASC
+    ) {
       nodes {
         id
         username
@@ -902,6 +924,7 @@ const Episode = graphql(`
     title
     finished
     scheduledAt
+    scheduledManually
     delayReason
     releaseUrl
     statuses {
@@ -978,12 +1001,14 @@ export const ProjectsQuery = graphql(
       $serverIds: [UlidGQL!]
       $search: String
       $status: ProjectStatusGQL
+      $todo: ProjectTodoGQL
       $cursor: UlidGQL
     ) {
       projects(
         serverIds: $serverIds
         search: $search
         status: $status
+        todo: $todo
         cursor: $cursor
         perPage: 20
         sort: UPDATED_AT_DESC

@@ -444,7 +444,9 @@
     "deleteTitle": "Delete the account {name}?",
     "deleteText": "Its rights and roles in every server are gone too. This cannot be undone.",
     "deleteOwnTitle": "Delete your account?",
-    "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone."
+    "deleteOwnText": "Your rights and roles in every server are gone too. This cannot be undone.",
+    "filter": "Filter",
+    "registered": "Registered"
   },
   "episode": {
     "add": "Add {unit}",
@@ -466,7 +468,8 @@
     "listCount": "{count} item(s) will be added (max 100)",
     "firstTitle": "Title for item #{n} (optional)",
     "delayCleared": "Delay reason cleared",
-    "releases": "Releases"
+    "releases": "Releases",
+    "manualHint": "Set by hand, so updates from outside do not change it"
   },
   "staff": {
     "edit": "Edit staff",

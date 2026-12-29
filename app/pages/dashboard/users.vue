@@ -1,6 +1,9 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("nav.users") }}</h1>
-  <SearchInput v-model="search" :loading="pending" :label="$t('user.search')" />
+  <div class="flex flex-wrap items-center gap-3">
+    <SearchInput v-model="search" :loading="pending" :label="$t('user.search')" />
+    <FilterButtons v-model="filter" :label="$t('user.filter')" :options="filters" />
+  </div>
   <LoadingBlocks v-if="pending && users.length === 0" :count="6" block="h-16" />
   <ul
     v-if="users.length"
@@ -88,7 +91,21 @@ definePageMeta({ layout: "dashboard" });
 const { t, locale } = useI18n();
 const auth = useAuth();
 
+type UserFilter = "ALL" | "REGISTERED" | "GHOST" | "ADMIN";
+
 const search = ref("");
+const filter = ref<UserFilter>("ALL");
+const counts = ref<Record<UserFilter, number>>();
+const filters = computed(() =>
+  (
+    [
+      ["ALL", t("project.quickFilters.ALL")],
+      ["REGISTERED", t("user.registered")],
+      ["GHOST", t("user.ghost")],
+      ["ADMIN", t("user.admin")],
+    ] as const
+  ).map(([value, text]) => ({ value, text, count: counts.value?.[value] })),
+);
 const {
   rows: users,
   page,
@@ -97,10 +114,24 @@ const {
   pending,
   open,
   reloadWithout,
-} = usePages(
-  async (cursor) =>
-    (await auth.request(UsersQuery, { search: search.value, cursor })).users,
-);
+} = usePages(async (cursor) => {
+  const found = await auth.request(UsersQuery, {
+    search: search.value,
+    registered: { REGISTERED: true, GHOST: false, ALL: null, ADMIN: null }[filter.value],
+    admin: filter.value === "ADMIN" || null,
+    cursor,
+  });
+  const [all, registered] = [found.all.pageInfo.total, found.registered.pageInfo.total];
+
+  counts.value = {
+    ALL: all,
+    REGISTERED: registered,
+    GHOST: all - registered,
+    ADMIN: found.admins.pageInfo.total,
+  };
+
+  return found.users;
+});
 const isEditing = ref(false);
 const name = ref("");
 let editing = "";
@@ -130,6 +161,7 @@ async function remove(id: string) {
 }
 
 watchDebounced(search, () => open(), { debounce: 250 });
+watch(filter, () => open());
 onMounted(() => open());
 useHead({ title: () => t("nav.users") });
 </script>

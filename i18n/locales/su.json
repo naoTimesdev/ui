@@ -444,7 +444,9 @@
     "deleteTitle": "Hapus akun {name}?",
     "deleteText": "Hak aksés jeung tugasna di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun.",
     "deleteOwnTitle": "Hapus akun anjeun?",
-    "deleteOwnText": "Hak aksés jeung tugas anjeun di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun."
+    "deleteOwnText": "Hak aksés jeung tugas anjeun di sadaya peladén milu leungit. Ieu teu bisa dibolaykeun.",
+    "filter": "Saring",
+    "registered": "Kadaptar"
   },
   "episode": {
     "add": "Tambah {unit}",
@@ -466,7 +468,8 @@
     "listCount": "{count} item bakal ditambahkeun (maks 100)",
     "firstTitle": "Judul pikeun item #{n} (opsional)",
     "delayCleared": "Alesan telat dihapus",
-    "releases": "Rilis"
+    "releases": "Rilis",
+    "manualHint": "Disetel sorangan, jadi teu milu robah nalika dianyarkeun ti luar"
   },
   "staff": {
     "edit": "Robah staf",

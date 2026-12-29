@@ -8,6 +8,8 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 
 - 🔑 Masuk dengan Discord, email dan kata sandi, atau kunci sandi (passkey). Akunmu untuk semua peladen
 - 🎬 Tandai posisi dan rilis langsung dari daftar proyek
+- 📌 Saring proyek yang masih menunggu tugasmu, atau yang siap rilis
+- 📅 Tanggal rilis yang diubah manual tidak tertimpa saat diperbarui dari AniList, TMDb, atau VNDB
 - ☑️ Ubah banyak episode atau posisi sekaligus, pengumumannya cukup satu pesan
 - 🎮 Gim, novel visual, film, dan buku punya halaman sendiri tanpa episode
 - 🔗 Judul untuk setiap episode dan tautan untuk setiap rilisan

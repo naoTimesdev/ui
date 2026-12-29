@@ -5,48 +5,23 @@
   <ProjectStats ref="stats" />
   <div class="flex flex-wrap items-center gap-3">
     <SearchInput v-model="search" :loading="pending" :label="$t('project.search')" />
-    <div
-      role="group"
-      :aria-label="$t('project.status')"
-      class="inline-flex rounded-md border bg-muted/60 p-0.5 text-sm"
-    >
-      <button
-        v-for="item in STATUS_FILTERS"
-        :key="item"
-        type="button"
-        :aria-pressed="status === item"
-        class="rounded-sm px-3 py-1.5 font-medium transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-        :class="
-          status === item
-            ? 'bg-card text-foreground shadow-xs'
-            : 'text-muted-foreground hover:text-foreground'
-        "
-        @click="status = item"
-      >
-        {{ $t(`project.statuses.${item}`) }}
-      </button>
-    </div>
-    <div
-      role="group"
-      :aria-label="$t('project.quickFilter')"
-      class="inline-flex rounded-md border bg-muted/60 p-0.5 text-sm"
-    >
-      <button
-        v-for="item in QUICK_FILTERS"
-        :key="item"
-        type="button"
-        :aria-pressed="quickFilter === item"
-        class="rounded-sm px-3 py-1.5 font-medium transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-        :class="
-          quickFilter === item
-            ? 'bg-card text-foreground shadow-xs'
-            : 'text-muted-foreground hover:text-foreground'
-        "
-        @click="quickFilter = item"
-      >
-        {{ $t(`project.quickFilters.${item}`) }}
-      </button>
-    </div>
+    <FilterButtons
+      v-model="status"
+      :label="$t('project.status')"
+      :options="
+        STATUS_FILTERS.map((value) => ({ value, text: $t(`project.statuses.${value}`) }))
+      "
+    />
+    <FilterButtons
+      v-model="quickFilter"
+      :label="$t('project.quickFilter')"
+      :options="
+        QUICK_FILTERS.map((value) => ({
+          value,
+          text: $t(`project.quickFilters.${value}`),
+        }))
+      "
+    />
     <UIButton
       v-if="canAdd"
       :as="NuxtLink"
@@ -87,13 +62,13 @@
     </section>
   </div>
   <div
-    v-else-if="filteredProjects.length"
+    v-else-if="projects.length"
     class="grid gap-4 transition-opacity xl:grid-cols-2"
     :class="{ 'opacity-60': pending }"
     :aria-busy="pending"
   >
     <ProjectCard
-      v-for="project in filteredProjects"
+      v-for="project in projects"
       :key="project.id"
       :project
       :show-server="!servers.active && servers.servers.length !== 1"
@@ -101,7 +76,7 @@
     />
   </div>
   <EmptyState
-    v-if="!pending && filteredProjects.length === 0"
+    v-if="!pending && projects.length === 0"
     :icon="failed ? 'i-lucide-triangle-alert' : 'i-lucide-clapperboard'"
     :text="$t(failed ? 'project.failed' : 'project.none')"
   >
@@ -162,44 +137,37 @@ const failed = ref(false);
 const stats = useTemplateRef<{ load: () => Promise<void> }>("stats");
 let latest = 0;
 
-const filteredProjects = computed(() => {
+/** If a project that was just changed still belongs to the chosen filter, as the API decides it */
+function isWanted(project: ProjectWithCurrent) {
+  const episode = project.progress[0];
+
   if (quickFilter.value === "ALL") {
-    return projects.value;
+    return true;
   }
 
-  return projects.value.filter((project) => {
-    const episode = project.progress[0];
+  if (!episode || episode.finished) {
+    return false;
+  }
 
-    if (!episode || episode.finished) {
-      return false;
-    }
-
-    if (quickFilter.value === "READY") {
-      return (
-        episode.statuses.length > 0 && episode.statuses.every(({ finished }) => finished)
-      );
-    }
-
-    const userId = auth.user?.id;
-
-    if (!userId) {
-      return false;
-    }
-
-    return project.assignees.some(
-      (assignee) =>
-        assignee.user?.id === userId &&
-        episode.statuses.some(
-          (item) => item.role.key === assignee.role.key && !item.finished,
-        ),
+  if (quickFilter.value === "READY") {
+    return (
+      episode.statuses.length > 0 && episode.statuses.every(({ finished }) => finished)
     );
-  });
-});
+  }
+
+  return project.assignees.some(
+    (assignee) =>
+      assignee.user?.id === auth.user?.id &&
+      episode.statuses.some(
+        (item) => item.role.key === assignee.role.key && !item.finished,
+      ),
+  );
+}
 
 const groups = computed(() =>
   PROJECT_STATUSES.map((state) => ({
     status: state,
-    items: filteredProjects.value.filter((project) => project.status === state),
+    items: projects.value.filter((project) => project.status === state),
   })).filter((group) => group.items.length > 0),
 );
 
@@ -214,6 +182,7 @@ async function load(after?: string) {
       serverIds: servers.activeId ? [servers.activeId] : null,
       search: search.value.trim() || null,
       status: status.value === "ALL" ? null : status.value,
+      todo: ({ ALL: null, MINE: "MINE", READY: "RELEASE" } as const)[quickFilter.value],
       cursor: after,
     });
 
@@ -237,7 +206,17 @@ async function load(after?: string) {
 }
 
 function replace(project: ProjectWithCurrent) {
-  projects.value = projects.value.map((old) => (old.id === project.id ? project : old));
+  if (isWanted(project)) {
+    projects.value = projects.value.map((old) => (old.id === project.id ? project : old));
+  } else {
+    projects.value = projects.value.filter(({ id }) => id !== project.id);
+    total.value--;
+
+    if (projects.value.length === 0 && cursor.value) {
+      load();
+    }
+  }
+
   stats.value?.load();
 }
 
@@ -247,7 +226,7 @@ function refresh() {
 }
 
 watchDebounced(search, () => load(), { debounce: 250 });
-watch([() => servers.activeId, status], () => load());
+watch([() => servers.activeId, status, quickFilter], () => load());
 onMounted(load.bind(undefined, undefined));
 
 useHead({ title: () => t("nav.projects") });

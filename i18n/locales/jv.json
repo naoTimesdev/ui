@@ -444,7 +444,9 @@
     "deleteTitle": "Busak akun {name}?",
     "deleteText": "Hak akses lan tugase ing kabeh peladen melu ilang. Iki ora bisa dibatalake.",
     "deleteOwnTitle": "Busak akunmu?",
-    "deleteOwnText": "Hak akses lan tugasmu ing kabeh peladen melu ilang. Iki ora bisa dibatalake."
+    "deleteOwnText": "Hak akses lan tugasmu ing kabeh peladen melu ilang. Iki ora bisa dibatalake.",
+    "filter": "Saring",
+    "registered": "Kadhaftar"
   },
   "episode": {
     "add": "Tambah {unit}",
@@ -466,7 +468,8 @@
     "listCount": "{count} item bakal ditambahake (maks 100)",
     "firstTitle": "Judhul kanggo item #{n} (opsional)",
     "delayCleared": "Alasan telat dibusak",
-    "releases": "Rilis"
+    "releases": "Rilis",
+    "manualHint": "Disetel dhewe, dadi ora melu owah nalika dianyari saka njaba"
   },
   "staff": {
     "edit": "Owahi staf",

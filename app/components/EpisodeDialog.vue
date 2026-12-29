@@ -15,6 +15,7 @@
         v-if="servers.canManage(project)"
         v-model="airs"
         :label="$t(usesAiringWording(project.kind) ? 'episode.airs' : 'episode.releases')"
+        :hint="episode.scheduledManually ? $t('episode.manualHint') : undefined"
         type="datetime-local"
         :required="episode.scheduledAt !== null"
       />

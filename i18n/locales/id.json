@@ -444,7 +444,9 @@
     "deleteTitle": "Hapus akun {name}?",
     "deleteText": "Hak akses dan tugasnya di semua peladen ikut hilang. Ini tidak bisa dibatalkan.",
     "deleteOwnTitle": "Hapus akunmu?",
-    "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan."
+    "deleteOwnText": "Hak akses dan tugasmu di semua peladen ikut hilang. Ini tidak bisa dibatalkan.",
+    "filter": "Saring",
+    "registered": "Terdaftar"
   },
   "episode": {
     "add": "Tambah {unit}",
@@ -466,7 +468,8 @@
     "listCount": "{count} item akan ditambahkan (maks 100)",
     "firstTitle": "Judul untuk item #{n} (opsional)",
     "delayCleared": "Alasan penundaan dihapus",
-    "releases": "Tanggal rilis"
+    "releases": "Tanggal rilis",
+    "manualHint": "Diatur manual, jadi tidak ikut berubah saat diperbarui dari luar"
   },
   "staff": {
     "edit": "Ubah staf",

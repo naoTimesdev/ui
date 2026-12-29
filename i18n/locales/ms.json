@@ -444,7 +444,9 @@
     "deleteTitle": "Padam akaun {name}?",
     "deleteText": "Hak akses dan tugasnya di semua pelayan turut hilang. Ini tidak boleh dibuat asal.",
     "deleteOwnTitle": "Padam akaun anda?",
-    "deleteOwnText": "Hak akses dan tugas anda di semua pelayan turut hilang. Ini tidak boleh dibuat asal."
+    "deleteOwnText": "Hak akses dan tugas anda di semua pelayan turut hilang. Ini tidak boleh dibuat asal.",
+    "filter": "Tapis",
+    "registered": "Berdaftar"
   },
   "episode": {
     "add": "Tambah {unit}",
@@ -466,7 +468,8 @@
     "listCount": "{count} item akan ditambah (maks 100)",
     "firstTitle": "Tajuk untuk item #{n} (pilihan)",
     "delayCleared": "Sebab kelewatan dipadam",
-    "releases": "Tarikh keluar"
+    "releases": "Tarikh keluar",
+    "manualHint": "Ditetapkan sendiri, jadi tidak berubah apabila dikemas kini dari luar"
   },
   "staff": {
     "edit": "Ubah staf",

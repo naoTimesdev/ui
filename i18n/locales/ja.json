@@ -444,7 +444,9 @@
     "deleteTitle": "アカウント「{name}」を削除しますか？",
     "deleteText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。",
     "deleteOwnTitle": "自分のアカウントを削除しますか？",
-    "deleteOwnText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。"
+    "deleteOwnText": "すべてのサーバーでの権限と担当も失われます。この操作は元に戻せません。",
+    "filter": "絞り込み",
+    "registered": "登録済み"
   },
   "episode": {
     "add": "{unit}を追加",
@@ -466,7 +468,8 @@
     "listCount": "{count} 件追加されます（最大100件）",
     "firstTitle": "#{n} のタイトル（任意）",
     "delayCleared": "遅延理由を削除しました",
-    "releases": "公開日時"
+    "releases": "公開日時",
+    "manualHint": "手動で設定した日付なので、外部からの更新では変わりません"
   },
   "staff": {
     "edit": "スタッフを編集",

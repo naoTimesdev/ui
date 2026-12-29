@@ -2517,6 +2517,10 @@ type ProjectProgressGQL {
 	"""
 	scheduledAt: DateTimeGQL
 	"""
+	Someone chose the date, so `syncMetadata` does not change it.
+	"""
+	scheduledManually: Boolean!
+	"""
 	The list of roles and their status for the item.
 	"""
 	statuses: [RoleStatusGQL!]!
@@ -2814,6 +2818,20 @@ enum ProjectStatusGQL {
 	User can't do any changes in the project.
 	"""
 	ARCHIVED
+}
+
+"""
+What still has to be done for the current episode of a project, the first one that is not released
+"""
+enum ProjectTodoGQL {
+	"""
+	You have a role in it that is not done
+	"""
+	MINE
+	"""
+	Every role is done, so it can be released
+	"""
+	RELEASE
 }
 
 """
@@ -3197,6 +3215,10 @@ type QueryRoot {
 		"""
 		status: ProjectStatusGQL,
 		"""
+		Only projects where this still has to be done for the current episode, never archived ones
+		"""
+		todo: ProjectTodoGQL,
+		"""
 		Remove pagination limit, this only works if you're an Admin
 		"""
 		unpaged: Boolean! = false
@@ -3213,6 +3235,14 @@ type QueryRoot {
 		Only users with this text in the name, or with this Discord ID
 		"""
 		search: String,
+		"""
+		Only users who logged in before, or only those who never did
+		"""
+		registered: Boolean,
+		"""
+		Only users who are more than a normal one, or only normal ones
+		"""
+		admin: Boolean,
 		"""
 		The number of users to return, default to 20
 		"""
