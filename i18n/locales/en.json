@@ -207,7 +207,8 @@
     "settings": "Settings",
     "users": "Users",
     "server": "Server",
-    "status": "Server status"
+    "status": "Server status",
+    "events": "Event log"
   },
   "server": {
     "add": "Add server",
@@ -643,6 +644,12 @@
         "FAILED": "Failed, try again later"
       }
     }
+  },
+  "event": {
+    "kind": "Kind of event",
+    "all": "All events",
+    "system": "System",
+    "none": "No events"
   },
   "page": {
     "header": "Pages",

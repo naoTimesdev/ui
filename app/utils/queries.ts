@@ -794,6 +794,64 @@ export const DeleteUserMutation = graphql(`
   }
 `);
 
+// The event log, only for admins
+export const EventLogQuery = graphql(`
+  query EventLog($kind: EventKindGQL, $cursor: UlidGQL) {
+    events {
+      log(kind: $kind, cursor: $cursor, perPage: 10) {
+        nodes {
+          id
+          kind
+          timestamp
+          actor
+          actorUser {
+            username
+          }
+          user {
+            username
+          }
+          project {
+            id
+            title
+          }
+          server {
+            id
+            name
+          }
+          data
+        }
+        pageInfo {
+          total
+          perPage
+          nextCursor
+        }
+      }
+    }
+  }
+`);
+export type LoggedEvent = ResultOf<
+  typeof EventLogQuery
+>["events"]["log"]["nodes"][number];
+export type EventKind = LoggedEvent["kind"];
+export const EVENT_KINDS: EventKind[] = [
+  "USER_CREATED",
+  "USER_UPDATED",
+  "USER_DELETED",
+  "USER_MERGED",
+  "SERVER_CREATED",
+  "SERVER_UPDATED",
+  "SERVER_DELETED",
+  "SERVER_PREMIUM_CHANGED",
+  "PROJECT_CREATED",
+  "PROJECT_CHANGED",
+  "PROJECT_DELETED",
+  "COLLABORATION_CREATED",
+  "COLLABORATION_ACCEPTED",
+  "COLLABORATION_REJECTED",
+  "COLLABORATION_RETRACTED",
+  "COLLABORATION_DELETED",
+];
+
 // Projects
 export const ProjectNamesQuery = graphql(`
   query ProjectNames($serverId: UlidGQL!, $cursor: UlidGQL) {

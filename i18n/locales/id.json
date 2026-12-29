@@ -207,7 +207,8 @@
     "settings": "Pengaturan",
     "users": "Pengguna",
     "server": "Peladen",
-    "status": "Status server"
+    "status": "Status server",
+    "events": "Log kejadian"
   },
   "server": {
     "add": "Tambah peladen",
@@ -643,6 +644,12 @@
         "FAILED": "Gagal, coba lagi nanti"
       }
     }
+  },
+  "event": {
+    "kind": "Jenis kejadian",
+    "all": "Semua kejadian",
+    "system": "Sistem",
+    "none": "Tidak ada kejadian"
   },
   "page": {
     "header": "Halaman",

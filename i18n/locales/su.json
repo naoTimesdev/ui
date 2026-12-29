@@ -207,7 +207,8 @@
     "settings": "Setélan",
     "users": "Pamaké",
     "server": "Peladén",
-    "status": "Status server"
+    "status": "Status server",
+    "events": "Log kajadian"
   },
   "server": {
     "add": "Tambah peladén",
@@ -643,6 +644,12 @@
         "FAILED": "Gagal, cobian deui engké"
       }
     }
+  },
+  "event": {
+    "kind": "Jenis kajadian",
+    "all": "Sadaya kajadian",
+    "system": "Sistem",
+    "none": "Teu aya kajadian"
   },
   "page": {
     "header": "Kaca",

@@ -597,6 +597,59 @@ enum EventKindGQL {
 	COLLABORATION_RETRACTED
 }
 
+type EventLogGQL {
+	"""
+	The event ID
+	"""
+	id: UlidGQL!
+	"""
+	The event kind information
+	"""
+	kind: EventKindGQL!
+	"""
+	The timestamp of the event
+	"""
+	timestamp: DateTimeGQL!
+	"""
+	The ID of who caused the event, `null` for the system/Owner
+	"""
+	actor: String
+	"""
+	Who caused the event, `null` for the system/Owner or a deleted user
+	"""
+	actorUser: UserGQL
+	"""
+	The user that the event is about, `null` if it is about something else or they are deleted
+	"""
+	user: UserGQL
+	"""
+	The project that the event is about, `null` if there is none or it is deleted
+	"""
+	project: ProjectGQL
+	"""
+	The server that the event is about, `null` if there is none or it is deleted
+	"""
+	server: ServerGQL
+	"""
+	Everything that was saved about it, but not the hashes of API keys
+	"""
+	data: JSON!
+}
+
+"""
+A page of the event log
+"""
+type EventLogPaginatedGQL {
+	"""
+	The events, the newest first
+	"""
+	nodes: [EventLogGQL!]!
+	"""
+	The page information
+	"""
+	pageInfo: PageInfoGQL!
+}
+
 """
 An external search query result
 """
@@ -2785,6 +2838,23 @@ This providers multiple queries that can be used to
 get the stored events log for Showtimes API.
 """
 type QueryEventsRoot {
+	"""
+	Events of every kind, the newest first. New posts of RSS feeds are not in here.
+	"""
+	log(
+		"""
+		Only events of this kind
+		"""
+		kind: EventKindGQL,
+		"""
+		The number of events to return, default to 20
+		"""
+		perPage: Int,
+		"""
+		The cursor to start from
+		"""
+		cursor: UlidGQL
+	): EventLogPaginatedGQL!
 	"""
 	The user created event, use `watchUserCreated` to get a real-time stream instead.
 	"""

@@ -207,7 +207,8 @@
     "settings": "Setelan",
     "users": "Panganggo",
     "server": "Peladen",
-    "status": "Status server"
+    "status": "Status server",
+    "events": "Log kedadeyan"
   },
   "server": {
     "add": "Tambah peladen",
@@ -643,6 +644,12 @@
         "FAILED": "Gagal, coba maneh mengko"
       }
     }
+  },
+  "event": {
+    "kind": "Jinis kedadeyan",
+    "all": "Kabeh kedadeyan",
+    "system": "Sistem",
+    "none": "Ora ana kedadeyan"
   },
   "page": {
     "header": "Kaca",

@@ -207,7 +207,8 @@
     "settings": "Tetapan",
     "users": "Pengguna",
     "server": "Pelayan",
-    "status": "Status pelayan"
+    "status": "Status pelayan",
+    "events": "Log peristiwa"
   },
   "server": {
     "add": "Tambah pelayan",
@@ -643,6 +644,12 @@
         "FAILED": "Gagal, cuba lagi nanti"
       }
     }
+  },
+  "event": {
+    "kind": "Jenis peristiwa",
+    "all": "Semua peristiwa",
+    "system": "Sistem",
+    "none": "Tiada peristiwa"
   },
   "page": {
     "header": "Halaman",

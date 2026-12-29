@@ -113,6 +113,13 @@
             </UIDropdownMenuItem>
             <UIDropdownMenuItem
               v-if="auth.user.kind !== 'USER'"
+              @select="navigateTo('/dashboard/events')"
+            >
+              <Icon name="i-lucide-scroll-text" class="size-4" />
+              {{ $t("nav.events") }}
+            </UIDropdownMenuItem>
+            <UIDropdownMenuItem
+              v-if="auth.user.kind !== 'USER'"
               @select="navigateTo('/dashboard/status')"
             >
               <Icon name="i-lucide-activity" class="size-4" />
