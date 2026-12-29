@@ -36,7 +36,7 @@
           />
         </div>
         <div v-else class="mt-1 flex gap-1">
-          <span class="text-lg font-variable variation-weight-light">
+          <span class="text-base font-variable variation-weight-light">
             {{ $t("embed.card.waitRelease", [], { locale: language }) }}
           </span>
         </div>
