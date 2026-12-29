@@ -210,7 +210,10 @@
     "status": "Status server",
     "events": "Log kejadian",
     "tasks": "Tugas",
-    "calendar": "Kalender"
+    "calendar": "Kalender",
+    "jump": "Cari proyek, halaman, dan peladen",
+    "pages": "Halaman",
+    "servers": "Peladen"
   },
   "server": {
     "add": "Tambah peladen",
@@ -254,7 +257,7 @@
     "delay": "Ditunda: {reason}",
     "staff": "Staf",
     "add": "Tambah proyek",
-    "addTo": "Akan ditambahkan ke {server}.",
+    "addTo": "Tambah ke {server}",
     "edit": "Ubah proyek",
     "title": "Judul",
     "poster": "Poster",
@@ -262,8 +265,6 @@
     "delete": "Hapus proyek",
     "deleteTitle": "Hapus {title}?",
     "deleteText": "Episode, staf, dan kolaborasinya ikut terhapus. Ini tidak bisa dibatalkan.",
-    "source": "Sumber",
-    "searchIn": "Cari di {source}",
     "nothingFound": "Tidak ditemukan",
     "startDate": "Mulai tayang",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "Tugasku",
       "READY": "Siap rilis"
     },
-    "startParts": "Jumlah awal {unit}",
     "copySummary": "Salin ringkasan",
-    "releaseDate": "Tanggal rilis"
+    "releaseDate": "Tanggal rilis",
+    "searchTitle": "Judul Inggris, romaji, atau aslinya",
+    "kind": "Jenis",
+    "kinds": {
+      "ANIME": "Anime",
+      "MANGA": "Manga & novel",
+      "MOVIE": "Film",
+      "VISUAL_NOVEL": "Novel visual"
+    },
+    "size": "{n} {unit}",
+    "isKnown": "Sudah ada",
+    "known": "{server} sudah punya proyek ini.",
+    "open": "Buka proyek",
+    "chooseOne": "Pilih satu untuk ditambahkan",
+    "added": "{title} sudah ditambahkan ke {server}",
+    "addAnother": "Tambah lagi"
   },
   "bulk": {
     "done": "Semua selesai",

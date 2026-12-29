@@ -210,7 +210,10 @@
     "status": "サーバーステータス",
     "events": "イベントログ",
     "tasks": "タスク",
-    "calendar": "カレンダー"
+    "calendar": "カレンダー",
+    "jump": "プロジェクト、ページ、サーバーを検索",
+    "pages": "ページ",
+    "servers": "サーバー"
   },
   "server": {
     "add": "サーバーを追加",
@@ -254,7 +257,7 @@
     "delay": "延期：{reason}",
     "staff": "スタッフ",
     "add": "プロジェクトを追加",
-    "addTo": "{server} に追加されます。",
+    "addTo": "{server} に追加",
     "edit": "プロジェクトを編集",
     "title": "タイトル",
     "poster": "ポスター",
@@ -262,8 +265,6 @@
     "delete": "プロジェクトを削除",
     "deleteTitle": "「{title}」を削除しますか？",
     "deleteText": "エピソード、スタッフ、共同制作も削除されます。この操作は元に戻せません。",
-    "source": "情報元",
-    "searchIn": "{source} で検索",
     "nothingFound": "見つかりません",
     "startDate": "放送開始日",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "自分の担当",
       "READY": "公開準備完了"
     },
-    "startParts": "開始時の{unit}数",
     "copySummary": "要約をコピー",
-    "releaseDate": "公開日"
+    "releaseDate": "公開日",
+    "searchTitle": "英語、ローマ字、または原題",
+    "kind": "種類",
+    "kinds": {
+      "ANIME": "アニメ",
+      "MANGA": "漫画・小説",
+      "MOVIE": "映画",
+      "VISUAL_NOVEL": "ビジュアルノベル"
+    },
+    "size": "全{n}{unit}",
+    "isKnown": "追加済み",
+    "known": "{server} にはすでにあります。",
+    "open": "プロジェクトを開く",
+    "chooseOne": "追加するものを選んでください",
+    "added": "{title} を {server} に追加しました",
+    "addAnother": "続けて追加"
   },
   "bulk": {
     "done": "すべて完了",

@@ -1212,6 +1212,11 @@ const Media = graphql(`
   fragment Media on ExternalSearch {
     id
     title
+    titles {
+      native
+      romanized
+    }
+    source
     format
     totalCount
     image
@@ -1224,6 +1229,48 @@ const Media = graphql(`
   }
 `);
 export type FoundMedia = ResultOf<typeof Media>;
+/** The projects that a server has already of these */
+export const KnownProjectsQuery = graphql(`
+  query KnownProjects($server: UlidGQL!, $integrations: [IntegrationFilterGQL!]!) {
+    projects(serverIds: [$server], integrations: $integrations, perPage: 100) {
+      nodes {
+        id
+        integrations {
+          id
+          kind
+        }
+      }
+    }
+  }
+`);
+/** What a new project starts with, and who can get a role in it */
+export const NewStaffQuery = graphql(
+  `
+    query NewStaff($server: UlidGQL!, $locale: String!) {
+      search {
+        defaultRoles(locale: $locale) {
+          kind
+          roles {
+            key
+            name
+            translations {
+              locale
+              name
+            }
+          }
+        }
+      }
+      servers(ids: [$server]) {
+        nodes {
+          people {
+            ...Person
+          }
+        }
+      }
+    }
+  `,
+  [Person],
+);
 export const SearchSourcesQuery = graphql(`
   query SearchSources {
     search {

@@ -210,7 +210,10 @@
     "status": "Status server",
     "events": "Log kedadeyan",
     "tasks": "Tugas",
-    "calendar": "Kalender"
+    "calendar": "Kalender",
+    "jump": "Goleki proyek, kaca, lan peladen",
+    "pages": "Kaca",
+    "servers": "Peladen"
   },
   "server": {
     "add": "Tambah peladen",
@@ -254,7 +257,7 @@
     "delay": "Ditundha: {reason}",
     "staff": "Staf",
     "add": "Tambah proyek",
-    "addTo": "Bakal ditambahake menyang {server}.",
+    "addTo": "Tambah menyang {server}",
     "edit": "Owahi proyek",
     "title": "Judhul",
     "poster": "Poster",
@@ -262,8 +265,6 @@
     "delete": "Busak proyek",
     "deleteTitle": "Busak {title}?",
     "deleteText": "Episode, staf, lan kolaborasine melu kabusak. Iki ora bisa dibatalake.",
-    "source": "Sumber",
-    "searchIn": "Goleki ing {source}",
     "nothingFound": "Ora ditemokake",
     "startDate": "Wiwit tayang",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "Tugasku",
       "READY": "Siap rilis"
     },
-    "startParts": "Jumlah wiwitan {unit}",
     "copySummary": "Salin ringkesan",
-    "releaseDate": "Tanggal rilis"
+    "releaseDate": "Tanggal rilis",
+    "searchTitle": "Judhul Inggris, romaji, utawa asline",
+    "kind": "Jinis",
+    "kinds": {
+      "ANIME": "Anime",
+      "MANGA": "Manga & novel",
+      "MOVIE": "Film",
+      "VISUAL_NOVEL": "Novel visual"
+    },
+    "size": "{n} {unit}",
+    "isKnown": "Wis ana",
+    "known": "{server} wis duwe proyek iki.",
+    "open": "Bukak proyek",
+    "chooseOne": "Pilih siji kanggo ditambahake",
+    "added": "{title} wis ditambahake menyang {server}",
+    "addAnother": "Tambah maneh"
   },
   "bulk": {
     "done": "Kabeh rampung",

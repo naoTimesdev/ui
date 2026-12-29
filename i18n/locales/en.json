@@ -210,7 +210,10 @@
     "status": "Server status",
     "events": "Event log",
     "tasks": "Tasks",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "jump": "Search projects, pages and servers",
+    "pages": "Pages",
+    "servers": "Servers"
   },
   "server": {
     "add": "Add server",
@@ -254,7 +257,7 @@
     "delay": "Delayed: {reason}",
     "staff": "Staff",
     "add": "Add project",
-    "addTo": "This will be added to {server}.",
+    "addTo": "Add to {server}",
     "edit": "Edit project",
     "title": "Title",
     "poster": "Poster",
@@ -262,8 +265,6 @@
     "delete": "Delete project",
     "deleteTitle": "Delete {title}?",
     "deleteText": "Its episodes, staff and collaboration are deleted too. This cannot be undone.",
-    "source": "Source",
-    "searchIn": "Search on {source}",
     "nothingFound": "Nothing found",
     "startDate": "First aired",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "My tasks",
       "READY": "Ready to release"
     },
-    "startParts": "Starting number of {unit}s",
     "copySummary": "Copy summary",
-    "releaseDate": "Release date"
+    "releaseDate": "Release date",
+    "searchTitle": "Title in English, romaji or the original",
+    "kind": "Kind",
+    "kinds": {
+      "ANIME": "Anime",
+      "MANGA": "Manga & novel",
+      "MOVIE": "Movie",
+      "VISUAL_NOVEL": "Visual novel"
+    },
+    "size": "{n} {unit}s",
+    "isKnown": "Already added",
+    "known": "{server} already has this one.",
+    "open": "Open project",
+    "chooseOne": "Choose one to add it",
+    "added": "{title} was added to {server}",
+    "addAnother": "Add another"
   },
   "bulk": {
     "done": "All done",

@@ -210,7 +210,10 @@
     "status": "ستاتوس ڤلاين",
     "events": "لوݢ ڤريستيوا",
     "tasks": "توݢسن",
-    "calendar": "کليندر"
+    "calendar": "کليندر",
+    "jump": "چاري ڤروجيک، هلامن دان ڤلاين",
+    "pages": "هلامن",
+    "servers": "ڤلاين"
   },
   "server": {
     "add": "تمبه ڤلاين",
@@ -254,7 +257,7 @@
     "delay": "دتڠݢوهکن: {reason}",
     "staff": "ستاف",
     "add": "تمبه ڤروجيک",
-    "addTo": "اکن دتمبه ک {server}.",
+    "addTo": "تمبه ک {server}",
     "edit": "اوبه ڤروجيک",
     "title": "تاجوق",
     "poster": "ڤوستر",
@@ -262,8 +265,6 @@
     "delete": "ڤادم ڤروجيک",
     "deleteTitle": "ڤادم {title}؟",
     "deleteText": "ايڤيسود، ستاف دان کرجاسامڽ توروت دڤادم. اين تيدق بوليه دبوات اصل.",
-    "source": "سومبر",
-    "searchIn": "چاري د {source}",
     "nothingFound": "تيدق دتموءي",
     "startDate": "مولا تايڠ",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "توݢس ساي",
       "READY": "سديا سيار"
     },
-    "startParts": "بيلڠن ڤرمولاءن {unit}",
     "copySummary": "سالين ريڠکسن",
-    "releaseDate": "تاريخ کلوار"
+    "releaseDate": "تاريخ کلوار",
+    "searchTitle": "تاجوق ايڠڬريس، روماجي اتاو اصل",
+    "kind": "جنيس",
+    "kinds": {
+      "ANIME": "انيمي",
+      "MANGA": "مڠا & نوۏيل",
+      "MOVIE": "فيلم",
+      "VISUAL_NOVEL": "نوۏيل ۏيسوال"
+    },
+    "size": "{n} {unit}",
+    "isKnown": "سوده اد",
+    "known": "{server} سوده اد ڤروجيک اين.",
+    "open": "بوک ڤروجيک",
+    "chooseOne": "ڤيليه ساتو اونتوق دتمبه",
+    "added": "{title} سوده دتمبه ک {server}",
+    "addAnother": "تمبه لاݢي"
   },
   "bulk": {
     "done": "سموا سلساي",

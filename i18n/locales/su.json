@@ -210,7 +210,10 @@
     "status": "Status server",
     "events": "Log kajadian",
     "tasks": "Tugas",
-    "calendar": "Kalénder"
+    "calendar": "Kalénder",
+    "jump": "Téangan proyék, kaca, jeung peladén",
+    "pages": "Kaca",
+    "servers": "Peladén"
   },
   "server": {
     "add": "Tambah peladén",
@@ -254,7 +257,7 @@
     "delay": "Ditunda: {reason}",
     "staff": "Staf",
     "add": "Tambah proyék",
-    "addTo": "Bakal ditambahkeun ka {server}.",
+    "addTo": "Tambah ka {server}",
     "edit": "Robah proyék",
     "title": "Judul",
     "poster": "Poster",
@@ -262,8 +265,6 @@
     "delete": "Hapus proyék",
     "deleteTitle": "Hapus {title}?",
     "deleteText": "Episode, staf, jeung kolaborasina milu dihapus. Ieu teu bisa dibolaykeun.",
-    "source": "Sumber",
-    "searchIn": "Téangan di {source}",
     "nothingFound": "Teu kapanggih",
     "startDate": "Mimiti tayang",
     "types": {
@@ -303,9 +304,23 @@
       "MINE": "Tugas kuring",
       "READY": "Siap rilis"
     },
-    "startParts": "Jumlah awal {unit}",
     "copySummary": "Salin ringkesan",
-    "releaseDate": "Tanggal rilis"
+    "releaseDate": "Tanggal rilis",
+    "searchTitle": "Judul Inggris, romaji, atawa aslina",
+    "kind": "Jenis",
+    "kinds": {
+      "ANIME": "Anime",
+      "MANGA": "Manga & novel",
+      "MOVIE": "Pilem",
+      "VISUAL_NOVEL": "Novel visual"
+    },
+    "size": "{n} {unit}",
+    "isKnown": "Geus aya",
+    "known": "{server} geus boga proyék ieu.",
+    "open": "Buka proyék",
+    "chooseOne": "Pilih hiji pikeun ditambahkeun",
+    "added": "{title} geus ditambahkeun ka {server}",
+    "addAnother": "Tambah deui"
   },
   "bulk": {
     "done": "Sadayana réngsé",

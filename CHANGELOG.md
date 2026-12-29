@@ -11,6 +11,8 @@ Situs, API, dan basis datanya dibuat ulang dari awal.
 - 📌 Saring proyek yang masih menunggu tugasmu, atau yang siap rilis
 - 📅 Tanggal rilis yang diubah manual tidak tertimpa saat diperbarui dari AniList, TMDb, atau VNDB
 - ⏩ Geser tanggal satu episode bersama semua episode setelahnya, atau hapus tanggalnya
+- ➕ Tambah proyek dalam satu halaman: cari judulnya, lalu atur jumlah episode, tanggal, dan stafnya sekaligus
+- 🔎 Tekan Ctrl+K (atau ⌘K) untuk langsung membuka proyek, halaman, atau peladen mana pun
 - 🧑‍🤝‍🧑 Salin staf dari proyek lain
 - 🙋 Pilih orang lain untuk mengerjakan satu episode saja
 - ✅ Halaman tugas: semua yang masih menunggumu di setiap peladen, yang siap rilis, dan yang macet

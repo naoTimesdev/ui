@@ -807,7 +807,7 @@ The preferred title to use for the external search
 """
 enum ExternalSearchTitlePrefer {
 	"""
-	Use the english title
+	Use the english title, then the romanized one, then the native one
 	"""
 	ENGLISH
 	"""
@@ -2262,7 +2262,8 @@ input ProjectCreateMetadataInputGQL {
 	"""
 	Override total item count (episodes, chapters, volumes, etc.)
 	
-	The data will be extrapolated automatically
+	Without it, there are as many as the source says. The rest of a series comes out weekly, and of anything else it
+	has no date
 	"""
 	totalCount: Int
 	"""
@@ -3320,6 +3321,10 @@ type QueryRoot {
 		Only projects where this user has a role
 		"""
 		staff: UlidGQL,
+		"""
+		Only projects with one of these integrations, like an ID on Anilist
+		"""
+		integrations: [IntegrationFilterGQL!],
 		"""
 		Remove pagination limit, this only works if you're an Admin
 		"""

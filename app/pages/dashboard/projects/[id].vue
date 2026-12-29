@@ -157,12 +157,7 @@
                 {{ $t("episode.add", { unit: unitInText }) }}
               </UIButton>
             </AddEpisodesDialog>
-            <StaffDialog
-              v-if="single"
-              v-model:open="isStaffing"
-              :project
-              @change="project = $event"
-            >
+            <StaffDialog v-if="single" :project @change="project = $event">
               <UIButton icon="users" size="sm" variant="outline">{{
                 $t("staff.edit")
               }}</UIButton>
@@ -252,7 +247,6 @@
         <template #actions>
           <StaffDialog
             v-if="servers.canManage(project)"
-            v-model:open="isStaffing"
             :project
             @change="project = $event"
           >
@@ -513,7 +507,6 @@ function releaseOne(episode: Episode) {
 }
 
 const isEditing = ref(false);
-const isStaffing = ref(false);
 const editing = shallowRef<Episode>();
 const isBusy = ref(false);
 const isReleasing = ref(false);
@@ -556,14 +549,6 @@ async function remove() {
   await navigateTo("/dashboard");
 }
 
-onMounted(async () => {
-  await load();
-
-  // The next step after adding a project
-  if ("staff" in route.query) {
-    isStaffing.value = true;
-    await navigateTo({ query: {} }, { replace: true });
-  }
-});
+onMounted(load);
 useHead({ title: () => project.value?.title });
 </script>
