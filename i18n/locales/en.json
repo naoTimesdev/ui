@@ -674,6 +674,9 @@
       "PROJECT_CREATED": "Project added",
       "PROJECT_CHANGED": "Project changed",
       "PROJECT_DELETED": "Project deleted",
+      "FEED_CREATED": "RSS feed added",
+      "FEED_UPDATED": "RSS feed changed",
+      "FEED_DELETED": "RSS feed removed",
       "COLLABORATION_CREATED": "Collaboration invite sent",
       "COLLABORATION_ACCEPTED": "Collaboration accepted",
       "COLLABORATION_REJECTED": "Collaboration declined",
@@ -694,10 +697,16 @@
       "progress_removed": "Episode removed",
       "progress_rescheduled": "Release date changed",
       "progress_delay_changed": "Delay changed",
-      "progress_renamed": "Episode renamed"
+      "progress_renamed": "Episode renamed",
+      "role_translated": "Role translations changed",
+      "roles_reordered": "Roles reordered",
+      "progress_link_changed": "Release link changed"
     },
     "bot": "naoTimes bot",
-    "viaBot": "{name} via the bot"
+    "viaBot": "{name} via the bot",
+    "order": "Order",
+    "yes": "Yes",
+    "no": "No"
   },
   "page": {
     "header": "Pages",

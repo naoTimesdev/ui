@@ -674,6 +674,9 @@
       "PROJECT_CREATED": "Proyek ditambah",
       "PROJECT_CHANGED": "Proyek diowahi",
       "PROJECT_DELETED": "Proyek dibusak",
+      "FEED_CREATED": "Umpan RSS ditambah",
+      "FEED_UPDATED": "Umpan RSS diowahi",
+      "FEED_DELETED": "Umpan RSS dibusak",
       "COLLABORATION_CREATED": "Undhangan kolaborasi dikirim",
       "COLLABORATION_ACCEPTED": "Kolaborasi ditampa",
       "COLLABORATION_REJECTED": "Kolaborasi ditolak",
@@ -694,10 +697,16 @@
       "progress_removed": "Episode dibusak",
       "progress_rescheduled": "Tanggal rilis diowahi",
       "progress_delay_changed": "Tundhan diowahi",
-      "progress_renamed": "Jeneng episode diowahi"
+      "progress_renamed": "Jeneng episode diowahi",
+      "role_translated": "Terjemahan posisi diowahi",
+      "roles_reordered": "Urutan posisi diowahi",
+      "progress_link_changed": "Pranala rilis diowahi"
     },
     "bot": "Bot naoTimes",
-    "viaBot": "{name} liwat bot"
+    "viaBot": "{name} liwat bot",
+    "order": "Urutan",
+    "yes": "Iya",
+    "no": "Ora"
   },
   "page": {
     "header": "Kaca",

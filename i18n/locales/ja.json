@@ -674,6 +674,9 @@
       "PROJECT_CREATED": "プロジェクトを追加",
       "PROJECT_CHANGED": "プロジェクトを変更",
       "PROJECT_DELETED": "プロジェクトを削除",
+      "FEED_CREATED": "RSSフィードを追加",
+      "FEED_UPDATED": "RSSフィードを変更",
+      "FEED_DELETED": "RSSフィードを削除",
       "COLLABORATION_CREATED": "共同制作に招待",
       "COLLABORATION_ACCEPTED": "共同制作を承認",
       "COLLABORATION_REJECTED": "共同制作を辞退",
@@ -694,10 +697,16 @@
       "progress_removed": "エピソードを削除",
       "progress_rescheduled": "公開日を変更",
       "progress_delay_changed": "遅延を変更",
-      "progress_renamed": "エピソード名を変更"
+      "progress_renamed": "エピソード名を変更",
+      "role_translated": "役割の翻訳を変更",
+      "roles_reordered": "役割の順番を変更",
+      "progress_link_changed": "リリースのリンクを変更"
     },
     "bot": "naoTimes ボット",
-    "viaBot": "{name}（ボット経由）"
+    "viaBot": "{name}（ボット経由）",
+    "order": "順番",
+    "yes": "はい",
+    "no": "いいえ"
   },
   "page": {
     "header": "ページ",

@@ -674,6 +674,9 @@
       "PROJECT_CREATED": "Projek ditambah",
       "PROJECT_CHANGED": "Projek diubah",
       "PROJECT_DELETED": "Projek dipadam",
+      "FEED_CREATED": "Suapan RSS ditambah",
+      "FEED_UPDATED": "Suapan RSS diubah",
+      "FEED_DELETED": "Suapan RSS dipadam",
       "COLLABORATION_CREATED": "Jemputan kolaborasi dihantar",
       "COLLABORATION_ACCEPTED": "Kolaborasi diterima",
       "COLLABORATION_REJECTED": "Kolaborasi ditolak",
@@ -694,10 +697,16 @@
       "progress_removed": "Episod dipadam",
       "progress_rescheduled": "Tarikh keluaran diubah",
       "progress_delay_changed": "Kelewatan diubah",
-      "progress_renamed": "Nama episod diubah"
+      "progress_renamed": "Nama episod diubah",
+      "role_translated": "Terjemahan peranan diubah",
+      "roles_reordered": "Susunan peranan diubah",
+      "progress_link_changed": "Pautan keluaran diubah"
     },
     "bot": "Bot naoTimes",
-    "viaBot": "{name} melalui bot"
+    "viaBot": "{name} melalui bot",
+    "order": "Susunan",
+    "yes": "Ya",
+    "no": "Tidak"
   },
   "page": {
     "header": "Halaman",

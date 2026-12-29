@@ -76,14 +76,14 @@ const { event, everything } = defineProps<{
   everything?: boolean;
 }>();
 
-const { t, te, locale } = useI18n();
+const { t, te, locale, locales } = useI18n();
 
 const data = computed(() => event.data as Record<string, unknown>);
 const changes = computed(() => eventChanges(data.value));
 const hasMore = computed(() => everything || changes.value.length > 0 || !!event.project);
 
 const title = computed(() => {
-  const { type, number, role, finished, released, added_seconds } = data.value;
+  const { type, number, key, role = key, finished, released, added_seconds } = data.value;
   const item = number === undefined ? "" : `#${String(number)}`;
 
   if (type === "progress_role_changed") {
@@ -106,10 +106,12 @@ const title = computed(() => {
   return [name, role, item].filter(Boolean).join(" · ");
 });
 
+const isFeed = event.kind.startsWith("FEED_");
+
 /** What it is about. Something that is deleted only has what was saved about it */
 const subject = computed(() => {
-  const { title: project, name, username, id } = data.value;
-  const about = event.project?.title ?? project;
+  const { title: project, name, username, url, id } = data.value;
+  const about = event.project?.title ?? project ?? (isFeed ? url : undefined);
 
   return about && event.server && everything
     ? `${String(about)} · ${event.server.name}`
@@ -145,12 +147,20 @@ const FIELDS: Record<string, string> = {
   scheduled_at: "project.releaseDate",
   reason: "episode.delay",
   url: "progress.releaseUrl",
-  key: "staff.key",
   name: "server.name",
+  translations: "staff.translations",
+  order: "event.order",
+  enabled: "rss.enabled",
+  message: "rss.message",
+  embed: "rss.embed",
 };
 
 const fieldName = (field: string) =>
-  FIELDS[field] ? t(FIELDS[field]) : field.replaceAll("_", " ");
+  isFeed && field === "url"
+    ? t("rss.address")
+    : FIELDS[field]
+      ? t(FIELDS[field])
+      : field.replaceAll("_", " ");
 
 /** The API hides who is not in the server */
 const personName = (id: unknown) =>
@@ -186,7 +196,15 @@ function text(field: string, value: unknown): string {
         unitDisplay: "long",
         maximumFractionDigits: 1,
       }).format(Number(value) / 86_400);
+    case "translations": {
+      const language = locales.value.find(({ code }) => code === item.locale);
+
+      return `${language?.name ?? String(item.locale)}: ${String(item.name)}`;
+    }
+    case "enabled":
+      return t(value ? "event.yes" : "event.no");
     case "avatar":
+    case "embed":
     case "poster":
       return t("event.changed");
     case "api_key":

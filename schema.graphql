@@ -576,6 +576,18 @@ enum EventKindGQL {
 	"""
 	PROJECT_DELETED
 	"""
+	Someone added an RSS feed
+	"""
+	FEED_CREATED
+	"""
+	The settings of an RSS feed changed, or it failed too often and is off now
+	"""
+	FEED_UPDATED
+	"""
+	Someone removed an RSS feed
+	"""
+	FEED_DELETED
+	"""
 	Collaboration created event
 	"""
 	COLLABORATION_CREATED
@@ -1911,6 +1923,24 @@ type ProgressDelayChangedGQL {
 }
 
 """
+A progress item that was released already can be found somewhere else
+"""
+type ProgressLinkChangedGQL {
+	"""
+	The item number
+	"""
+	number: Int!
+	"""
+	Where it was before
+	"""
+	oldUrl: String
+	"""
+	Where it is now
+	"""
+	newUrl: String
+}
+
+"""
 A progress item is released, or not anymore
 """
 type ProgressReleaseChangedGQL {
@@ -2049,7 +2079,7 @@ input ProjectAssigneeUpdateInputGQL {
 """
 What changed in a project
 """
-union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectStaffChangedGQL | ProgressAddedGQL | ProgressRemovedGQL | ProgressRescheduledGQL | ProgressDelayChangedGQL | ProgressRenamedGQL | ProgressRoleChangedGQL | ProgressReleaseChangedGQL
+union ProjectChangeGQL = ProjectRenamedGQL | ProjectAliasesChangedGQL | ProjectIntegrationsChangedGQL | ProjectPosterChangedGQL | ProjectStatusChangedGQL | ProjectRoleAddedGQL | ProjectRoleRemovedGQL | ProjectRoleRenamedGQL | ProjectRoleTranslatedGQL | ProjectRolesReorderedGQL | ProjectStaffChangedGQL | ProgressAddedGQL | ProgressRemovedGQL | ProgressRescheduledGQL | ProgressDelayChangedGQL | ProgressRenamedGQL | ProgressRoleChangedGQL | ProgressReleaseChangedGQL | ProgressLinkChangedGQL
 
 type ProjectChangedEventDataGQL {
 	"""
@@ -2617,6 +2647,10 @@ type ProjectRoleRemovedGQL {
 	The role name
 	"""
 	name: String!
+	"""
+	Who had the role, `null` for nobody, a deleted user or older events
+	"""
+	user: UserGQL
 }
 
 """
@@ -2635,6 +2669,24 @@ type ProjectRoleRenamedGQL {
 	The name now
 	"""
 	newName: String!
+}
+
+"""
+A role has other names in some languages
+"""
+type ProjectRoleTranslatedGQL {
+	"""
+	The role key
+	"""
+	role: String!
+	"""
+	The names before
+	"""
+	oldTranslations: [RoleTranslationGQL!]!
+	"""
+	The names now
+	"""
+	newTranslations: [RoleTranslationGQL!]!
 }
 
 """
@@ -2667,6 +2719,20 @@ input ProjectRoleUpdateInputGQL {
 	The action to perform for this role
 	"""
 	action: ProjectRoleUpdateAction!
+}
+
+"""
+The roles are in another order
+"""
+type ProjectRolesReorderedGQL {
+	"""
+	The role keys in the order before, without added or removed roles
+	"""
+	oldOrder: [String!]!
+	"""
+	The role keys in the order now, without added or removed roles
+	"""
+	newOrder: [String!]!
 }
 
 """

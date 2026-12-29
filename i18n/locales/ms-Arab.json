@@ -674,6 +674,9 @@
       "PROJECT_CREATED": "ڤروجيک دتمبه",
       "PROJECT_CHANGED": "ڤروجيک دأوبه",
       "PROJECT_DELETED": "ڤروجيک دڤادم",
+      "FEED_CREATED": "سواڤن RSS دتمبه",
+      "FEED_UPDATED": "سواڤن RSS دأوبه",
+      "FEED_DELETED": "سواڤن RSS دڤادم",
       "COLLABORATION_CREATED": "جمڤوتن کولابوراسي دهنتر",
       "COLLABORATION_ACCEPTED": "کولابوراسي دتريما",
       "COLLABORATION_REJECTED": "کولابوراسي دتولق",
@@ -694,10 +697,16 @@
       "progress_removed": "ايڤيسود دڤادم",
       "progress_rescheduled": "تاريخ کلوارن دأوبه",
       "progress_delay_changed": "کليواتن دأوبه",
-      "progress_renamed": "نام ايڤيسود دأوبه"
+      "progress_renamed": "نام ايڤيسود دأوبه",
+      "role_translated": "ترجمهن ڤرانن دأوبه",
+      "roles_reordered": "سوسونن ڤرانن دأوبه",
+      "progress_link_changed": "ڤاوتن کلوارن دأوبه"
     },
     "bot": "بوت naoTimes",
-    "viaBot": "{name} ملالوءي بوت"
+    "viaBot": "{name} ملالوءي بوت",
+    "order": "سوسونن",
+    "yes": "يا",
+    "no": "تيدق"
   },
   "page": {
     "header": "هلامن",

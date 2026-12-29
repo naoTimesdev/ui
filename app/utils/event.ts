@@ -16,6 +16,7 @@ const HIDDEN = new Set([
   "silent",
   "number",
   "role",
+  "key",
   "finished",
   "released",
   "title",
@@ -56,10 +57,21 @@ export function eventChanges(data: Record<string, unknown>): EventChange[] {
     if (key.startsWith("new_")) {
       const field = key.slice("new_".length);
 
-      changes.push(compare(field, rest[`old_${field}`], value));
+      const previous = rest[`old_${field}`];
+
+      // The same items, so comparing them one by one would not find anything
+      changes.push(
+        field === "order"
+          ? {
+              field,
+              before: [list(previous).join(", ")],
+              after: [list(value).join(", ")],
+            }
+          : compare(field, previous, value),
+      );
     } else if (!key.startsWith("old_") && !HIDDEN.has(key)) {
-      // The name of a server is in the title, the one of a new role is not
-      if (key !== "name" || rest.type) {
+      // The name of a server and the address of a feed are in the title already
+      if ((key !== "name" && key !== "url") || rest.type) {
         changes.push({ field: key, after: list(value) });
       }
     }

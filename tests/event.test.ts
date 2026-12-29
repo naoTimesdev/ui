@@ -26,6 +26,17 @@ test("only what changed in a list is shown", () => {
   );
 });
 
+test("another order is one change", () => {
+  assert.deepEqual(
+    eventChanges({
+      type: "roles_reordered",
+      old_order: ["TL", "TM"],
+      new_order: ["TM", "TL"],
+    }),
+    [{ field: "order", before: ["TL, TM"], after: ["TM, TL"] }],
+  );
+});
+
 test("something can be new, gone or replaced", () => {
   assert.deepEqual(reason(null, "late"), [
     { field: "reason", before: [], after: ["late"] },
@@ -41,7 +52,6 @@ test("something can be new, gone or replaced", () => {
 test("the rest is only told, without what the title says already", () => {
   assert.deepEqual(eventChanges({ id: "x", name: "A server" }), []);
   assert.deepEqual(eventChanges({ type: "role_added", key: "TS", name: "Typesetter" }), [
-    { field: "key", after: ["TS"] },
     { field: "name", after: ["Typesetter"] },
   ]);
   assert.deepEqual(
