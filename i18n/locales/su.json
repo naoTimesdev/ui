@@ -643,5 +643,11 @@
         "FAILED": "Gagal, cobian deui engké"
       }
     }
+  },
+  "page": {
+    "header": "Kaca",
+    "previous": "Kaca saméméhna",
+    "next": "Kaca salajengna",
+    "current": "Kaca {n} ti {count}"
   }
 }

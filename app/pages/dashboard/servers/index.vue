@@ -44,17 +44,7 @@
     icon="i-lucide-search"
     :text="$t('project.nothingFound')"
   />
-  <UIButton
-    :icon="pending ? 'loader-circle' : 'chevron-down'"
-    v-if="cursor"
-    variant="outline"
-    class="self-center"
-    :class="{ '[&_svg]:motion-safe:animate-spin': pending }"
-    :disabled="pending"
-    @click="load(cursor)"
-  >
-    {{ $t("project.more", { n: total - found.length }) }}
-  </UIButton>
+  <PageButtons :page :count :has-next="hasNext" :pending @open="open" />
 
   <UIDialog
     v-model:open="isChoosing"
@@ -97,49 +87,28 @@ definePageMeta({ layout: "dashboard" });
 
 const { t, locale } = useI18n();
 const auth = useAuth();
-const { tell, fail } = useNotice();
+const { tell } = useNotice();
 
 const search = ref("");
-const found = shallowRef<ListedServer[]>([]);
-const total = ref(0);
-const cursor = ref<string | null>(null);
-const pending = ref(true);
+const {
+  rows: found,
+  page,
+  count,
+  hasNext,
+  pending,
+  open,
+} = usePages(
+  async (cursor) =>
+    (await auth.request(ListServersQuery, { search: search.value, cursor })).servers,
+);
 const isChoosing = ref(false);
 const chosen = shallowRef<ListedServer>();
 const days = ref("30");
 const isSure = ref(false);
-let latest = 0;
 
 const premium = computed(() => chosen.value?.premiums[0]);
 const day = (date: string) =>
   new Date(date).toLocaleDateString(locale.value, { dateStyle: "long" });
-
-/** Load the first page, or the one after `after` */
-async function load(after?: string) {
-  const current = ++latest;
-
-  pending.value = true;
-
-  try {
-    const { servers: page } = await auth.request(ListServersQuery, {
-      search: search.value,
-      cursor: after,
-    });
-
-    // Typing on makes older answers useless
-    if (current === latest) {
-      found.value = after ? [...found.value, ...page.nodes] : page.nodes;
-      total.value = page.pageInfo.total;
-      cursor.value = page.pageInfo.nextCursor;
-    }
-  } catch (error) {
-    fail(error);
-  } finally {
-    if (current === latest) {
-      pending.value = false;
-    }
-  }
-}
 
 function choose(server: ListedServer) {
   chosen.value = server;
@@ -179,7 +148,7 @@ const end = useSubmit(async () => {
   }
 });
 
-watchDebounced(search, () => load(), { debounce: 250 });
-onMounted(() => load());
+watchDebounced(search, () => open(), { debounce: 250 });
+onMounted(() => open());
 useHead({ title: () => t("nav.allServers") });
 </script>

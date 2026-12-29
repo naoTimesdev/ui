@@ -711,7 +711,7 @@ export type RoleDurationEstimate = NonNullable<
 // All servers, only for admins
 export const ListServersQuery = graphql(`
   query ListServers($search: String, $cursor: UlidGQL) {
-    servers(search: $search, cursor: $cursor, perPage: 50, sort: NAME_ASC) {
+    servers(search: $search, cursor: $cursor, perPage: 10, sort: NAME_ASC) {
       nodes {
         id
         name
@@ -730,6 +730,7 @@ export const ListServersQuery = graphql(`
       }
       pageInfo {
         total
+        perPage
         nextCursor
       }
     }
@@ -755,7 +756,7 @@ export const EndPremiumMutation = graphql(`
 // Users, only for admins
 export const UsersQuery = graphql(`
   query Users($search: String, $cursor: UlidGQL) {
-    users(search: $search, cursor: $cursor, perPage: 50, sort: NAME_ASC) {
+    users(search: $search, cursor: $cursor, perPage: 10, sort: NAME_ASC) {
       nodes {
         id
         username
@@ -771,6 +772,7 @@ export const UsersQuery = graphql(`
       }
       pageInfo {
         total
+        perPage
         nextCursor
       }
     }

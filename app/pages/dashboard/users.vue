@@ -1,8 +1,13 @@
 <template>
   <h1 class="text-xl font-semibold">{{ $t("nav.users") }}</h1>
-  <SearchInput v-model="search" :label="$t('user.search')" />
+  <SearchInput v-model="search" :loading="pending" :label="$t('user.search')" />
   <LoadingBlocks v-if="pending && users.length === 0" :count="6" block="h-16" />
-  <ul v-if="users.length" class="divide-y rounded-lg border bg-card" :aria-busy="pending">
+  <ul
+    v-if="users.length"
+    class="divide-y rounded-lg border bg-card transition-opacity"
+    :class="{ 'opacity-60': pending }"
+    :aria-busy="pending"
+  >
     <li
       v-for="user in users"
       :key="user.id"
@@ -60,16 +65,7 @@
     icon="i-lucide-users"
     :text="$t('user.none')"
   />
-  <UIButton
-    icon="chevron-down"
-    v-if="cursor"
-    variant="outline"
-    class="self-center"
-    :disabled="pending"
-    @click="load(cursor)"
-  >
-    {{ $t("project.more", { n: total - users.length }) }}
-  </UIButton>
+  <PageButtons :page :count :has-next="hasNext" :pending @open="open" />
 
   <UIDialog v-model:open="isEditing" :title="$t('user.edit')">
     <form class="flex flex-col gap-4" @submit.prevent="save.submit">
@@ -91,44 +87,23 @@ definePageMeta({ layout: "dashboard" });
 
 const { t, locale } = useI18n();
 const auth = useAuth();
-const { fail } = useNotice();
 
 const search = ref("");
-const users = shallowRef<ListedUser[]>([]);
-const total = ref(0);
-const cursor = ref<string | null>(null);
-const pending = ref(true);
+const {
+  rows: users,
+  page,
+  count,
+  hasNext,
+  pending,
+  open,
+  reloadWithout,
+} = usePages(
+  async (cursor) =>
+    (await auth.request(UsersQuery, { search: search.value, cursor })).users,
+);
 const isEditing = ref(false);
 const name = ref("");
 let editing = "";
-let latest = 0;
-
-/** Load the first page, or the one after `after` */
-async function load(after?: string) {
-  const current = ++latest;
-
-  pending.value = true;
-
-  try {
-    const { users: page } = await auth.request(UsersQuery, {
-      search: search.value,
-      cursor: after,
-    });
-
-    // Typing on makes older answers useless
-    if (current === latest) {
-      users.value = after ? [...users.value, ...page.nodes] : page.nodes;
-      total.value = page.pageInfo.total;
-      cursor.value = page.pageInfo.nextCursor;
-    }
-  } catch (error) {
-    fail(error);
-  } finally {
-    if (current === latest) {
-      pending.value = false;
-    }
-  }
-}
 
 function edit(user: ListedUser) {
   editing = user.id;
@@ -151,11 +126,10 @@ const save = useSubmit(async () => {
 
 async function remove(id: string) {
   await auth.request(DeleteUserMutation, { id });
-  users.value = users.value.filter((user) => user.id !== id);
-  total.value -= 1;
+  await reloadWithout(id);
 }
 
-watchDebounced(search, () => load(), { debounce: 250 });
-onMounted(() => load());
+watchDebounced(search, () => open(), { debounce: 250 });
+onMounted(() => open());
 useHead({ title: () => t("nav.users") });
 </script>

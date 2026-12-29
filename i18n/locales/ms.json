@@ -643,5 +643,11 @@
         "FAILED": "Gagal, cuba lagi nanti"
       }
     }
+  },
+  "page": {
+    "header": "Halaman",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman seterusnya",
+    "current": "Halaman {n} daripada {count}"
   }
 }

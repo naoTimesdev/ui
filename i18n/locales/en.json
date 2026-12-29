@@ -643,5 +643,11 @@
         "FAILED": "Failed, try again later"
       }
     }
+  },
+  "page": {
+    "header": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "current": "Page {n} of {count}"
   }
 }

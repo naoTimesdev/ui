@@ -643,5 +643,11 @@
         "FAILED": "Gagal, coba maneh mengko"
       }
     }
+  },
+  "page": {
+    "header": "Kaca",
+    "previous": "Kaca sadurunge",
+    "next": "Kaca sabanjure",
+    "current": "Kaca {n} saka {count}"
   }
 }

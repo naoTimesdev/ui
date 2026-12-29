@@ -643,5 +643,11 @@
         "FAILED": "Gagal, coba lagi nanti"
       }
     }
+  },
+  "page": {
+    "header": "Halaman",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "current": "Halaman {n} dari {count}"
   }
 }
