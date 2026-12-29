@@ -548,6 +548,10 @@ enum EventKindGQL {
 	"""
 	USER_MERGED
 	"""
+	How someone logs in changed: the password, the email address or a passkey
+	"""
+	USER_SECURITY_CHANGED
+	"""
 	Server created event
 	"""
 	SERVER_CREATED
@@ -607,6 +611,18 @@ enum EventKindGQL {
 	Collaboration retracted event, used when the initiator cancels
 	"""
 	COLLABORATION_RETRACTED
+	"""
+	An admin wrote news
+	"""
+	NEWS_CREATED
+	"""
+	An admin changed news
+	"""
+	NEWS_UPDATED
+	"""
+	An admin deleted news
+	"""
+	NEWS_DELETED
 }
 
 type EventLogGQL {
@@ -648,6 +664,10 @@ type EventLogGQL {
 	"""
 	people: [UserGQL!]!
 	"""
+	The names of the servers on the other side of a collaboration, without those that are deleted
+	"""
+	partners: [String!]!
+	"""
 	The project that the event is about, `null` if there is none or it is deleted
 	"""
 	project: ProjectGQL
@@ -657,7 +677,7 @@ type EventLogGQL {
 	server: ServerGQL
 	"""
 	Everything that was saved about it, without the hashes of API keys. In the log of a server, the ID of someone
-	with a role who is not in there is `hidden`.
+	with a role who is not in there is `hidden`, and `partners` is only the field of the event.
 	"""
 	data: JSON!
 }

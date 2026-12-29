@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "Kolaborasi ditarima",
       "COLLABORATION_REJECTED": "Kolaborasi ditolak",
       "COLLABORATION_RETRACTED": "Uleman kolaborasi ditarik",
-      "COLLABORATION_DELETED": "Kaluar tina kolaborasi"
+      "COLLABORATION_DELETED": "Kaluar tina kolaborasi",
+      "USER_SECURITY_CHANGED": "Cara asup dirobah",
+      "NEWS_CREATED": "Warta ditambahkeun",
+      "NEWS_UPDATED": "Warta dirobah",
+      "NEWS_DELETED": "Warta dihapus"
     },
     "changes": {
       "renamed": "Judul dirobah",
@@ -700,13 +704,22 @@
       "progress_renamed": "Ngaran episode dirobah",
       "role_translated": "Tarjamahan posisi dirobah",
       "roles_reordered": "Urutan posisi dirobah",
-      "progress_link_changed": "Tutumbu rilis dirobah"
+      "progress_link_changed": "Tutumbu rilis dirobah",
+      "password_set": "Kecap sandi ditambahkeun",
+      "password_changed": "Kecap sandi dirobah",
+      "password_reset": "Kecap sandi disetél deui ngaliwatan surélék",
+      "email_changed": "Surélék dirobah",
+      "email_verified": "Surélék geus diverifikasi",
+      "passkey_added": "Passkey ditambahkeun",
+      "passkey_removed": "Passkey dihapus"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} ngaliwatan bot",
     "order": "Urutan",
     "yes": "Enya",
-    "no": "Henteu"
+    "no": "Henteu",
+    "partners": "Jeung",
+    "merged": "Akun anu dihijikeun"
   },
   "page": {
     "header": "Kaca",

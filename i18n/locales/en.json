@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "Collaboration accepted",
       "COLLABORATION_REJECTED": "Collaboration declined",
       "COLLABORATION_RETRACTED": "Collaboration invite withdrawn",
-      "COLLABORATION_DELETED": "Left the collaboration"
+      "COLLABORATION_DELETED": "Left the collaboration",
+      "USER_SECURITY_CHANGED": "Login settings changed",
+      "NEWS_CREATED": "News added",
+      "NEWS_UPDATED": "News changed",
+      "NEWS_DELETED": "News deleted"
     },
     "changes": {
       "renamed": "Title changed",
@@ -700,13 +704,22 @@
       "progress_renamed": "Episode renamed",
       "role_translated": "Role translations changed",
       "roles_reordered": "Roles reordered",
-      "progress_link_changed": "Release link changed"
+      "progress_link_changed": "Release link changed",
+      "password_set": "Password added",
+      "password_changed": "Password changed",
+      "password_reset": "Password reset by email",
+      "email_changed": "Email changed",
+      "email_verified": "Email verified",
+      "passkey_added": "Passkey added",
+      "passkey_removed": "Passkey removed"
     },
     "bot": "naoTimes bot",
     "viaBot": "{name} via the bot",
     "order": "Order",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "partners": "With",
+    "merged": "Merged account"
   },
   "page": {
     "header": "Pages",

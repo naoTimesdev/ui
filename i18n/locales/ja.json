@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "共同制作を承認",
       "COLLABORATION_REJECTED": "共同制作を辞退",
       "COLLABORATION_RETRACTED": "共同制作の招待を取り消し",
-      "COLLABORATION_DELETED": "共同制作から離脱"
+      "COLLABORATION_DELETED": "共同制作から離脱",
+      "USER_SECURITY_CHANGED": "ログイン方法を変更",
+      "NEWS_CREATED": "お知らせを追加",
+      "NEWS_UPDATED": "お知らせを変更",
+      "NEWS_DELETED": "お知らせを削除"
     },
     "changes": {
       "renamed": "タイトルを変更",
@@ -700,13 +704,22 @@
       "progress_renamed": "エピソード名を変更",
       "role_translated": "役割の翻訳を変更",
       "roles_reordered": "役割の順番を変更",
-      "progress_link_changed": "リリースのリンクを変更"
+      "progress_link_changed": "リリースのリンクを変更",
+      "password_set": "パスワードを追加",
+      "password_changed": "パスワードを変更",
+      "password_reset": "メールでパスワードを再設定",
+      "email_changed": "メールアドレスを変更",
+      "email_verified": "メールアドレスを確認",
+      "passkey_added": "パスキーを追加",
+      "passkey_removed": "パスキーを削除"
     },
     "bot": "naoTimes ボット",
     "viaBot": "{name}（ボット経由）",
     "order": "順番",
     "yes": "はい",
-    "no": "いいえ"
+    "no": "いいえ",
+    "partners": "相手",
+    "merged": "統合されたアカウント"
   },
   "page": {
     "header": "ページ",

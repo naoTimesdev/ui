@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "کولابوراسي دتريما",
       "COLLABORATION_REJECTED": "کولابوراسي دتولق",
       "COLLABORATION_RETRACTED": "جمڤوتن کولابوراسي دتاريق باليق",
-      "COLLABORATION_DELETED": "کلوار درڤد کولابوراسي"
+      "COLLABORATION_DELETED": "کلوار درڤد کولابوراسي",
+      "USER_SECURITY_CHANGED": "چارا لوݢ ماسوق دأوبه",
+      "NEWS_CREATED": "بريتا دتمبه",
+      "NEWS_UPDATED": "بريتا دأوبه",
+      "NEWS_DELETED": "بريتا دڤادم"
     },
     "changes": {
       "renamed": "تاجوق دأوبه",
@@ -700,13 +704,22 @@
       "progress_renamed": "نام ايڤيسود دأوبه",
       "role_translated": "ترجمهن ڤرانن دأوبه",
       "roles_reordered": "سوسونن ڤرانن دأوبه",
-      "progress_link_changed": "ڤاوتن کلوارن دأوبه"
+      "progress_link_changed": "ڤاوتن کلوارن دأوبه",
+      "password_set": "کات لالوان دتمبه",
+      "password_changed": "کات لالوان دأوبه",
+      "password_reset": "کات لالوان دتتڤکن سمولا ملالوءي اي-ميل",
+      "email_changed": "اي-ميل دأوبه",
+      "email_verified": "اي-ميل دصحکن",
+      "passkey_added": "کونچي لالوان دتمبه",
+      "passkey_removed": "کونچي لالوان دڤادم"
     },
     "bot": "بوت naoTimes",
     "viaBot": "{name} ملالوءي بوت",
     "order": "سوسونن",
     "yes": "يا",
-    "no": "تيدق"
+    "no": "تيدق",
+    "partners": "برسام",
+    "merged": "اکاءون يڠ دݢابوڠکن"
   },
   "page": {
     "header": "هلامن",

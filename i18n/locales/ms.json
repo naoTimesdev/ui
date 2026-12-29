@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "Kolaborasi diterima",
       "COLLABORATION_REJECTED": "Kolaborasi ditolak",
       "COLLABORATION_RETRACTED": "Jemputan kolaborasi ditarik balik",
-      "COLLABORATION_DELETED": "Keluar daripada kolaborasi"
+      "COLLABORATION_DELETED": "Keluar daripada kolaborasi",
+      "USER_SECURITY_CHANGED": "Cara log masuk diubah",
+      "NEWS_CREATED": "Berita ditambah",
+      "NEWS_UPDATED": "Berita diubah",
+      "NEWS_DELETED": "Berita dipadam"
     },
     "changes": {
       "renamed": "Tajuk diubah",
@@ -700,13 +704,22 @@
       "progress_renamed": "Nama episod diubah",
       "role_translated": "Terjemahan peranan diubah",
       "roles_reordered": "Susunan peranan diubah",
-      "progress_link_changed": "Pautan keluaran diubah"
+      "progress_link_changed": "Pautan keluaran diubah",
+      "password_set": "Kata laluan ditambah",
+      "password_changed": "Kata laluan diubah",
+      "password_reset": "Kata laluan ditetapkan semula melalui e-mel",
+      "email_changed": "E-mel diubah",
+      "email_verified": "E-mel disahkan",
+      "passkey_added": "Kunci laluan ditambah",
+      "passkey_removed": "Kunci laluan dipadam"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} melalui bot",
     "order": "Susunan",
     "yes": "Ya",
-    "no": "Tidak"
+    "no": "Tidak",
+    "partners": "Bersama",
+    "merged": "Akaun yang digabungkan"
   },
   "page": {
     "header": "Halaman",

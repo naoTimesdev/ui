@@ -23,6 +23,7 @@ const HIDDEN = new Set([
   "username",
   "shared",
   "merged",
+  "partners",
   "premium",
   "sync_id",
   "target",
@@ -30,7 +31,11 @@ const HIDDEN = new Set([
 ]);
 
 const list = (value: unknown) =>
-  Array.isArray(value) ? value : value === undefined || value === null ? [] : [value];
+  Array.isArray(value)
+    ? value
+    : value === undefined || value === null || value === ""
+      ? []
+      : [value];
 
 function without(items: unknown[], others: unknown[]) {
   const known = new Set(others.map((item) => JSON.stringify(item)));
@@ -40,7 +45,14 @@ function without(items: unknown[], others: unknown[]) {
 
 /** Only what is in one of them, so a long list shows the entry that was added */
 function compare(field: string, before: unknown, after: unknown): EventChange {
-  const [old, now] = [list(before), list(after)];
+  // Long texts line by line
+  const items = (value: unknown) =>
+    field === "body"
+      ? String(value ?? "")
+          .split("\n")
+          .filter(Boolean)
+      : list(value);
+  const [old, now] = [items(before), items(after)];
 
   return { field, before: without(old, now), after: without(now, old) };
 }

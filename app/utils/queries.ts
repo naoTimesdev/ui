@@ -814,6 +814,7 @@ const EventPage = graphql(`
         id
         username
       }
+      partners
       project {
         id
         title
@@ -860,6 +861,7 @@ export const EVENT_KINDS: EventKind[] = [
   "USER_UPDATED",
   "USER_DELETED",
   "USER_MERGED",
+  "USER_SECURITY_CHANGED",
   "SERVER_CREATED",
   "SERVER_UPDATED",
   "SERVER_DELETED",
@@ -875,6 +877,9 @@ export const EVENT_KINDS: EventKind[] = [
   "COLLABORATION_REJECTED",
   "COLLABORATION_RETRACTED",
   "COLLABORATION_DELETED",
+  "NEWS_CREATED",
+  "NEWS_UPDATED",
+  "NEWS_DELETED",
 ];
 
 // Projects

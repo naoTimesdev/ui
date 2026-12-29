@@ -41,8 +41,8 @@ const { t } = useI18n();
 const auth = useAuth();
 
 const kind = ref<EventKind | "">("");
-// Accounts do not belong to a server
-const kinds = EVENT_KINDS.filter((item) => !serverId || !item.startsWith("USER_"));
+// Accounts and news do not belong to a server
+const kinds = EVENT_KINDS.filter((item) => !serverId || !/^(USER|NEWS)_/.test(item));
 
 const {
   rows: events,

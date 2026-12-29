@@ -79,7 +79,11 @@ const { event, everything } = defineProps<{
 const { t, te, locale, locales } = useI18n();
 
 const data = computed(() => event.data as Record<string, unknown>);
-const changes = computed(() => eventChanges(data.value));
+const changes = computed<EventChange[]>(() => [
+  // The API only tells the names of other servers
+  ...(event.partners.length ? [{ field: "partners", after: event.partners }] : []),
+  ...eventChanges(data.value),
+]);
 const hasMore = computed(() => everything || changes.value.length > 0 || !!event.project);
 
 const title = computed(() => {
@@ -119,9 +123,12 @@ const subject = computed(() => {
 });
 
 const actor = computed(() => {
+  // Someone who deleted their own account is only known from the event
+  const { id, username } = data.value;
+  const own = event.actor === id ? (username as string | undefined) : undefined;
   const name = event.byOutsider
     ? t("event.outsider")
-    : (event.actorUser?.username ?? event.actor);
+    : (event.actorUser?.username ?? own ?? event.actor);
 
   if (event.orchestrated) {
     return name ? t("event.viaBot", { name }) : t("event.bot");
@@ -153,6 +160,19 @@ const FIELDS: Record<string, string> = {
   enabled: "rss.enabled",
   message: "rss.message",
   embed: "rss.embed",
+  login: "login.submit",
+  merged_username: "event.merged",
+  partners: "event.partners",
+  body: "news.body",
+  link: "event.links",
+  published_at: "news.date",
+};
+
+/** How a new account was made, the rest is Discord */
+const LOGINS: Record<string, string> = {
+  password: "account.login",
+  passkey: "passkey.header",
+  placeholder: "user.ghost",
 };
 
 const fieldName = (field: string) =>
@@ -188,6 +208,7 @@ function text(field: string, value: unknown): string {
       return t(`project.statuses.${String(value).toUpperCase()}`);
     case "scheduled_at":
     case "ends_at":
+    case "published_at":
       return new Date(String(value)).toLocaleString(locale.value);
     case "added_seconds":
       return new Intl.NumberFormat(locale.value, {
@@ -207,8 +228,15 @@ function text(field: string, value: unknown): string {
     case "embed":
     case "poster":
       return t("event.changed");
-    case "api_key":
-      return String(item.name);
+    case "api_key": {
+      const rights = (item.capabilities as string[]).map((right) =>
+        t(`apiKey.can.${right.toUpperCase()}`),
+      );
+
+      return `${String(item.name)} (${rights.join(", ")})`;
+    }
+    case "login":
+      return LOGINS[String(value)] ? t(LOGINS[String(value)]!) : "Discord";
     case "discord_meta":
       return String(item.username);
     default:

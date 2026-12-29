@@ -681,7 +681,11 @@
       "COLLABORATION_ACCEPTED": "Kolaborasi ditampa",
       "COLLABORATION_REJECTED": "Kolaborasi ditolak",
       "COLLABORATION_RETRACTED": "Undhangan kolaborasi ditarik",
-      "COLLABORATION_DELETED": "Metu saka kolaborasi"
+      "COLLABORATION_DELETED": "Metu saka kolaborasi",
+      "USER_SECURITY_CHANGED": "Cara mlebu diowahi",
+      "NEWS_CREATED": "Warta ditambah",
+      "NEWS_UPDATED": "Warta diowahi",
+      "NEWS_DELETED": "Warta dibusak"
     },
     "changes": {
       "renamed": "Judhul diowahi",
@@ -700,13 +704,22 @@
       "progress_renamed": "Jeneng episode diowahi",
       "role_translated": "Terjemahan posisi diowahi",
       "roles_reordered": "Urutan posisi diowahi",
-      "progress_link_changed": "Pranala rilis diowahi"
+      "progress_link_changed": "Pranala rilis diowahi",
+      "password_set": "Tembung sandi ditambah",
+      "password_changed": "Tembung sandi diowahi",
+      "password_reset": "Tembung sandi disetel maneh liwat email",
+      "email_changed": "Email diowahi",
+      "email_verified": "Email wis diverifikasi",
+      "passkey_added": "Passkey ditambah",
+      "passkey_removed": "Passkey dibusak"
     },
     "bot": "Bot naoTimes",
     "viaBot": "{name} liwat bot",
     "order": "Urutan",
     "yes": "Iya",
-    "no": "Ora"
+    "no": "Ora",
+    "partners": "Bareng",
+    "merged": "Akun sing digabung"
   },
   "page": {
     "header": "Kaca",

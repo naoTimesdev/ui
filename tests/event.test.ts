@@ -37,6 +37,16 @@ test("another order is one change", () => {
   );
 });
 
+test("a long text is compared line by line", () => {
+  assert.deepEqual(
+    eventChanges({ before: { body: "a\n\nb" }, after: { body: "a\n\nc\nd" } }),
+    [{ field: "body", before: ["b"], after: ["c", "d"] }],
+  );
+  assert.deepEqual(eventChanges({ before: { body: "" }, after: { body: "a" } }), [
+    { field: "body", before: [], after: ["a"] },
+  ]);
+});
+
 test("something can be new, gone or replaced", () => {
   assert.deepEqual(reason(null, "late"), [
     { field: "reason", before: [], after: ["late"] },
